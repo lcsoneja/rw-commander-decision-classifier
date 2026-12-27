@@ -84,7 +84,7 @@ The commander ignores the **main-menu background battle demo** (`isMenuBackgroun
 
 Written to `<game folder>/commander-logs/` on Windows (on macOS/Linux: `<rwx data dir>/commander-logs/`, i.e. `~/Library/Application Support/rwx/commander-logs/` or `~/.local/share/rwx/commander-logs/`):
 
-- `architecture-<matchId>.jsonl` — one JSON line per architecture evaluation (Layer 2 Team Strategy and/or Layer 1 Individual AI): tick, team, directive/priority/confidence/evidence, focus/weights/evidence, model status, map path, team-share evidence, and event lines.
+- `architecture-<matchId>.jsonl` — one JSON line per architecture evaluation (Layer 2 Team Strategy and/or Layer 1 Individual AI): tick, team, directive/priority/confidence/evidence, focus/weights/evidence, model status, map path, team-share evidence, and compact event lines (layer summaries are stored once in the structured `layer2`/`layer1` objects; non-layer events such as OutcomeMemory/TeamShare are kept verbatim).
 - `commander-<matchId>.jsonl` — one JSON line per decision: exact legal input, fog audit (`rawEnemies`, `visibleEnemies`, `remembered`, `rawPools`, `knownPools`), summary text, every option with cost and classifier score, chosen/executed option, architecture focus hint, **order authority** (`authority`, `authorityReason`, `nliChoice`), fallback reason, orders submitted, latency.
 - `report-<matchId>.txt` — post-game (and periodic checkpoint) report: decisions, mode shares, abstentions, posture changes, decision latency and classifier latency percentiles, veto counts, bundle distribution, fog audit, orders, match outcome, errors.
 - `commander.properties` — generated default configuration (edit values and restart to tune thresholds).

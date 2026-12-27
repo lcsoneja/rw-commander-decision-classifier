@@ -176,10 +176,11 @@ public final class UnitStatTable {
         }
         if ("AIR".equals(movement)) airborne = true;
         boolean building = u.isBuilding() || propBool(props, "unit.building", false);
-        boolean defaultAttack = u.getCanAttack() != null && u.getCanAttack();
-        boolean defaultMobile = u.getCanMove() != null ? u.getCanMove() : !building;
-        boolean attack = propBool(props, "unit.attack", defaultAttack);
-        boolean mobile = propBool(props, "unit.mobile", defaultMobile);
+        // Live instance flags are authoritative; generic type properties are only fallback hints.
+        Boolean liveAttack = u.getCanAttack();
+        Boolean liveMove = u.getCanMove();
+        boolean attack = liveAttack != null ? liveAttack : propBool(props, "unit.attack", false);
+        boolean mobile = liveMove != null ? liveMove : propBool(props, "unit.mobile", !building);
         if ("NONE".equals(movement) && building) mobile = false;
         Map<String, Double> priceMap = Economy.priceProperties(props, "price");
         double price = Economy.comparableCost(priceMap);

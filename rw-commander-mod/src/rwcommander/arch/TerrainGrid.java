@@ -151,20 +151,49 @@ public final class TerrainGrid {
         return (float) (pass / (width * (double) height));
     }
 
+    public static boolean isAirMovement(String movementType) {
+        String m = norm(movementType);
+        return m.contains("AIR") || m.contains("FLY");
+    }
+
+    public static boolean isWaterMovement(String movementType) {
+        String m = norm(movementType);
+        return m.contains("WATER") || m.contains("NAVAL") || m.contains("SHIP") || m.contains("SEA");
+    }
+
+    public static boolean isHoverOrAmphibiousMovement(String movementType) {
+        String m = norm(movementType);
+        return m.contains("HOVER") || m.contains("AMPHIB") || m.contains("HOVERAMPHIB");
+    }
+
+    /** True only for an explicit land movement keyword; unknown custom types return false. */
+    public static boolean isLandOnlyMovement(String movementType) {
+        String m = norm(movementType);
+        if (m.isEmpty() || isAirMovement(m) || isWaterMovement(m) || isHoverOrAmphibiousMovement(m)) return false;
+        return m.contains("LAND") || m.contains("GROUND") || m.contains("WHEEL") || m.contains("TRACK")
+                || m.contains("WALK") || m.contains("FOOT") || m.contains("LEG");
+    }
+
     /**
      * Whether a movement type can occupy a terrain tile.
-     * AIR can fly anywhere; WATER needs water; HOVER crosses both land and water;
-     * LAND/WHEELED/TRACKED needs passable or resource tiles.
+     * AIR can fly anywhere; WATER needs water; HOVER crosses land and water;
+     * explicit LAND needs passable/resource tiles; unknown movement types are treated as
+     * traversable on any non-blocked tile so custom-mod domains are never falsely blocked.
      */
     public boolean traversable(String movementType, int tx, int ty) {
         if (!available) return true;
         if (tx < 0 || ty < 0 || tx >= width || ty >= height) return false;
-        String m = movementType == null ? "LAND" : movementType.toUpperCase(java.util.Locale.ROOT);
-        if (m.contains("AIR") || m.contains("FLY")) return true;
         byte c = codeAt(tx, ty);
-        if (m.contains("WATER") || m.contains("NAVAL") || m.contains("SHIP")) return c == WATER;
-        if (m.contains("HOVER") || m.contains("AMPHIB")) return c != BLOCKED;
-        return c == PASSABLE || c == RESOURCE;
+        if (isAirMovement(movementType)) return true;
+        if (isWaterMovement(movementType)) return c == WATER;
+        if (isHoverOrAmphibiousMovement(movementType)) return c != BLOCKED;
+        if (isLandOnlyMovement(movementType)) return c == PASSABLE || c == RESOURCE;
+        // Unknown movement type: never assume land-only; allow any non-blocked tile.
+        return c != BLOCKED;
+    }
+
+    private static String norm(String movementType) {
+        return movementType == null ? "" : movementType.trim().toUpperCase(java.util.Locale.ROOT);
     }
 
     /**
@@ -173,8 +202,8 @@ public final class TerrainGrid {
      */
     public boolean reachable(String movementType, float fromX, float fromY, float toX, float toY) {
         if (!available) return true;
-        String m = movementType == null ? "LAND" : movementType.toUpperCase(java.util.Locale.ROOT);
-        if (m.contains("AIR") || m.contains("FLY")) return true;
+        String m = movementType == null ? "LAND" : movementType;
+        if (isAirMovement(m)) return true;
         int sx = tileX(fromX), sy = tileY(fromY), tx = tileX(toX), ty = tileY(toY);
         if (!traversable(m, tx, ty)) return false;
         if (sx == tx && sy == ty) return true;

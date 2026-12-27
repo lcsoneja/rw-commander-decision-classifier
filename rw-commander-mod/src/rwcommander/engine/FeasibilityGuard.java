@@ -1,11 +1,13 @@
 package rwcommander.engine;
 
 import io.github.rwx.mod.api.UnitRuntimeState;
+import rwcommander.CommanderConfig;
 import rwcommander.DecisionOption;
 import rwcommander.ObservationSnapshot;
 import rwcommander.arch.ModProfile;
 import rwcommander.arch.OutcomeMemory;
 import rwcommander.arch.TacticalMapState;
+import rwcommander.arch.TerrainGrid;
 import rwcommander.arch.UnitProfile;
 
 import java.util.ArrayList;
@@ -37,9 +39,18 @@ public final class FeasibilityGuard {
         }
     }
 
+    private final CommanderConfig cfg;
     private ModProfile profile = ModProfile.empty();
     private TacticalMapState map = TacticalMapState.unavailable("not loaded");
     private OutcomeMemory outcomeMemory;
+
+    public FeasibilityGuard() {
+        this(new CommanderConfig());
+    }
+
+    public FeasibilityGuard(CommanderConfig cfg) {
+        this.cfg = cfg == null ? new CommanderConfig() : cfg;
+    }
 
     public void update(ModProfile profile, TacticalMapState map, OutcomeMemory outcomeMemory) {
         if (profile != null) this.profile = profile;
@@ -88,6 +99,8 @@ public final class FeasibilityGuard {
         }
         Result resource = checkSecondaryResources(snap, o);
         if (!resource.allowed) return resource;
+        Result prodDomain = checkProductionDomain(snap, o);
+        if (!prodDomain.allowed) return prodDomain;
         Result reach = checkReachability(snap, o);
         if (!reach.allowed) return reach;
         Result hazard = checkHazard(o);
@@ -112,8 +125,17 @@ public final class FeasibilityGuard {
                                 + o.targetTypeId);
                     }
                 }
-            } else if (snap.primaryBalance() <= 1e-9) {
-                return Result.veto("secondary resource unavailable for " + o.targetTypeId);
+            } else {
+                boolean anyBalance = false;
+                for (Double v : snap.balances().values()) {
+                    if (v != null && v > 1e-9) {
+                        anyBalance = true;
+                        break;
+                    }
+                }
+                if (!anyBalance) {
+                    return Result.veto("secondary resource unavailable for " + o.targetTypeId);
+                }
             }
         }
         return Result.ok();
@@ -130,6 +152,47 @@ public final class FeasibilityGuard {
             }
         }
         return java.util.Collections.emptyMap();
+    }
+
+    /**
+     * Generic domain gate for combat production. Economy/resource-pool buildings are never
+     * blocked; land-only combat units are capped on island-trapped maps.
+     */
+    private Result checkProductionDomain(ObservationSnapshot snap, DecisionOption o) {
+        if (!"CUSTOM_ACTION".equals(o.kind) || o.action == null) return Result.ok();
+        String producedType = o.action.getUnitTypeId();
+        if (producedType == null) return Result.ok();
+        UnitProfile p = profile.get(producedType);
+        if (p == null || p.building || !p.canAttack) return Result.ok();
+        if (!TerrainGrid.isLandOnlyMovement(p.movementType)) return Result.ok();
+        if (!isIslandTrapped(snap)) return Result.ok();
+        int ownLand = 0;
+        for (UnitRuntimeState u : snap.own) {
+            if (u == null || u.isBuilding()) continue;
+            UnitProfile up = profile.get(u.getTypeId());
+            if (up != null && up.canAttack && TerrainGrid.isLandOnlyMovement(up.movementType)) ownLand++;
+        }
+        int cap = Math.max(0, cfg.islandGarrisonCap);
+        if (ownLand >= cap) {
+            return Result.veto("land-only combat production unreachable on island map (own=" + ownLand
+                    + " garrisonCap=" + cap + ")");
+        }
+        return Result.ok();
+    }
+
+    private boolean isIslandTrapped(ObservationSnapshot snap) {
+        if (snap == null || snap.tacticalMap == null || !snap.tacticalMap.isAvailable()) return false;
+        if (snap.visibleEnemies == null || snap.visibleEnemies.isEmpty()) return false;
+        TerrainGrid grid = snap.tacticalMap.terrain;
+        if (grid == null || !grid.isAvailable()) return false;
+        if (grid.count(TerrainGrid.WATER) <= 0) return false;
+        if (grid.componentCount("LAND") <= 1) return false;
+        for (UnitRuntimeState e : snap.visibleEnemies) {
+            if (e == null || e.getPosition() == null) continue;
+            if (grid.reachable("LAND", snap.baseX, snap.baseY,
+                    e.getPosition().getX(), e.getPosition().getY())) return false;
+        }
+        return true;
     }
 
     private Result checkReachability(ObservationSnapshot snap, DecisionOption o) {

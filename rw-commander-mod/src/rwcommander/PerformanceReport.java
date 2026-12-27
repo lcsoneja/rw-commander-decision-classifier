@@ -152,6 +152,16 @@ public final class PerformanceReport {
         sb.append("orders submitted: ").append(s.ordersSubmitted).append("\n");
         sb.append("orders failed: ").append(s.ordersFailed).append("\n");
         sb.append("orders vetoed at submit: ").append(s.ordersVetoedAtSubmit).append("\n");
+        sb.append("control orders submitted: ").append(s.controlOrdersSubmitted).append("\n");
+        sb.append("control orders failed: ").append(s.controlOrdersFailed).append("\n");
+
+        sb.append("\n== Terrain, domain and control ==").append("\n");
+        sb.append("blocked_unreachable_builds: ").append(s.blockedUnreachableBuilds).append("\n");
+        sb.append("domain_redirect_count: ").append(s.domainRedirectCount).append("\n");
+        sb.append("idle_combat_unit_ratio: ").append(String.format(Locale.ROOT, "%.3f", s.idleCombatUnitRatio))
+                .append(" (").append(String.format(Locale.ROOT, "%.1f", s.idleCombatUnitRatio * 100.0))
+                .append("%)").append("\n");
+        sb.append("catastrophic_aoe_threat: ").append(s.catastrophicAoeThreat).append("\n");
 
         sb.append("\n== Match outcome (end / last known) ==").append("\n");
         sb.append("ticks observed: ").append(s.startTick).append(" -> ").append(s.lastTick)

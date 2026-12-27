@@ -79,7 +79,7 @@ public final class Layer1Controller {
                         ContactTracker.dist2(b.getPosition().getX(), b.getPosition().getY(), tx, ty));
             }
         });
-        int n = Math.min(hitters.size(), 8);
+        int n = TargetSelector.orderSize(hitters.size());
         for (int i = 0; i < n; i++) o.unitIds.add(hitters.get(i).getRef().getInstanceId());
         o.targetX = clampX(snap, tx);
         o.targetY = clampY(snap, ty);
@@ -119,12 +119,7 @@ public final class Layer1Controller {
             o.summary = "L1 Engage: unavailable (" + o.infeasibleReason + ")";
             return o;
         }
-        UnitRuntimeState target = null;
-        double bestDist = Double.MAX_VALUE;
-        for (UnitRuntimeState e : snap.visibleEnemies) {
-            double d = ContactTracker.dist(e.getPosition().getX(), e.getPosition().getY(), snap.baseX, snap.baseY);
-            if (d < bestDist) { bestDist = d; target = e; }
-        }
+        UnitRuntimeState target = TargetSelector.selectPrimaryTarget(snap);
         if (target == null) target = snap.visibleEnemies.get(0);
         final float tx = target.getPosition().getX();
         final float ty = target.getPosition().getY();
@@ -136,7 +131,7 @@ public final class Layer1Controller {
                         ContactTracker.dist2(b.getPosition().getX(), b.getPosition().getY(), tx, ty));
             }
         });
-        int n = Math.min(combat.size(), 8);
+        int n = TargetSelector.orderSize(combat.size());
         for (int i = 0; i < n; i++) o.unitIds.add(combat.get(i).getRef().getInstanceId());
         o.targetX = clampX(snap, tx);
         o.targetY = clampY(snap, ty);
@@ -177,7 +172,7 @@ public final class Layer1Controller {
         }
         float rx = clampX(snap, snap.baseX);
         float ry = clampY(snap, snap.baseY);
-        int n = Math.min(weak.size(), 8);
+        int n = TargetSelector.orderSize(weak.size());
         for (int i = 0; i < n; i++) o.unitIds.add(weak.get(i).getRef().getInstanceId());
         o.targetX = rx;
         o.targetY = ry;
@@ -203,10 +198,11 @@ public final class Layer1Controller {
             o.summary = "L1 Scout: unavailable (no scout or combat unit)";
             return o;
         }
+        final ObservationSnapshot scoutSnap = snap;
         Collections.sort(candidates, new Comparator<UnitRuntimeState>() {
             @Override
             public int compare(UnitRuntimeState a, UnitRuntimeState b) {
-                return Integer.compare(scoutRank(a.getTypeId()), scoutRank(b.getTypeId()));
+                return Double.compare(scoutScore(scoutSnap, a), scoutScore(scoutSnap, b));
             }
         });
         UnitRuntimeState unit = candidates.get(0);
@@ -250,13 +246,17 @@ public final class Layer1Controller {
         return o;
     }
 
-    private static int scoutRank(String typeId) {
-        if (typeId == null) return 50;
-        String t = typeId.toLowerCase(java.util.Locale.ROOT);
-        if (t.contains("scout")) return 0;
-        if (t.contains("interceptor") || t.contains("helicopter")) return 1;
-        if (t.contains("hover")) return 2;
-        return 10;
+    /** Lower is better: cheap, fast, lightly-armed units scout. Runtime stats only, no names. */
+    private static double scoutScore(ObservationSnapshot snap, UnitRuntimeState u) {
+        UnitStat s = snap.stats == null ? null : snap.stats.resolve(u.getTypeId());
+        if (s == null && snap.stats != null) {
+            s = snap.stats.getOrUnknown(u.getTypeId(), u.getAirborne(), u.isBuilding());
+        }
+        double price = s == null ? 1000.0 : Economy.finite(s.price);
+        double speed = s == null ? 0.0 : Economy.finite(s.speed);
+        double hp = s == null ? 100.0 : Economy.finite(s.hp);
+        return price * 0.05 - speed * 3.0 - (u.getAirborne() ? 30.0 : 0.0)
+                - ((s != null && s.canAttack) ? 10.0 : 50.0) + hp * 0.002;
     }
 
     private static float clampX(ObservationSnapshot snap, float x) {

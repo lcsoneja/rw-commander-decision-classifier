@@ -47,6 +47,7 @@ public final class CommanderArchitecture {
     private final OutcomeMemory outcomeMemory;
     private final BeliefState beliefState;
     private ThreatMatrix threatMatrix = ThreatMatrix.empty();
+    private long lastThreatTick = Long.MIN_VALUE;
     private EconomyProjector.Projection economy;
     private final Layer2Controller layer2Controller;
     private final Layer1Controller layer1Controller;
@@ -180,6 +181,7 @@ public final class CommanderArchitecture {
         outcomeMemory.reset();
         beliefState.reset();
         threatMatrix = ThreatMatrix.empty();
+        lastThreatTick = Long.MIN_VALUE;
         economy = null;
         layer2Controller.setEconomyProjection(null);
         layer1Controller.setEconomyProjection(null);
@@ -329,7 +331,11 @@ public final class CommanderArchitecture {
         snap.tacticalMap = tacticalMap;
         threat = opponentModel.summarize(snap, profile, snap.stats);
         intents = opponentModel.update(snap, threat, profile, snap.stats);
-        threatMatrix = ThreatMatrix.analyze(snap, profile, threat);
+        ThreatMatrix freshMatrix = ThreatMatrix.analyze(snap, profile, threat);
+        double decay = lastThreatTick == Long.MIN_VALUE ? 0.0
+                : Math.exp(-Math.max(0L, snap.tick - lastThreatTick) / 1800.0);
+        threatMatrix = ThreatMatrix.withDecay(freshMatrix, threatMatrix, decay);
+        lastThreatTick = snap.tick;
         beliefState.update(snap, profile, threat, intents, threatMatrix, snap.tick);
         economy = EconomyProjector.project(snap, profile,
                 EconomyProjector.estimateQueuedSpend(snap, profile));

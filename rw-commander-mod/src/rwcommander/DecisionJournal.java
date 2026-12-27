@@ -147,11 +147,16 @@ public final class DecisionJournal {
                 sb.append(",\"hasTarget\":").append(l2.focus.hasTarget);
                 sb.append(",\"targetX\":").append(num(l2.focus.targetX));
                 sb.append(",\"targetY\":").append(num(l2.focus.targetY));
-                sb.append(",\"focusEvidence\":").append(str(l2.focus.evidence));
+                // Only keep focus evidence when it adds information beyond the directive evidence.
+                if (l2.directive == null || l2.focus.evidence == null
+                        || !l2.focus.evidence.equals(l2.directive.evidence)) {
+                    sb.append(",\"focusEvidence\":").append(str(l2.focus.evidence));
+                }
             } else {
                 sb.append(",\"focus\":null");
             }
-            sb.append(",\"summary\":").append(str(l2.summary()));
+            // Layer 2 evidence is stored once in this structured object; the events list keeps
+            // only a compact label (see below) so the same ~650-byte evidence is not duplicated.
             sb.append("}");
         }
         sb.append(",\"layer1\":");
@@ -178,12 +183,34 @@ public final class DecisionJournal {
             } else {
                 sb.append(",\"focus\":null");
             }
-            sb.append(",\"summary\":").append(str(l1.summary()));
+            // Layer 1 evidence is stored once in this structured object.
             sb.append("}");
         }
         sb.append(",\"teamShare\":").append(str(teamShareNote == null ? "" : teamShareNote));
         sb.append(",\"events\":");
-        appendStrings(sb, events);
+        List<String> compactEvents = new ArrayList<>();
+        if (l2 != null && l2.ran) {
+            compactEvents.add("Layer 2 Team Strategy -> ["
+                    + (l2.emergency ? "EMERGENCY:" + l2.emergencyReason + " " : "")
+                    + (l2.directive == null ? "none" : l2.directive.directive)
+                    + (l2.focus == null ? "" : " | focus=" + l2.focus.focus) + "]");
+        }
+        if (l1 != null && l1.ran) {
+            compactEvents.add("Layer 1 Individual AI -> ["
+                    + (l1.emergency ? "EMERGENCY:" + l1.emergencyReason + " " : "")
+                    + (l1.focus == null ? "none" : l1.focus.focus)
+                    + (l1.layer2Focus == null || l1.layer2Focus.isEmpty() ? "" : " | Team=" + l1.layer2Focus) + "]");
+        }
+        if (events != null) {
+            for (String event : events) {
+                // Full layer summaries duplicate the structured layer2/layer1 objects above.
+                if (event != null && !event.startsWith("Layer 2 Team Strategy -> ")
+                        && !event.startsWith("Layer 1 Individual AI -> ")) {
+                    compactEvents.add(event);
+                }
+            }
+        }
+        appendStrings(sb, compactEvents);
         sb.append("}\n");
         try {
             architectureWriter.write(sb.toString());

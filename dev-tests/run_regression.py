@@ -959,9 +959,11 @@ def main():
         check("modded match logs zero 'unknown mechanic' warnings",
               "unknown mechanic:" not in md_log,
               str([line for line in md_log.splitlines() if "unknown mechanic" in line][:3]))
-        check("modded match logs zero runtime-learned stat types (MDA/AEA ids are all in the table)",
-              "learned runtime stat" not in md_log,
-              str([line for line in md_log.splitlines() if "learned runtime stat" in line][:3]))
+        learned_lines = [line for line in md_log.splitlines() if "learned runtime stat" in line]
+        check("modded match uses runtime-first stats (every loaded MDA/AEA type is learned from live properties)",
+              len(learned_lines) > 0
+              and all("source=runtime-properties" in line for line in learned_lines),
+              str(learned_lines[:3]))
 
     if not args.quick:
         print(f"== 13. Soak run ({args.soak_ticks} ticks, default interval 480 -> ~8 s cadence) ==")

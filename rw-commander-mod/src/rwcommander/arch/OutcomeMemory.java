@@ -26,6 +26,12 @@ public final class OutcomeMemory {
     public static final int DEFAULT_HAZARD_SECONDS = 180;    // 2-3 minutes
     public static final int DEFAULT_SUPERWEAPON_SECONDS = 180;
     public static final float DEFAULT_SECTOR_PX = 500f;
+    /** Minimum ticks between two defensive pivots (25 s at 60 ticks/s). */
+    public static final int PIVOT_COOLDOWN_TICKS = 1500;
+    /** Strict pivot priority: base defense first, then catastrophic AoE, failed counter, economy/tech. */
+    public static final String[] PIVOT_PRIORITY = {
+            "Base Under Attack", "Catastrophic AoE Threat", "Failed Wave Counter", "Economy/Tech"
+    };
 
     public static final class HazardZone {
         public final int sectorX;
@@ -91,6 +97,9 @@ public final class OutcomeMemory {
     private long superweaponSetTick = Long.MIN_VALUE;
     private boolean superweaponLatched = false;
     private double lastSuperweaponThreat = 0.0;
+    /** Catastrophic area-loss latch: once set it stays true until the match resets. */
+    private boolean catastrophicAoeThreat = false;
+    private long lastPivotTick = Long.MIN_VALUE;
     private int hazardEvents = 0;
     private int superweaponEvents = 0;
     private final List<String> pendingEvents = new ArrayList<>();
@@ -124,6 +133,8 @@ public final class OutcomeMemory {
         superweaponSetTick = Long.MIN_VALUE;
         superweaponLatched = false;
         lastSuperweaponThreat = 0.0;
+        catastrophicAoeThreat = false;
+        lastPivotTick = Long.MIN_VALUE;
         hazardEvents = 0;
         superweaponEvents = 0;
         pendingEvents.clear();
@@ -199,6 +210,10 @@ public final class OutcomeMemory {
                 && (lossCount >= 2 || totalLoss >= 0.5 * Math.max(1.0, priorTotal))) {
             triggerSuperweapon(tick, "massive burst loss=" + Math.round(totalLoss)
                     + " events=" + lossCount + " priorValue=" + Math.round(priorTotal));
+            // Explicit catastrophic_aoe_threat latch: no rolling decay; only reset() clears it.
+            catastrophicAoeThreat = true;
+            pendingEvents.add("catastrophic_aoe_threat latched 1.0: burst loss=" + Math.round(totalLoss)
+                    + " priorValue=" + Math.round(priorTotal));
         }
 
         // Stat-derived superweapon/silo sighting (never by unit name).
@@ -335,6 +350,46 @@ public final class OutcomeMemory {
         return superweaponThreat() >= 0.25;
     }
 
+    /** Match-persistent catastrophic AoE latch (cleared only by reset()). */
+    public boolean catastrophicAoeThreat() {
+        return catastrophicAoeThreat;
+    }
+
+    public boolean catastrophicAoeThreatActive() {
+        return catastrophicAoeThreat;
+    }
+
+    public double catastrophicAoeThreatScore() {
+        return catastrophicAoeThreat ? 1.0 : 0.0;
+    }
+
+    /** Marks a defensive pivot and starts the post-pivot cooldown. */
+    public void notePivot(long tick) {
+        lastPivotTick = tick;
+    }
+
+    public long lastPivotTick() {
+        return lastPivotTick;
+    }
+
+    public long pivotCooldownRemaining(long tick) {
+        if (lastPivotTick == Long.MIN_VALUE) return 0L;
+        return Math.max(0L, PIVOT_COOLDOWN_TICKS - (tick - lastPivotTick));
+    }
+
+    public boolean pivotAllowed(long tick) {
+        return pivotCooldownRemaining(tick) <= 0L;
+    }
+
+    /** 0 = highest priority, -1 = unknown reason. */
+    public static int pivotPriority(String reason) {
+        if (reason == null) return -1;
+        for (int i = 0; i < PIVOT_PRIORITY.length; i++) {
+            if (PIVOT_PRIORITY[i].equalsIgnoreCase(reason)) return i;
+        }
+        return -1;
+    }
+
     public double lastSuperweaponThreat() {
         return lastSuperweaponThreat;
     }
@@ -361,6 +416,8 @@ public final class OutcomeMemory {
         return "hazards=" + activeHazardCount()
                 + " hazardEvents=" + hazardEvents
                 + " superweaponThreat=" + String.format(Locale.ROOT, "%.2f", superweaponThreat())
-                + " superweaponEvents=" + superweaponEvents;
+                + " superweaponEvents=" + superweaponEvents
+                + " catastrophic_aoe_threat=" + catastrophicAoeThreat
+                + " pivotCooldownRemaining=" + pivotCooldownRemaining(currentTick == Long.MIN_VALUE ? 0L : currentTick);
     }
 }

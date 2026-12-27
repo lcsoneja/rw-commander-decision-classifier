@@ -22,6 +22,7 @@ public final class DecisionOption {
     public Float targetX;
     public Float targetY;
     public Long targetEnemyId;
+    public Long targetUnitId;
 
     public boolean feasible = true;
     public String infeasibleReason;

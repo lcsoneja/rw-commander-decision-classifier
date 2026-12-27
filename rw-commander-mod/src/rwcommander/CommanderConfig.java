@@ -84,6 +84,12 @@ public final class CommanderConfig {
     public double archEmergencyBaseHpFraction = 0.75; // HQ hull below this + attack = emergency
     // Optional legacy mechanics-stats.tsv. OFF by default: live runtime properties are the source of truth.
     public boolean useLegacyTsv = false;
+    /** Max land-only combat units allowed on an island-trapped map before production redirects. */
+    public int islandGarrisonCap = 4;
+    /** Idle-unit sweeper cadence (ticks) and minimum stall duration before pulling a unit. */
+    public int idleControlTicks = 30;
+    public int idleStallTicks = 180;
+    public int idleControlCooldownTicks = 600;
 
     // Hybrid Utility + optional ONNX decoding
     public String archPersonality = "Balanced";   // Balanced | Rusher | Boomer | Turtle | Tech_Focused | Random
@@ -252,6 +258,10 @@ public final class CommanderConfig {
         archUseOnnx = getBool(p, "archUseOnnx", getBool(p, "use_onnx", archUseOnnx));
         archEmergencyBaseHpFraction = getDouble(p, "archEmergencyBaseHpFraction", archEmergencyBaseHpFraction);
         useLegacyTsv = getBool(p, "useLegacyTsv", useLegacyTsv);
+        islandGarrisonCap = getInt(p, "islandGarrisonCap", islandGarrisonCap);
+        idleControlTicks = getInt(p, "idleControlTicks", idleControlTicks);
+        idleStallTicks = getInt(p, "idleStallTicks", idleStallTicks);
+        idleControlCooldownTicks = getInt(p, "idleControlCooldownTicks", idleControlCooldownTicks);
         archPersonality = getString(p, "archPersonality", getString(p, "ai_personality", archPersonality));
         archRandomness = getDouble(p, "archRandomness", getDouble(p, "randomness", archRandomness));
         archRandomTopK = getInt(p, "archRandomTopK", archRandomTopK);
@@ -317,6 +327,10 @@ public final class CommanderConfig {
                 boolSys("rwcommander.use_onnx", archUseOnnx));
         archEmergencyBaseHpFraction = doubleSys("rwcommander.archEmergencyBaseHpFraction", archEmergencyBaseHpFraction);
         useLegacyTsv = boolSys("rwcommander.useLegacyTsv", useLegacyTsv);
+        islandGarrisonCap = intSys("rwcommander.islandGarrisonCap", islandGarrisonCap);
+        idleControlTicks = intSys("rwcommander.idleControlTicks", idleControlTicks);
+        idleStallTicks = intSys("rwcommander.idleStallTicks", idleStallTicks);
+        idleControlCooldownTicks = intSys("rwcommander.idleControlCooldownTicks", idleControlCooldownTicks);
         archPersonality = System.getProperty("rwcommander.ai_personality",
                 System.getProperty("rwcommander.archPersonality", archPersonality));
         archRandomness = doubleSys("rwcommander.archRandomness",
@@ -410,7 +424,12 @@ public final class CommanderConfig {
                 + "archOutcomeSuperweaponSeconds=" + d.archOutcomeSuperweaponSeconds + "\n"
                 + "archOutcomeSectorPx=" + d.archOutcomeSectorPx + "\n"
                 + "archOutcomeHazardPenalty=" + d.archOutcomeHazardPenalty + "\n"
-                + "archOutcomeSuperweaponBias=" + d.archOutcomeSuperweaponBias + "\n";
+                + "archOutcomeSuperweaponBias=" + d.archOutcomeSuperweaponBias + "\n"
+                + "useLegacyTsv=" + d.useLegacyTsv + "\n"
+                + "islandGarrisonCap=" + d.islandGarrisonCap + "\n"
+                + "idleControlTicks=" + d.idleControlTicks + "\n"
+                + "idleStallTicks=" + d.idleStallTicks + "\n"
+                + "idleControlCooldownTicks=" + d.idleControlCooldownTicks + "\n";
     }
 
     /**

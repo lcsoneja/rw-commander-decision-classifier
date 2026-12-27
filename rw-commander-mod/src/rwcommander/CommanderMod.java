@@ -26,6 +26,7 @@ import io.github.rwx.mod.api.WorldPosition;
 import kotlin.Unit;
 import rwcommander.engine.CommanderArchitecture;
 import rwcommander.engine.TeamStrategyBoard;
+import rwcommander.engine.UnitAssignmentTracker;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -64,6 +65,8 @@ public class CommanderMod extends JvmMod {
     private SituationSummarizer summarizer;
     private OptionGenerator optionGenerator;
     private Layer1Controller layer1Controller;
+    private UnitAssignmentTracker assignmentTracker;
+    private int controlSeq = 0;
     private Validator validator;
     private rwcommander.engine.FeasibilityGuard feasibilityGuard;
     private final ActionExecutor executor = new ActionExecutor();
@@ -190,8 +193,9 @@ public class CommanderMod extends JvmMod {
         summarizer = new SituationSummarizer(cfg);
         optionGenerator = new OptionGenerator(cfg);
         layer1Controller = new Layer1Controller(cfg);
+        assignmentTracker = new UnitAssignmentTracker(cfg);
         validator = new Validator(cfg);
-        feasibilityGuard = new rwcommander.engine.FeasibilityGuard();
+        feasibilityGuard = new rwcommander.engine.FeasibilityGuard(cfg);
         engine = new DecisionEngine(cfg);
         architecture = new CommanderArchitecture(cfg, statsTable, engine);
         if (teamBoard != null) {
@@ -495,6 +499,8 @@ public class CommanderMod extends JvmMod {
                 api.getGame().info("[RWCommander] architecture tick " + tick + " " + archLine);
                 appendHudLine("[ARCH] " + archLine);
             }
+            syncRuntimeStats(api);
+            runIdleControl(api, snap, tick, baseUnderAttack);
             if (!baseUnderAttack) {
                 emergencyDecisionActive = false;
                 return;
@@ -549,6 +555,7 @@ public class CommanderMod extends JvmMod {
             architecture.eventRefresh(snap, EngineBridge.currentMapPath(), baseUnderAttack);
             refreshTeamContext(api);
             List<String> archLines = architecture.evaluate(snap, baseUnderAttack, baseHpFraction, tick);
+            syncRuntimeStats(api);
             for (String archLine : archLines) {
                 api.getGame().info("[RWCommander] architecture tick " + tick + " " + archLine);
                 appendHudLine("[ARCH] " + archLine);
@@ -577,6 +584,63 @@ public class CommanderMod extends JvmMod {
                 api.getGame().error("[RWCommander] decision failed; will retry next cycle", t);
             } catch (Throwable ignored) {
             }
+        }
+    }
+
+    /** Copies per-match architecture/terrain/control counters into the report stats. */
+    private void syncRuntimeStats(Api api) {
+        if (stats == null) return;
+        if (optionGenerator != null) {
+            stats.blockedUnreachableBuilds = optionGenerator.totalBlockedUnreachableBuilds();
+            stats.domainRedirectCount = optionGenerator.totalDomainRedirectCount();
+            List<String> warnings = optionGenerator.drainWarnings();
+            for (String w : warnings) {
+                api.getGame().warning("[RWCommander] " + w, null);
+                appendHudLine("[MAP] " + w);
+            }
+        }
+        if (architecture != null && architecture.outcomeMemory() != null) {
+            stats.catastrophicAoeThreat = architecture.outcomeMemory().catastrophicAoeThreat();
+        }
+        if (assignmentTracker != null) {
+            stats.idleCombatUnitRatio = assignmentTracker.idleCombatRatio();
+        }
+    }
+
+    /**
+     * Runs every architecture cadence (30 ticks): refreshes the unit assignment tracker and,
+     * when stalled mobile combat units exist, issues at most one low-rate control order.
+     * This runs even when the commander posture is HOLD.
+     */
+    private void runIdleControl(Api api, ObservationSnapshot snap, long tick, boolean baseUnderAttack) {
+        if (assignmentTracker == null || snap == null) return;
+        assignmentTracker.update(snap, tick);
+        if (stats != null) stats.idleCombatUnitRatio = assignmentTracker.idleCombatRatio();
+        if (cfg.observeOnly) return;
+        DecisionOption ctrl = assignmentTracker.planControl(snap, tick, baseUnderAttack);
+        if (ctrl == null) return;
+        String veto = executor.revalidate(snap, ctrl);
+        if (veto != null) {
+            if (stats != null) stats.controlOrdersFailed++;
+            api.getGame().warning("[RWCommander] control order " + ctrl.id + " vetoed: " + veto, null);
+            return;
+        }
+        ActionExecutor.Result r = executor.execute(api, snap, ctrl, matchId, 1_000_000 + (controlSeq++),
+                cfg.targetTeam);
+        if (r.accepted) {
+            if (stats != null) {
+                stats.controlOrdersSubmitted++;
+                stats.ordersSubmitted++;
+            }
+            api.getGame().info("[RWCommander] control order accepted: " + r.order);
+            appendHudLine("[CTRL] " + ctrl.summary);
+        } else {
+            if (stats != null) {
+                stats.controlOrdersFailed++;
+                stats.ordersFailed++;
+                stats.recordError("control order rejected: " + r.message);
+            }
+            api.getGame().warning("[RWCommander] control order rejected: " + r.order + " (" + r.message + ")", null);
         }
     }
 
@@ -1707,6 +1771,9 @@ public class CommanderMod extends JvmMod {
 
     private void resetMatchState() {
         tracker.reset();
+        if (optionGenerator != null) optionGenerator.resetMatchCounters();
+        if (assignmentTracker != null) assignmentTracker.reset();
+        controlSeq = 0;
         if (architecture != null) architecture.reset();
         cooldownUntil.clear();
         lastPosture = null;

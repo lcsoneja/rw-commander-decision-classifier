@@ -74,6 +74,31 @@ public final class ThreatMatrix {
                 lanchester, weights);
     }
 
+    /**
+     * Keeps the previous composition memory with a rolling decay instead of instantiating
+     * to zero the moment enemies leave line of sight. Fresh observations always dominate.
+     */
+    public static ThreatMatrix withDecay(ThreatMatrix fresh, ThreatMatrix previous, double decay) {
+        if (previous == null) return fresh == null ? empty() : fresh;
+        double d = clamp(decay);
+        if (fresh == null || fresh.visibleCount == 0) {
+            Map<String, Double> w = new LinkedHashMap<>();
+            w.put("antiAir", clamp(previous.percentAir * d));
+            w.put("antiArmor", clamp(previous.percentArmored * d));
+            w.put("antiSwarm", clamp(previous.percentSwarm * d));
+            w.put("antiLongRange", clamp(previous.percentLongRange * d));
+            return new ThreatMatrix(0, w.get("antiAir"), w.get("antiArmor"), w.get("antiSwarm"),
+                    w.get("antiLongRange"), previous.lanchesterThreat * d, w);
+        }
+        Map<String, Double> w = new LinkedHashMap<>();
+        w.put("antiAir", Math.max(fresh.percentAir, clamp(previous.percentAir * d)));
+        w.put("antiArmor", Math.max(fresh.percentArmored, clamp(previous.percentArmored * d)));
+        w.put("antiSwarm", Math.max(fresh.percentSwarm, clamp(previous.percentSwarm * d)));
+        w.put("antiLongRange", Math.max(fresh.percentLongRange, clamp(previous.percentLongRange * d)));
+        return new ThreatMatrix(fresh.visibleCount, w.get("antiAir"), w.get("antiArmor"), w.get("antiSwarm"),
+                w.get("antiLongRange"), Math.max(fresh.lanchesterThreat, previous.lanchesterThreat * d), w);
+    }
+
     private static double clamp(double v) {
         if (Double.isNaN(v) || Double.isInfinite(v)) return 0.0;
         return Math.max(0.0, Math.min(1.0, v));

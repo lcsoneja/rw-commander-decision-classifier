@@ -1,5 +1,6 @@
 package rwcommander.engine;
 
+import io.github.rwx.mod.api.UnitAvailableAction;
 import io.github.rwx.mod.api.UnitRuntimeState;
 import rwcommander.CommanderConfig;
 import rwcommander.DecisionEngine;
@@ -123,6 +124,20 @@ public final class Layer2Controller {
 
         double[] utility = UtilityAI.teamUtilities(snap, prof, t, intents, map, baseUnderAttack,
                 baseHpFraction, tick);
+        OutcomeMemory memory = decoder.outcomeMemory();
+        boolean catastrophic = memory != null && memory.catastrophicAoeThreat();
+        boolean pivotFeasible = !catastrophic || activeModCanCounter(snap, prof);
+        boolean pivotCooldown = catastrophic && memory != null && !memory.pivotAllowed(tick);
+        boolean catastrophicPivot = catastrophic && pivotFeasible && !pivotCooldown;
+        if (catastrophicPivot) {
+            // Strict pivot priority: Base Under Attack > Catastrophic AoE Threat > Failed Wave Counter > Economy/Tech.
+            int di = TeamDirective.indexOf(TeamDirective.TEAM_DEFEND);
+            utility[di] = Math.max(utility[di], 0.95);
+            int ei = TeamDirective.indexOf(TeamDirective.ECONOMIC_BOOM);
+            int ti = TeamDirective.indexOf(TeamDirective.TECH_RACE);
+            utility[ei] = Math.min(utility[ei], 0.20);
+            utility[ti] = Math.min(utility[ti], 0.20);
+        }
         // Belief-state scouting trigger and economy projection nudge only the utility prior;
         // legality and the ONNX blend are unchanged.
         boolean scoutTrigger = beliefState != null && beliefState.shouldScout(tick);
@@ -185,6 +200,12 @@ public final class Layer2Controller {
         if (emergency) {
             chosen = TeamDirective.TEAM_DEFEND;
             chosenIdx = TeamDirective.indexOf(chosen);
+        } else if (catastrophicPivot) {
+            // A latched catastrophic AoE loss pivots to the defensive counter role when the active mod
+            // actually has an attack-capable counter and the 1500-tick post-pivot cooldown allows it.
+            chosen = TeamDirective.TEAM_DEFEND;
+            chosenIdx = TeamDirective.indexOf(chosen);
+            memory.notePivot(tick);
         }
         double chosenScore = finalScores[chosenIdx];
         double conf = Math.max(0.0, Math.min(1.0, chosenScore));
@@ -209,6 +230,11 @@ public final class Layer2Controller {
                 .append(" belief=").append(beliefState == null ? "n/a"
                         : beliefState.dominantHypothesis() + "/" + fmt(beliefState.uncertainty()))
                 .append(" scoutTrigger=").append(scoutTrigger)
+                .append(" catastrophic_aoe_threat=").append(catastrophic)
+                .append(" pivotFeasible=").append(pivotFeasible)
+                .append(" pivotCooldown=").append(pivotCooldown)
+                .append(" pivotPriority=")
+                .append(OutcomeMemory.PIVOT_PRIORITY[emergency ? 0 : (catastrophic ? 1 : 3)])
                 .append("]");
         String evidence = ev.toString();
 
@@ -282,6 +308,32 @@ public final class Layer2Controller {
             sb.append(fmt(v[i]));
         }
         return sb.toString();
+    }
+
+    /**
+     * Active-mod feasibility check before a counter-role pivot: true when we already own an
+     * attack-capable mobile unit, or when at least one available production/build action is
+     * attack-capable (or its profile is not known yet, so we do not block blindly).
+     */
+    static boolean activeModCanCounter(ObservationSnapshot snap, ModProfile prof) {
+        if (snap == null) return false;
+        ModProfile profile = prof == null ? ModProfile.empty() : prof;
+        for (UnitRuntimeState u : snap.own) {
+            if (u == null || u.isBuilding()) continue;
+            UnitProfile p = profile.get(u.getTypeId());
+            Boolean canAttack = u.getCanAttack();
+            if (p != null && p.canAttack) return true;
+            if (canAttack != null && canAttack) return true;
+        }
+        for (UnitRuntimeState u : snap.own) {
+            if (u == null || u.getAvailableActions() == null) continue;
+            for (UnitAvailableAction a : u.getAvailableActions()) {
+                if (a == null || !a.getAvailable() || a.getUnitTypeId() == null) continue;
+                UnitProfile p = profile.get(a.getUnitTypeId());
+                if (p == null || p.canAttack) return true;
+            }
+        }
+        return false;
     }
 
     private static double ownPower(ObservationSnapshot snap, ModProfile prof) {

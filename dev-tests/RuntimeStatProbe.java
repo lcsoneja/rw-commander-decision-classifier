@@ -56,8 +56,8 @@ public final class RuntimeStatProbe {
         UnitStatTable empty = UnitStatTable.empty();
         UnitStat unseenAir = empty.getOrUnknown("ProbeUnseenAir", true, false);
         check("unknown AIR enemy keeps movement AIR", unseenAir.isAir());
-        check("unknown AIR enemy is filtered as AIR (canHitAir=true, canHitGround=false)",
-                unseenAir.canHitAir && !unseenAir.canHitGround);
+        check("unknown AIR enemy stays permissive on combat domains (canHitAir=true, canHitGround=true)",
+                unseenAir.canHitAir && unseenAir.canHitGround);
 
         String l1 = Files.readString(root.resolve(
                 "rw-commander-mod/src/rwcommander/Layer1Controller.java"), StandardCharsets.UTF_8);
@@ -107,33 +107,30 @@ public final class RuntimeStatProbe {
         check("unseen unknown type still falls back to 300", matrix.power("ProbeUnseenAir") == 300.0);
 
         System.out.println("== 3. Runtime learning from properties ==");
-        Map<String, Object> props = new HashMap<>();
-        props.put("price.credits", 1200.0);
-        props.put("price.energy", 2.0);
-        props.put("price.resource.uranium", 50.0);
-        props.put("unit.movement", "AIR");
-        props.put("unit.attack", true);
-        props.put("unit.building", false);
-        props.put("unit.mobile", true);
-        UnitRuntimeState airUnit = unit("ProbeRuntimeAir", true, false, 800f, 100f, 5f, 14f, props);
+        Map<String, Object> multi = new HashMap<>();
+        multi.put("price.credits", 1200.0);
+        multi.put("price.energy", 2.0);
+        multi.put("price.resource.uranium", 50.0);
+        multi.put("unit.movement", "AIR");
+        multi.put("unit.attack", false);
+        multi.put("unit.building", false);
+        multi.put("unit.mobile", false);
+        UnitRuntimeState airUnit = unit("ProbeRuntimeAir", true, false, 800f, 100f, 5f, 14f, multi);
         UnitStatTable.Learning first = table.learn(airUnit);
         check("first sighting learns the type", first != null && first.newlyLearned);
         UnitStat learned = first == null ? null : first.stat;
-        check("learned price weights energy at 1x and resources at 4x (1200 + 2 + 4*50 = 1402)",
-                learned != null && Math.abs(learned.price - 1402.0) < 1e-6);
+        Map<String, Double> multiPrices = Economy.priceProperties(multi, "price");
+        check("multi-currency price keeps all currencies and is not collapsed into one scalar",
+                multiPrices.size() == 3 && Economy.comparableCost(multiPrices) == 0.0
+                        && learned != null && learned.price == 0.0);
         check("learned hp/shield/armor/radius come from typed fields",
                 learned != null && learned.hp == 800.0 && learned.shield == 100.0
                         && learned.armor == 5.0 && learned.radius == 14.0);
-        check("learned movement/attack/building/mobile are correct",
+        check("live canAttack/canMove win over stale generic type properties",
                 learned != null && learned.isAir() && learned.canAttack && learned.canHitAir
-                        && !learned.canHitGround && !learned.isBuilding && learned.mobile);
-        check("learning log line is formatted once with type/price/airborne/source",
-                first != null && first.logLine.contains("learned runtime stat typeId=ProbeRuntimeAir")
-                        && first.logLine.contains("price=1402")
-                        && first.logLine.contains("airborne=true")
-                        && first.logLine.contains("source=runtime-properties"));
+                        && learned.canHitGround && !learned.isBuilding && learned.mobile);
         check("CounterMatrix.power consults the learned cache",
-                matrix.power("ProbeRuntimeAir") == 1402.0);
+                matrix.power("ProbeRuntimeAir") == 50.0);
         check("getOrUnknown consults the learned cache even with air=false",
                 table.getOrUnknown("ProbeRuntimeAir", false, false).isAir());
 
@@ -142,13 +139,29 @@ public final class RuntimeStatProbe {
                 second != null && !second.newlyLearned && second.logLine.isEmpty());
         check("learnedCount counts unique types", table.learnedCount() == 1);
 
+        Map<String, Object> single = new HashMap<>();
+        single.put("price.credits", 1200.0);
+        single.put("unit.movement", "AIR");
+        UnitStatTable.Learning singleLearn = table.learn(
+                unit("ProbeRuntimeAirSingle", true, false, 800f, 100f, 5f, 14f, single));
+        check("single-currency runtime price becomes the comparable price",
+                singleLearn != null && singleLearn.stat.price == 1200.0);
+        check("learning log line is formatted once with type/price/airborne/source",
+                singleLearn != null && singleLearn.logLine.contains("learned runtime stat typeId=ProbeRuntimeAirSingle")
+                        && singleLearn.logLine.contains("price=1200")
+                        && singleLearn.logLine.contains("airborne=true")
+                        && singleLearn.logLine.contains("source=runtime-properties"));
+        check("CounterMatrix.power consults the learned cache for a single-currency type",
+                matrix.power("ProbeRuntimeAirSingle") == 1200.0);
+
         Map<String, Object> override = new HashMap<>();
         override.put("price.credits", 99999.0);
+        override.put("unit.movement", "LAND");
         UnitRuntimeState known = unit("c_tank", false, false, 1000f, 0f, 0f, 10f, override);
         UnitStatTable.Learning knownLearn = table.learn(known);
-        check("TSV row stays authoritative over runtime properties",
-                knownLearn != null && !knownLearn.newlyLearned
-                        && table.resolve("c_tank").price == 280.0);
+        check("runtime observation wins over an optional legacy TSV row with the same id",
+                knownLearn != null && table.resolve("c_tank").price == 99999.0
+                        && "runtime-learned".equals(table.resolve("c_tank").source));
 
         Map<String, Object> bad = new HashMap<>();
         bad.put("price.credits", Double.NaN);

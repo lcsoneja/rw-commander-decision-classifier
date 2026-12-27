@@ -86,6 +86,12 @@ public final class ActionExecutor {
         UnitCommandTarget target = null;
         String actionId = null;
         String buildType = null;
+        boolean unitTargetKind = "ATTACK_UNIT".equals(o.kind) || "GUARD_UNIT".equals(o.kind)
+                || "REPAIR_UNIT".equals(o.kind) || "RECLAIM_UNIT".equals(o.kind)
+                || "LOAD_INTO_UNIT".equals(o.kind) || "LOAD_UP_UNIT".equals(o.kind);
+        Long targetUnitId = unitTargetKind
+                ? (o.targetUnitId != null ? o.targetUnitId : o.targetEnemyId)
+                : o.targetUnitId;
         if ("BUILD".equals(o.kind)) {
             type = UnitCommandType.BUILD;
             target = new UnitCommandTarget.Point(new WorldPosition(o.targetX, o.targetY, 0f));
@@ -94,17 +100,28 @@ public final class ActionExecutor {
             type = UnitCommandType.CUSTOM_ACTION;
             target = new UnitCommandTarget.Point(new WorldPosition(o.targetX, o.targetY, 0f));
             actionId = o.action.getActionId();
-        } else if ("ATTACK_MOVE".equals(o.kind)) {
-            type = UnitCommandType.ATTACK_MOVE;
-            target = new UnitCommandTarget.Point(new WorldPosition(o.targetX, o.targetY, 0f));
-        } else if ("MOVE".equals(o.kind)) {
-            type = UnitCommandType.MOVE;
-            target = new UnitCommandTarget.Point(new WorldPosition(o.targetX, o.targetY, 0f));
+        } else if ("MOVE".equals(o.kind) || "ATTACK_MOVE".equals(o.kind) || "PATROL".equals(o.kind)
+                || "ATTACK_UNIT".equals(o.kind) || "GUARD_UNIT".equals(o.kind)
+                || "REPAIR_UNIT".equals(o.kind) || "RECLAIM_UNIT".equals(o.kind)
+                || "LOAD_INTO_UNIT".equals(o.kind) || "LOAD_UP_UNIT".equals(o.kind)
+                || "STOP".equals(o.kind) || "SET_RALLY".equals(o.kind)) {
+            type = UnitCommandType.valueOf(o.kind);
+            if (unitTargetKind && targetUnitId != null) {
+                target = new UnitCommandTarget.Unit(targetUnitId);
+            } else if (unitTargetKind) {
+                return new Result(false, o.kind, "missing unit target for " + o.kind);
+            } else if (!"STOP".equals(o.kind)) {
+                if (o.targetX == null || o.targetY == null) {
+                    return new Result(false, o.kind, "missing target for " + o.kind);
+                }
+                target = new UnitCommandTarget.Point(new WorldPosition(o.targetX, o.targetY, 0f));
+            }
         } else {
             return new Result(false, o.kind, "unsupported option kind " + o.kind);
         }
         String order = o.id + ": " + type + " units=" + o.unitIds + " target="
-                + (o.targetX == null ? "none" : (Math.round(o.targetX) + "," + Math.round(o.targetY)))
+                + (targetUnitId != null ? "unit:" + targetUnitId
+                : (o.targetX == null ? "none" : (Math.round(o.targetX) + "," + Math.round(o.targetY))))
                 + (actionId == null ? "" : " action=" + actionId)
                 + (buildType == null ? "" : " build=" + buildType);
         try {

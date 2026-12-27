@@ -70,6 +70,12 @@ public final class MatchStats {
     public int basesLost;
     public int unitsProduced;
     public int unitsLost;
+    public int controlOrdersSubmitted;
+    public int controlOrdersFailed;
+    public int blockedUnreachableBuilds;
+    public int domainRedirectCount;
+    public double idleCombatUnitRatio;
+    public boolean catastrophicAoeThreat;
     public boolean finished;
     public String lastSummary = "";
     public String lastChosen = "";
