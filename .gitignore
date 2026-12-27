@@ -1,0 +1,24 @@
+# Large binaries / generated artifacts (never commit)
+backups/
+dist/
+libs/
+models/
+test-assets/
+rwx/
+rw-commander-mod/dist/
+rw-commander-mod/build/
+rw-commander-mod/hud/build/
+rw-commander-mod/models/
+rw-commander-mod/assets/models/
+dev-tests/runs/
+dev-tests/classes/
+dev-tests/bin/
+*.jar
+*.onnx
+*.class
+*.log
+__pycache__/
+.gradle/
+*.png
+dev-tests/*.txt
+tools/jdk-*/

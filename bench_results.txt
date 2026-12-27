@@ -1,0 +1,36 @@
+
+=== qwen3-4b-q2k ===
+1. choice PASS 2.5s got=A_copper_tile_12_10
+2. choice PASS 2.4s got=A_move_builder_north_to_build_defense
+3. choice PASS 2.3s got=A_build_solar_panels
+4. choice FAIL 2.3s got=B_attack_wraiths
+5. noul PASS 2.2s p=0.0
+6. noul PASS 2.3s p=0.9
+7. noul PASS 2.3s p=1.0
+8. noul PASS 2.2s p=1.0
+9. noul PASS 2.3s p=1.0
+10. noul PASS 2.3s p=0.3
+11. score PASS 2.3s score=10.0 target=9
+12. score PASS 2.2s score=2.0 target=1
+13. score PASS 2.2s score=10.0 target=9
+14. choice FAIL 2.3s got=B_drill_anyway
+15. noul PASS 2.3s p=1.0
+RESULT qwen3-4b-q2k: 13/15 avg 2.3s/call
+
+=== qwen25-3b-q4 ===
+1. choice PASS 5.9s got=A_copper_tile_12_10
+2. choice PASS 2.3s got=A_move_builder_north_to_build_defense
+3. choice PASS 2.3s got=A_build_solar_panels
+4. choice PASS 2.3s got=A_retreat_to_repair_point
+5. noul PASS 2.3s p=0.0
+6. noul PASS 2.3s p=1.0
+7. noul PASS 2.2s p=1.0
+8. noul PASS 2.3s p=1.0
+9. noul FAIL 2.3s p=0.0
+10. noul PASS 2.2s p=0.0
+11. score PASS 2.2s score=8.0 target=9
+12. score PASS 2.2s score=3.0 target=1
+13. score PASS 2.2s score=9.0 target=9
+14. choice PASS 2.3s got=A_walls_on_west_side
+15. noul PASS 2.2s p=1.0
+RESULT qwen25-3b-q4: 14/15 avg 2.5s/call

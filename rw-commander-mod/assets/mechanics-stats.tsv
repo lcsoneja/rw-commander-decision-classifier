@@ -1,0 +1,401 @@
+id	price	hp	armor	radius	movement	canAttack	canHitGround	canHitAir	canHitSea	range	reload	damage	isBuilding	builtFrom	source	speed	buildSpeed	areaDamage	splashRadius	energyMax	energyUsage	canBuildCount	transportCap
+40mmMech	6000	2000	0	22	OVER_CLIFF	1	1	0	0	250	28	50	0		aea-v1.6-ini	0.7	30.2	170	100	1	0	0	0
+6_faction_picker_UnlimitedCredFactory	500	2000	0	16	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0	0	0	0	0	0	0
+AEAExperimentalFactory	11000	4500	0	80	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.0012	0	0	0	0	0	0
+AEAamphibiousJet	1800	550	0	16	AIR	1	1	1	0	180	110	110	0		aea-v1.6-ini	1.5	14.2	0	0	0	0	0	0
+AEAamphibiousJet_transition	1800	550	0	16	AIR	1	1	1	0	180	110	110	0		aea-v1.6-ini	0	14.2	0	0	0	0	0	0
+AEAamphibiousJet_underwater	1800	550	0	16	WATER	1	1	0	1	100	110	110	0		aea-v1.6-ini	0.4	14.2	0	0	0	0	0	0
+AEAc_turret_t1	500	700	0	16	NONE	1	1	0	0	200	30	41	1		aea-v1.6-ini	0	0.0008	0	0	0	0	0	0
+AEAc_turret_t1_artillery	1850	1100	0	16	NONE	1	1	0	0	360	220.2	150	1		aea-v1.6-ini	0	32	150	40	0	0	0	0
+AEAc_turret_t2_flame	1000	1800	0	16	NONE	1	1	0	0	180	4	7	1		aea-v1.6-ini	0	0.0008	7	100	0	0	0	0
+AEAc_turret_t2_gun	2000	1400	0	16	NONE	1	1	0	0	250	20	44	1		aea-v1.6-ini	0	0.0008	0	0	0	0	0	0
+AEAc_turret_t3_gun	10000	3500	0	16	NONE	1	1	0	0	320	13	44	1		aea-v1.6-ini	0	0.0008	0	0	0	0	0	0
+AiT2MechFactory	5500	2400	0	35	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.001	0	0	0	0	1	0
+AiT2seaFactory	3500	2500	0	55	WATER	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.00025	0	0	0	0	0	0
+BattleCruiser	10000	6500	0	30	WATER	1	1	1	1	330	120	858.333	0	seaFactory	aea-v1.6-ini	0.5	69.3	150	50	0	0	1	0
+Builder Ship	500	300	0	17	WATER	1	0	0	0	250	10	10	0	seaFactory	aea-v1.6-ini	0.7	0.0025	0	0	0	0	9	0
+Builder Ship T2	5000	600	0	17	WATER	1	0	0	0	250	10	10	0		aea-v1.6-ini	0.9	33.3	0	0	0	0	11	0
+CombatOff	6800	1500	0	17	HOVER	1	1	1	1	200	30	61.25	0	NONE	aea-v1.6-ini	1	0.0005	0	0	0	0	7	0
+Corvette	1250	1500	0	20	WATER	1	1	0	1	275	120	173.333	0	seaFactory	aea-v1.6-ini	0.8	12.6	100	40	3	0	0	0
+Destroyer	5000	3500	0	25	WATER	1	1	0	1	280	120	366	0	seaFactory	aea-v1.6-ini	0.5	24.8	120	65	0	0	0	0
+DreadNought	60000	12000	0	40	WATER	1	1	1	1	350	120	1778.73	0	seaFactory	aea-v1.6-ini	0.5	98.2	160	80	60	0	2	0
+DreadNought Cannons	50000	12000	0	40	WATER	1	1	1	1	630	120	2428.73	0	none	aea-v1.6-ini	0	0.00019	250	100	60	0	2	0
+EAP	72000	8000	0	45	HOVER	1	1	1	1	290	498	2340.6	0	experimentalLandFactory	aea-v1.6-ini	0.55	93.3	510	250	0	0	0	0
+EAP-P	72000	8000	0	45	HOVER	0	0	0	0	190	0	0	0		aea-v1.6-ini	1.2	93.3	0	0	15	0	0	0
+EkInfantryJetpackFlying	1100	100	0	7	AIR	1	1	1	0	200	14	11	0		aea-v1.6-ini	1.8	0.0025	0	0	25	0	0	0
+EkSelenium	16000	4500	0	23	WATER	1	1	1	0	290	60	500	0		aea-v1.6-ini	0.9	0.0003	180	70	5.5	0	0	0
+EkSeleniumDived	17000	4800	0	23	WATER	1	1	0	1	270	60	220	0	seaFactory	aea-v1.6-ini	0.75	0.0003	180	70	6	0	0	0
+EkThunderhead	6500	2800	0	36	WATER	1	1	1	0	420	120	301	0	seaFactory	aea-v1.6-ini	0.8	42.8	250	100	1	0	0	0
+EkTitanMech	274000	12000	10	44	OVER_CLIFF_WATER	1	1	1	0	360	4	446	0		aea-v1.6-ini	0.45	135.5	180	100	30	0	0	0
+ExtractorT1	700	800	0	16	NONE	0	0	0	0	210	80	0	1		aea-v1.6-ini	0	28	0	0	0	0	0	0
+ExtractorT2	1900	1000	0	16	NONE	0	0	0	0	210	80	0	1		aea-v1.6-ini	0	32	0	0	0	0	0	0
+ExtractorT3	4400	2000	0	16	NONE	0	0	0	0	210	80	0	1		aea-v1.6-ini	0	45	0	0	0	0	0	0
+ExtractorT4	7900	2400	0	16	NONE	0	0	0	0	210	80	0	1		aea-v1.6-ini	0	0.002	0	0	0	0	0	0
+ExtractorT5	12700	2800	0	16	NONE	0	0	0	0	210	80	0	1		aea-v1.6-ini	0	0.002	0	0	0	0	0	0
+ExtractorT6	18500	3500	0	16	NONE	0	0	0	0	210	80	0	1		aea-v1.6-ini	0	0.002	0	0	0	0	0	0
+ExtractorT7	26000	4200	0	16	NONE	0	0	0	0	210	80	0	1		aea-v1.6-ini	0	0.002	0	0	0	0	0	0
+ExtractorT8	35900	5000	0	16	NONE	0	0	0	0	210	80	0	1		aea-v1.6-ini	0	0.002	0	0	0	0	0	0
+FirebeeFire	1	1	9999	0	AIR	1	0	0	0	280	3	81	0		aea-v1.6-ini	0	0	80	210	22	0	0	0
+Frigate	3500	2200	0	20	WATER	1	1	1	0	290	120	432112	0	seaFactory	aea-v1.6-ini	0.75	0.0011	140	50	6	0	0	0
+Invisiblesniper	1000	60	0	6	LAND	1	1	0	0	360	190	210	0		aea-v1.6-ini	0.1	0.0007	0	0	0	0	0	0
+Isniper	600	60	0	6	LAND	1	1	0	0	360	40	22	0		aea-v1.6-ini	1.2	8.8	0	0	0	0	0	0
+IsniperHelicopter	600	60	0	6	LAND	1	1	0	0	320	190	105	0		aea-v1.6-ini	1.2	8.8	0	0	0	0	0	0
+IsniperLong	1000	60	0	6	LAND	1	1	0	0	360	190	100	0		aea-v1.6-ini	0.23	0.0007	0	0	0	0	0	0
+MAE-1	3525	150	0	17	AIR	1	1	1	0	170	50	30	0	airFactory	aea-v1.6-ini	2.25	0.002	0	0	0	0	0	0
+MDAWall	350	1100	0	16	NONE	0	0	0	0	0	0	0	1	adv_builder	mda-v3.1-ini	0	0.002	0	0	0	0	0	0
+MDAWallT2	850	2200	0	16	NONE	0	0	0	0	0	0	0	1	combatEngineer	mda-v3.1-ini	0	0.001	0	0	0	0	0	0
+NuclearDrone	25200	250	0	5	AIR	1	1	1	1	9	30	1500	0	experimentalLandFactory	aea-v1.6-ini	1.9	21.3	1500	250	0	0	0	0
+Oceanic Fabricator	1500	500	0	25	WATER	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.001	0	0	0	0	0	0
+Oceanic Fabricator T2	4500	1000	0	25	WATER	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.0005	0	0	0	0	0	0
+Oceanic Fabricator T3	5000	2200	0	25	WATER	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.0005	0	0	0	0	0	0
+Radar Truck	2000	300	0	11	LAND	0	0	0	0	0	240	0	0	landFactory	aea-v1.6-ini	0.9	8.4	0	0	0	0	0	0
+S-1	1000	100	0	15	AIR	0	0	0	0	9	30	0	0	airFactory	aea-v1.6-ini	2.25	0.002	0	0	0	0	0	1
+S-2	2750	575	0	30	AIR	0	0	0	0	9	30	0	0	airFactory	aea-v1.6-ini	1.5	0.002	0	0	0	0	0	6
+Skirmisher	700	300	0	13	LAND	1	1	0	0	150	40	24	0	mechFactory	aea-v1.6-ini	0.9	7.8	0	0	4	0	0	0
+SkirmisherBuffed	700	300	0	13	LAND	1	1	0	0	120	50	30	0	mechFactory	aea-v1.6-ini	1.2	7.2	0	0	4	0	0	0
+SluggerX7	6800	1600	0	22	OVER_CLIFF	1	1	0	0	280	100	61	0		aea-v1.6-ini	0.6	42.8	60	50	1	0	0	0
+SluggerX7_60-80m	6800	1600	0	22	OVER_CLIFF	1	1	0	0	280	100	61	0		aea-v1.6-ini	0.6	42.8	60	50	1	0	0	0
+Sub Glider	750	450	0	18	WATER	1	1	0	1	150	100	28	0	seaFactory	aea-v1.6-ini	0.9	7.7	0	0	0	0	0	0
+Sub Turret	1000	800	0	17	WATER	1	1	0	1	220	70	91	1		aea-v1.6-ini	0	30	90	40	0	0	0	0
+Sub Turret Surfaced	1000	800	0	17	WATER	1	0	1	0	250	70	182	1	none	aea-v1.6-ini	0	0.001	90	20	0	0	0	0
+Sub Turret Surfaced T2	1000	1200	0	17	WATER	1	0	1	0	275	80	222	1	none	aea-v1.6-ini	0	0.001	110	20	0	0	0	0
+Sub Turret Surfaced T3	1000	2000	0	17	WATER	1	0	1	0	300	100	272	1	none	aea-v1.6-ini	0	0.001	135	20	0	0	0	0
+Sub Turret T2	3400	1200	0	17	WATER	1	1	0	1	260	80	126	1	none	aea-v1.6-ini	0	0.001	125	40	0	0	0	0
+Sub Turret T3	9400	2000	0	17	WATER	1	1	0	1	300	100	351	1	none	aea-v1.6-ini	0	0.001	350	60	0	0	0	0
+Swallowtail	5900	400	0	16	AIR	1	1	1	0	180	10	47.2727	0	airFactory	aea-v1.6-ini	1.8	33.3	30	55	4	0	0	0
+T2landFactory	2700	2000	0	35	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.0004	0	0	0	0	1	0
+T2seaFactory	3500	2500	0	55	WATER	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.00025	0	0	0	0	0	0
+T3seaFactory	4400	6000	0	55	WATER	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.00025	0	0	0	0	0	0
+Tesla Tank	4000	2600	0	22	LAND	1	1	1	0	220	60	130	0	landFactory	aea-v1.6-ini	0.75	27.7	0	0	0	0	0	0
+Turret Bunker	6000	5800	0	35	NONE	1	1	0	0	280	150	200	1	builder	aea-v1.6-ini	0	0.0004	200	65	0	0	0	0
+Turret Bunker2	12000	8000	12	35	NONE	1	1	0	0	310	120	440	1	builder	aea-v1.6-ini	0	0.00025	220	65	0	0	0	0
+Typhoon	1000	500	0	16	HOVER	1	1	1	0	140	100	16	0	landFactory	aea-v1.6-ini	1.6	10.2	0	0	0	0	0	4
+aaBeamGunship	6000	2500	0	22	AIR	1	0	1	0	280	20	22	0	airFactory	rwx-ini	1	35	0	0	6	0	0	0
+aaBeamGunship_afterburn	0	0	0	0	AIR	0	0	0	0	0	0	0	0	IGNORE	rwx-ini	2.3	0	0	0	0	0	0	0
+achillesTank	5100	900	1	20	LAND	1	1	0	0	280	80	275	0	landFactory	aea-v1.6-ini	0.6	33.3	0	0	0	0	0	0
+airBuilder	1250	175	0	17	AIR	0	0	0	0	170	50	0	0	airFactory	mda-v3.1-ini	1.2	0.0009	0	0	0	0	16	0
+airFactory	1000	1500	0	40	STATIC	0	0	0	0	0	0	0	1	builder	classic-default	0	1	0	0	0	0	0	0
+airFactoryT2	3500	1000	0	30	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.001	0	0	0	0	1	0
+antiAirMech	650	500	0	13	LAND	1	0	1	0	200	130	115	0		aea-v1.6-ini	0.7	9.1	45	65	0	0	0	0
+antiAirMechBuffed	950	500	0	13	LAND	1	0	1	0	200	110	105	0	NONE	aea-v1.6-ini	0.8	12.3	45	65	0	0	0	0
+antiAirTurret	700	1000	0	20	STATIC	1	0	1	0	240	60	60	1	builder	classic-default	0	1	0	0	0	0	0	0
+antiAirTurretBoat	500	340	0	17	WATER	1	0	1	0	220	3	6	0	seaFactory	aea-v1.6-ini	0.9	0.0025	0	0	0	0	0	0
+antiAirTurretFlak	4600	2200	0	16	NONE	1	0	1	0	200	160	160	1		aea-v1.6-ini	0	0.002	80	70	0	0	0	0
+antiNukeLauncherAEA	49000	2800	0	35	NONE	1	1	0	0	9999	0	700	1		aea-v1.6-ini	0	0.001	100	60	0	0	0	0
+antiNukeLauncherC	15000	2800	0	35	NONE	0	1	0	0	9999	0	600	1		rwx-ini	0	0.001	100	60	0	0	0	0
+apacheHelicopter	2750	230	0	13	AIR	1	1	1	0	220	10	420	0		aea-v1.6-ini	1.6	11.2	60	50	8	0	0	0
+artilleryMech	1500	500	0	23	OVER_CLIFF	1	1	0	0	300	220	85	0		aea-v1.6-ini	0.6	16.7	85	60	0	0	0	0
+assaultMech	20000	4800	4	36	OVER_CLIFF	1	1	1	0	250	5	70.6061	0		aea-v1.6-ini	0.4	60	250	75	2	0	0	0
+attackJet	2750	520	0	16	AIR	1	1	0	0	230	12	21.7333	0	airFactory	aea-v1.6-ini	1.8	18.9	15	55	6	0	0	0
+barracks	500	1000	0	35	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.0015	0	0	0	0	0	0
+barracks2	1600	1500	0	35	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.0015	0	0	0	0	0	0
+barracks3	6000	2800	0	35	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.001	0	0	0	0	1	0
+basicMech	450	430	0	13	LAND	1	1	0	0	160	50	30	0		aea-v1.6-ini	0.8	6.8	0	0	4	0	0	0
+basicMechBuffed	500	550	0	13	LAND	1	1	0	0	150	30	35	0	NONE	aea-v1.6-ini	0.9	0.0017	0	0	4	0	0	0
+behemothTank	6200	4000	8	27	LAND	1	1	0	0	200	120	80	0	landFactory	aea-v1.6-ini	0.5	38.6	60	50	1	0	0	4
+bomber	4000	3000	0	16	AIR	1	1	0	1	45	30	370	0	airFactory	rwx-ini	0.85	0.00025	370	65	3	0	0	0
+buffalo	2000	750	0	16	LAND	1	1	1	0	190	24.5	24.25	0	landFactory	aea-v1.6-ini	0.85	14.3	0	0	0	0	0	0
+buffaloTank	2500	550	0	16	LAND	1	1	0	0	165	9	14	0	landFactory	mda-v3.1-ini	0.85	0.0008	0	0	0	0	0	0
+bugBee	700	200	0	8	AIR	1	1	1	0	9	30	200	0	bugNest	rwx-ini	1.3	0.005	200	100	0	0	0	0
+bugExtractor	1200	800	0	16	NONE	0	0	0	0	210	80	80	1		rwx-ini	0	0.002	0	0	0	0	0	0
+bugExtractorT2	2000	1600	0	0	STATIC	0	0	0	0	0	0	0	0		rwx-ini	0	0.001	0	0	0	0	0	0
+bugFly	400	160	0	8	AIR	0	1	1	0	9	30	10	0	bugNest	rwx-ini	1.4	0.005	0	0	0	0	4	0
+bugGenerator	1000	800	0	16	NONE	0	0	0	0	210	80	80	1		rwx-ini	0	0.002	0	0	0	0	0	0
+bugGeneratorN	4000	600	0	12	LAND	0	1	0	0	9	30	23	0		rwx-ini	0.5	0.005	0	0	0	0	0	0
+bugGeneratorNT2	16000	1200	0	20	LAND	0	1	0	0	9	30	23	0		rwx-ini	0.3	0.005	0	0	0	0	0	0
+bugGeneratorT2	2000	1600	0	0	STATIC	0	0	0	0	0	0	0	0		rwx-ini	0	0.001	0	0	0	0	0	0
+bugMelee	300	150	0	8	LAND	1	1	0	0	9	30	23	0	bugNest	rwx-ini	1.5	0.005	0	0	0	0	0	0
+bugMeleeLarge	1200	800	0	14	LAND	0	0	0	0	9	30	85	0	None	rwx-ini	1.7	0.005	0	0	0	0	0	0
+bugMeleeSmall	200	80	0	8	LAND	0	0	0	0	9	30	15	0	None	rwx-ini	1.4	0.005	0	0	0	0	0	0
+bugMeleeT31	21000	6000	0	23	OVER_CLIFF	1	1	0	0	15	30	170	0	None	rwx-ini	1.4	0.005	100	80	0	0	0	0
+bugNest	600	800	0	18	NONE	0	0	0	0	210	80	80	1		rwx-ini	0	0.002	0	0	0	0	1	0
+bugPickup	600	450	0	9	AIR	0	1	1	0	170	70	25	0	bugNest	rwx-ini	1.8	0.002	0	0	0	0	0	2
+bugRanged	650	380	0	9	LAND	1	1	1	0	170	60	25	0	bugNest	rwx-ini	1.1	0.002	0	0	0	0	0	0
+bugRangedT2	7000	2000	0	17	OVER_CLIFF	1	1	1	0	270	40	45	0	bugNest	rwx-ini	1.1	0.002	0	0	0	0	0	0
+bugSpore	100	160	0	8	LAND	0	1	0	0	9	30	23	0	bugNest	rwx-ini	1.4	0.005	0	0	0	0	4	0
+bugTurret	1000	800	0	16	NONE	1	1	1	0	210	30	40	1		rwx-ini	0	0.002	0	0	0	0	0	0
+bugWasp	800	250	0	9	AIR	1	1	1	0	170	70	25	0	bugNest	rwx-ini	1.9	0.002	0	0	0	0	0	0
+builder	700	500	0	17	LAND	1	0	0	0	110	50	15	0		aea-v1.6-ini	1.1	0.001	0	0	0	0	0	0
+c_airFactory	1500	1000	0	30	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	24	0	0	0	0	1	0
+c_amphibiousJet	1800	530	0	16	AIR	1	1	1	0	170	110	140	0		rwx-ini	1	0.001	0	0	0	0	0	0
+c_amphibiousJet_transition	0	0	0	0	AIR	0	0	0	0	0	0	0	0		rwx-ini	0	0	0	0	0	0	0	0
+c_amphibiousJet_underwater	0	0	0	0	WATER	0	1	0	1	100	0	0	0		rwx-ini	0.4	0	0	0	0	0	0	0
+c_antiAirTurret	600	800	0	16	NONE	1	0	1	0	250	80	60	1		rwx-ini	0	0.0008	0	0	0	0	0	0
+c_antiAirTurret12	600	800	0	16	NONE	1	0	1	0	250	80	60	1	builder	aea-v1.6-ini	0	0.002	0	0	0	0	0	0
+c_antiAirTurretFlak	4100	2700	0	16	NONE	1	0	1	0	280	90	200	1		aea-v1.6-ini	0	0.0008	100	100	0	0	0	0
+c_antiAirTurretT2	1800	1400	0	16	NONE	1	0	1	0	320	70	60	1		rwx-ini	0	0.0008	0	0	0	0	0	0
+c_antiAirTurretT212	1800	1400	0	16	NONE	1	0	1	0	320	70	120	1		aea-v1.6-ini	0	0.0008	0	0	0	0	0	0
+c_antiAirTurretT3	12800	3900	0	16	NONE	1	0	1	0	400	70	200	1		rwx-ini	0	0.0008	0	0	0	0	0	0
+c_antiAirTurretT312	9300	3900	0	16	NONE	1	0	1	0	420	70	400	1		aea-v1.6-ini	0	0.0008	0	0	0	0	0	0
+c_artillery	700	130	0	11	LAND	1	1	0	0	310	180	81	0		aea-v1.6-ini	0.8	8.3	80	55	0	0	0	0
+c_battleShip	1500	1200	0	20	WATER	1	1	0	0	240	120	130	0		aea-v1.6-ini	0.8	18.4	65	45	0	0	0	0
+c_bomber	4000	3000	0	16	AIR	1	1	0	1	45	30	740	0		aea-v1.6-ini	0.85	42.8	370	65	3	0	0	0
+c_dropship	1000	500	0	20	AIR	0	0	0	0	0	0	0	0		aea-v1.6-ini	2	0.001	0	0	0	0	0	4
+c_experimentalDropship	27200	8000	4	25	AIR	1	1	1	0	210	25	70	0	experimentalLandFactory	aea-v1.6-ini	1.2	42.8	0	0	0	0	4	12
+c_experimentalHoverTank	26600	3500	8	31	HOVER	1	1	1	1	200	5	35	0		aea-v1.6-ini	0.7	83.3	0	0	6	0	0	0
+c_experimentalSpider	84000	10000	10	39	OVER_CLIFF_WATER	1	1	1	0	250	85	486.818	0	experimentalLandFactory	aea-v1.6-ini	0.5	112.8	160	45	2	0	0	0
+c_experimentalTank	14000	6000	0	37	LAND	1	1	1	0	310	160	120	0		rwx-ini	0.3	0.0002	120	55	0	0	0	0
+c_fabricatorT1	1500	500	0	20	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.0006	350	90	0	0	0	0
+c_fabricatorT2	4500	1000	0	20	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.0004	450	90	0	0	0	0
+c_fabricatorT3	9500	2200	0	20	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.0003	850	90	0	0	0	0
+c_fireBee	11600	5300	0	24	AIR	1	1	1	0	210	25	127	0	experimentalLandFactory	aea-v1.6-ini	1.1	33.3	45	40	28	0	0	0
+c_gunboat	300	170	0	11	WATER	1	1	1	1	120	60	12	0		aea-v1.6-ini	1.5	0.005	0	0	0	0	0	0
+c_gunship	800	260	0	13	AIR	1	1	0	0	140	40	35	0		aea-v1.6-ini	1.4	9.2	0	0	0	0	0	0
+c_heavyBattleship	6000	4000	0	40	WATER	1	1	1	1	300	140	603.056	0	seaFactory	aea-v1.6-ini	0.7	33.3	110	45	0	0	0	0
+c_heavyHovertank	1000	450	0	12	HOVER	1	1	1	1	160	60	72.5	0		aea-v1.6-ini	1	8.4	0	0	0	0	0	0
+c_heavyInterceptor	1200	40	0	14	AIR	1	0	1	0	170	20	24	0		aea-v1.6-ini	2.5	12.8	0	0	0	0	0	0
+c_heavyMissileShip	15560	3000	0	40	WATER	1	1	1	0	390	180	1000	0	seaFactory	aea-v1.6-ini	0.4	0.0004	65	75	4	0	1	0
+c_heavySub	5000	1000	0	25	WATER	1	1	0	1	220	100	220	0	seaFactory	aea-v1.6-ini	0.9	28.4	0	0	0	0	0	0
+c_heavyTank	800	625	3	16	LAND	1	1	1	0	180	80	120	0		aea-v1.6-ini	0.85	8.4	0	0	0	0	0	0
+c_helicopter	700	150	0	15	AIR	1	1	1	0	130	60	17	0	airFactory	rwx-ini	1.8	0.0012	0	0	0	0	0	0
+c_helicopter12	700	200	0	15	AIR	1	1	1	0	130	60	17	0	airFactory	aea-v1.6-ini	1.8	9.8	0	0	0	0	0	4
+c_hovertank	385	140	0	8	HOVER	1	1	1	0	140	60	25	0		aea-v1.6-ini	1.2	4.2	0	0	0	0	0	0
+c_interceptor	600	250	0	11	AIR	1	0	1	0	170	40	25	0	airFactory	rwx-ini	2.4	0.002	0	0	0	0	0	0
+c_laserTank	1600	400	0	15	LAND	1	1	1	0	190	5000	350	0		rwx-ini	0.6	0.0013	0	0	0	0	0	0
+c_lightGunship	220	50	0	7	AIR	1	1	0	0	160	40	12	0		aea-v1.6-ini	1.5	3.3	0	0	0	0	0	0
+c_mammothTank	3900	2600	0	22	LAND	1	1	0	0	190	50	130	0	landFactory	rwx-ini	0.6	0.0006	0	0	0	0	0	0
+c_mechEngineer	6000	2500	0	19	OVER_CLIFF	1	0	1	0	220	90	140	0		aea-v1.6-ini	0.85	33.3	40	35	0	0	0	0
+c_mechHeavyMissile	8200	2500	0	22	OVER_CLIFF	1	0	1	0	310	90	500	0	mechFactoryT2	aea-v1.6-ini	0.75	0.0006	250	50	0	0	0	0
+c_missileAirship	2250	450	0	16	AIR	1	1	1	0	180	30	25.9091	0	airFactory	aea-v1.6-ini	1.8	27.8	45	55	5	0	0	0
+c_missileShip	700	450	0	13	WATER	1	1	1	1	200	170	104	0		aea-v1.6-ini	1.2	6.7	62	40	0	0	0	0
+c_nautilusSubmarine	15400	5000	0	36	WATER	1	1	0	1	280	300	300	0	seaFactory	aea-v1.6-ini	0.6	0.0003	180	55	6	0	1	6
+c_nautilusSubmarineLand	15400	5000	0	36	OVER_CLIFF_WATER	1	1	1	0	280	300	1290	0	NONE	aea-v1.6-ini	0.35	0.0003	180	55	6	0	1	6
+c_nautilusSubmarineSurface	15400	5000	0	36	HOVER	1	1	1	0	280	300	1290	0	NONE	aea-v1.6-ini	0.6	0.0003	180	55	6	0	1	6
+c_repairBay	1500	1000	0	17	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	32	0	0	0	0	2	0
+c_repairBayT2	5000	3000	0	17	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	32	0	220	1	0	2	0
+c_scout	400	190	0	11	HOVER	1	1	1	0	110	50	15	0	commandCenter	aea-v1.6-ini	1.1	8.4	0	0	0	0	0	0
+c_seaFactory	1500	1000	0	55	WATER	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.00075	0	0	0	0	0	0
+c_tank	280	230	0	11	LAND	1	1	0	0	130	75	30	0		aea-v1.6-ini	1.1	4.8	0	0	0	0	0	0
+c_turret_t1	500	700	0	0	STATIC	1	1	0	0	165	30	41	0		rwx-ini	0	0.0008	0	0	0	0	0	0
+c_turret_t1_artillery	2100	1000	0	0	STATIC	1	1	0	0	350	3670	80	0		rwx-ini	0	0.0008	80	55	0	0	0	0
+c_turret_t1_lightning	2700	1500	0	0	STATIC	1	1	0	0	210	2000	150	0		rwx-ini	0	0.0008	0	0	0	0	0	0
+c_turret_t1_lightningAEA	2000	1500	0	16	NONE	1	1	0	0	250	70	150	1		aea-v1.6-ini	0	0.0008	0	0	0	0	0	0
+c_turret_t2_artillery	9600	1800	0	16	NONE	1	1	0	0	460	109.8	150	1		aea-v1.6-ini	0	0.0008	150	55	0	0	0	0
+c_turret_t2_flame	1200	1600	0	0	STATIC	1	1	0	0	155	5	4	0		rwx-ini	0	0.0008	4	65	0	0	0	0
+c_turret_t2_gun	1500	1100	0	0	STATIC	1	1	0	0	185	20	44	0		rwx-ini	0	0.0008	0	0	0	0	0	0
+c_turret_t2_lightning	10700	2700	0	0	STATIC	0	0	0	0	250	1400	310	0		rwx-ini	0	0.0008	0	0	0	0	0	0
+c_turret_t2_lightningAEA	8000	2700	0	16	NONE	1	1	0	0	280	84	310	1		aea-v1.6-ini	0	0.0008	0	0	0	0	0	0
+c_turret_t3_gun	12500	3900	0	0	NONE	1	1	0	0	320	13	40	1		rwx-ini	0	0.0008	0	0	0	0	0	0
+cc_experimentalTank	15600	6000	0	37	LAND	1	1	1	0	320	130	700	0		aea-v1.6-ini	0.35	60	175	55	0	0	0	0
+cc_laserTank	1500	500	0	15	LAND	1	1	1	0	190	280	530	0		aea-v1.6-ini	0.77	16.7	0	0	1	0	0	0
+chronoshift	70000	7000	0	90	NONE	0	0	0	0	1e+10	0	0	1		aea-v1.6-ini	0	0.0001	0	0	480	0	0	24
+combatEngineer	3500	1000	0	17	HOVER	1	1	0	1	170	50	45	0	landFactory	rwx-ini	1	0.0005	0	0	0	0	0	0
+combatEngineerX	6800	1500	0	17	HOVER	1	1	1	1	200	30	61.25	0	landFactory	aea-v1.6-ini	1	0.0005	0	0	1	0	7	0
+cometTank	1150	450	0	15	LAND	1	1	0	0	160	1	50	0	landFactory	aea-v1.6-ini	0.9	13.8	50	40	4	0	0	0
+commandCenter	3000	6000	0	60	STATIC	0	0	0	0	0	0	0	1		classic-default	0	0	0	0	0	0	0	0
+commandCenterAEA	20000	5000	0	18	NONE	1	1	1	0	280	70	120	1		aea-v1.6-ini	0	0.005	120	75	1	0	0	0
+commandShield	20000	5000	10	18	NONE	1	1	1	0	280	70	120	1		aea-v1.6-ini	0	0.005	120	75	1	0	0	0
+converter	30000	2500	0	35	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.00025	0	0	0	0	0	0
+credit_factory	27000	350	0	35	NONE	0	0	0	0	320	0	0	1		aea-v1.6-ini	0	0.0005	0	0	0	0	0	0
+credit_factoryt2	51000	500	0	35	NONE	0	0	0	0	320	0	0	1		aea-v1.6-ini	0	0.0005	0	0	0	0	0	0
+credit_factoryt3	67500	650	0	35	NONE	0	0	0	0	320	0	0	1		aea-v1.6-ini	0	0.0005	0	0	0	0	0	0
+creditsCrates	800	1800	0	12	NONE	0	0	0	0	0	0	0	1		rwx-ini	0	0.001	0	0	0	0	0	0
+cruiserShip	6500	3600	0	40	WATER	1	1	0	0	370	360	1470	0	seaFactory	mda-v3.1-ini	0.5	0.0004	120	30	0	0	0	0
+crystal_mid	5000	1800	0	35	NONE	0	0	0	0	0	0	0	1		rwx-ini	0	0.001	0	0	0	0	0	0
+custom_tank	350	210	0	11	LAND	1	1	0	0	130	75	30	0		rwx-ini	1.1	0.0025	0	0	0	0	0	0
+cyborgLow	25000	1200	0	6	LAND	1	1	1	0	280	40	83	0		aea-v1.6-ini	0.8	165.9	0	0	300	0	0	0
+demo_truck	3000	275	0	11	LAND	1	1	0	0	9	30	5000	0	landFactory	aea-v1.6-ini	1.4	16.7	1500	250	0	0	0	0
+destroyerShip	3000	650	0	30	WATER	1	1	0	1	260	100	253.333	0	seaFactory	mda-v3.1-ini	0.7	0.0004	0	0	1	0	0	0
+dinghyShip	3500	650	0	20	WATER	0	0	0	0	200	70	0	0	seaFactory	mda-v3.1-ini	0.7	0.0004	110	45	2	0	0	0
+dreadnoughtShip	15000	6000	0	40	WATER	1	1	1	0	260	180	1655.45	0	seaFactory	mda-v3.1-ini	0.5	0.0003	300	120	2	0	0	0
+dusterTank	3000	1100	4	19	LAND	1	1	0	0	200	20	72.7273	0	landFactory	aea-v1.6-ini	0.75	28.8	0	0	0	0	0	0
+example_faction_picker	500	2000	0	16	NONE	0	1	0	0	0	0	0	1		rwx-ini	0	0	0	0	0	0	0	0
+experiementalCarrier	30000	6000	0	53	WATER	1	1	1	1	290	100	600	0	SeaFactory	rwx-ini	0.5	0.00026	350	60	2	0	1	0
+experimentalDropship	30000	8000	0	25	AIR	1	0	1	0	210	25	35	0	experimentalLandFactory	rwx-ini	1.1	0.0002	0	0	0	0	5	12
+experimentalGunship	140000	8000	0	45	HOVER	1	1	1	0	320	25	600	0		rwx-ini	0.4	0.0002	160	75	0	0	0	5
+experimentalGunshipLanded	0	0	0	0	NONE	0	0	0	0	390	0	0	1		rwx-ini	0	0	0	0	0	0	0	0
+experimentalLandFactory	11000	12000	0	60	STATIC	0	0	0	0	0	0	0	1	builder	classic-default	0	0	0	0	0	0	0	0
+experimentalMech	141000	15000	10	58	OVER_CLIFF_WATER	1	1	1	1	320	5	134.197	0	experimentalLandFactory	aea-v1.6-ini	0.35	112.8	300	75	2	0	0	0
+experimentalSamTank	34000	6000	0	46	LAND	1	0	1	0	420	160	1880	0	experimentalLandFactory	aea-v1.6-ini	0.35	60	160	150	0	0	0	0
+experimentalSpider	70000	10000	0	39	OVER_CLIFF_WATER	1	1	1	0	290	85	190	0	experimentalLandFactory	rwx-ini	0.5	0.0002	160	45	2	0	0	0
+experimentalTankAATurret	1	1	0	0	LAND	1	0	1	0	310	160	75	0		aea-v1.6-ini	0	0	75	30	0	0	0	0
+experimentalTankAATurretOpen	1	1	0	0	LAND	1	0	1	0	310	160	150	0		aea-v1.6-ini	0	0	75	30	0	0	0	0
+explodeSFX	1	1	0	0	WATER	1	1	1	0	4	0	0	0		aea-v1.6-ini	99	0	0	0	0.0001	0	0	0
+extractor	700	1200	0	30	STATIC	0	0	0	0	0	0	0	1	builder	classic-default	0	0	0	0	0	0	0	0
+extractorT1	700	800	0	0	STATIC	0	0	0	0	0	0	0	0		rwx-ini	0	0.001	0	0	0	0	0	0
+extractorT2	2100	1000	0	0	STATIC	0	0	0	0	0	0	0	0		rwx-ini	0	0.001	0	0	0	0	0	0
+extractorT3	6100	2000	0	0	STATIC	0	0	0	0	0	0	0	0		rwx-ini	0	0.001	0	0	0	0	0	0
+extractorT3_overclocked	14100	1100	0	0	STATIC	0	0	0	0	0	0	0	0		rwx-ini	0	0.001	0	0	0	0	0	0
+extractorT3_reinforced	10100	4700	0	0	STATIC	0	0	0	0	0	0	0	0		rwx-ini	0	0.001	0	0	0	0	0	0
+extractor_reinforced_t3	4400	2500	0	16	NONE	1	1	1	0	250	80	80	1		aea-v1.6-ini	0	45	0	250	0	0	0	0
+extractor_reinforced_t4	7900	3000	0	16	NONE	1	1	1	0	250	80	100	1		aea-v1.6-ini	0	0.002	0	250	0	0	0	0
+extractor_reinforced_t5	12700	3750	0	16	NONE	1	1	1	0	250	80	120	1		aea-v1.6-ini	0	0.002	0	250	0	0	0	0
+extractor_reinforced_t6	18500	4500	0	16	NONE	1	1	1	0	250	80	150	1		aea-v1.6-ini	0	0.002	0	250	0	0	0	0
+extractor_reinforced_t7	26000	6500	0	16	NONE	1	1	1	0	250	80	200	1		aea-v1.6-ini	0	0.002	0	250	0	0	0	0
+extractor_reinforced_t8	35900	10000	0	16	NONE	1	1	1	0	250	80	260	1		aea-v1.6-ini	0	0.002	0	250	0	0	0	0
+fabricatorT1	2200	500	0	20	NONE	0	0	0	0	0	0	350	1		rwx-ini	0	0.0005	350	90	0	0	0	0
+fabricatorT2	6600	1000	0	0	STATIC	0	0	0	0	0	0	450	0		rwx-ini	0	0.0004	450	0	0	0	0	0
+fabricatorT3	14100	2200	0	0	STATIC	0	0	0	0	0	0	850	0		rwx-ini	0	0.0003	850	0	0	0	0	0
+faction_picker	500	2000	0	16	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0	0	0	0	0	0	0
+fireBee	12000	4900	0	24	AIR	1	1	1	0	210	25	45	0	experimentalLandFactory	rwx-ini	1.1	0.0002	45	40	24	0	0	0
+flameMech	10000	5000	5	25	OVER_CLIFF	1	1	0	0	190	6	38	0		aea-v1.6-ini	0.65	28.8	19	90	1	0	0	0
+flare_10s	10	100	0	16	NONE	0	0	0	0	0	0	0	1		rwx-ini	0	0	0	0	0	0	0	0
+floatingCannon	27500	750	0	34	WATER	1	1	0	0	575	300	1300	0	seaFactory	mda-v3.1-ini	0.4	0.0002	1300	100	1	0	0	0
+focusDetonator	1	9999	0	10	AIR	0	0	0	0	150	0	0	0		aea-v1.6-ini	0	1	0	0	1	0	0	0
+frigateShip	4000	1300	0	30	WATER	1	0	1	0	290	40	259.867	0	seaFactory	mda-v3.1-ini	0.7	0.0005	40	35	1	0	0	0
+grandSlamBomber	50000	5000	0	38	AIR	1	1	0	1	45	30	10000	0	airFactory	aea-v1.6-ini	1.7	0.0002	3500	200	1	0	0	0
+gunShip	800	1500	0	24	AIR	1	1	1	0	220	60	70	0	airFactory	classic-default	2.0	0	0	0	0	0	0	0
+hacker	4000	80	0	10	LAND	1	1	0	0	9	30	0	0		aea-v1.6-ini	0.8	22.7	0	0	0	0	0	0
+hackerHeli	4000	80	0	10	LAND	0	0	0	0	9	30	0	0		aea-v1.6-ini	0.8	22.7	0	0	0	0	0	0
+hackerNoFly	3800	80	0	10	LAND	1	1	0	0	9	30	0	0		aea-v1.6-ini	0.8	24.7	0	0	0	0	0	0
+harbingerGunship	17500	3750	0	34	AIR	1	1	1	0	225	160	866.667	0	airFactory	mda-v3.1-ini	0.8	0.0001	200	75	0	0	0	0
+heavyAAShip	3500	1800	0	30	WATER	1	0	1	0	320	140	70	0	seaFactory	rwx-ini	0.7	0.0004	70	60	0	0	0	0
+heavyArtillery	3100	600	0	19	LAND	1	1	0	0	310	150	110	0	landFactory	rwx-ini	0.6	0.0005	110	55	2	0	0	0
+heavyArtilleryAEA	3250	600	3	19	LAND	1	1	0	0	320	125	141	0		aea-v1.6-ini	0.7	20.8	140	55	2	0	0	0
+heavyArtilleryMech	8400	1000	0	23	OVER_CLIFF	1	1	0	0	420	0	150	0	mechFactoryT2	aea-v1.6-ini	0.7	43.8	150	65	0.9	0	0	0
+heavyArtilleryMechDeployed	8400	1000	0	25	NONE	1	1	0	0	420	0	450	1	NONE	aea-v1.6-ini	0	43.8	150	65	0.9	0	0	0
+heavyBattleship	6000	4000	0	40	WATER	1	1	1	1	290	160	110	0	seaFactory	rwx-ini	0.7	0.0004	110	45	0	0	0	0
+heavyDestroyer	30400	8000	0	45	WATER	1	1	1	1	360	102	777.118	0	seaFactory	aea-v1.6-ini	0.6	69.3	175	50	0	0	0	0
+heavyInterceptor	2000	800	0	16	AIR	1	0	1	0	240	40	96	0	AirFactory	mda-v3.1-ini	1.9	0.0008	0	0	0	0	0	0
+heavyMech	5750	1800	0	22	OVER_CLIFF	1	1	0	0	250	70	125	0	mechFactoryT2	aea-v1.6-ini	0.7	28.7	0	0	1	0	0	0
+heavyMechShielded	5750	1800	0	22	OVER_CLIFF	1	1	0	0	250	70	125	0	NONE	aea-v1.6-ini	1	28.7	0	0	1	0	0	0
+heavyMissileShip	18000	3000	0	40	WATER	1	1	1	0	390	180	180	0	seaFactory	rwx-ini	0.5	0.0004	180	55	4	0	1	0
+heavyMissleAircraft	8200	2200	0	16	AIR	1	1	1	0	190	50	82.5	0	airFactory	aea-v1.6-ini	0.8	53.3	75	80	10	0	0	0
+heavyMobileTurret	7500	3000	0	28	OVER_CLIFF	1	1	1	0	240	220	1240.56	0		aea-v1.6-ini	0.5	43.8	120	220	0	0	0	0
+heavyMobileTurretDeployed	7500	3000	0	28	NONE	1	1	1	0	310	220	1240.56	1		aea-v1.6-ini	0	43.8	200	220	0	0	0	0
+heavyRPG	750	75	0	7	LAND	1	1	1	0	280	300	332	0		aea-v1.6-ini	0.65	10.2	165	40	1	0	0	0
+heavySub	5500	1000	0	25	WATER	1	1	0	1	210	100	95	0	seaFactory	rwx-ini	0.85	0.0004	0	0	0	0	0	0
+helicopterLanded	700	200	0	15	AIR	1	1	0	0	130	60	17	0	NONE	aea-v1.6-ini	0	9.8	0	0	0	0	0	4
+hmgDeployed	500	200	0	9	LAND	1	1	0	0	250	8	5	0		aea-v1.6-ini	0.2	0.0025	0	0	0	0	0	0
+hmgHelicopter	320	100	0	7	LAND	1	1	1	0	200	8	5	0		aea-v1.6-ini	1	6.66	0	0	0	0	0	0
+hoverTank	450	800	0	18	HOVER	1	1	0	1	200	60	60	0	landFactory	classic-default	1.4	0	0	0	0	0	0	0
+infantryEngineer	500	80	0	5	LAND	0	0	0	0	800	30	0	0		aea-v1.6-ini	1.2	8.7	0	0	0	0	0	0
+jetpack	900	100	0	7	LAND	1	1	0	0	200	14	22	0		aea-v1.6-ini	0.8	12.8	0	0	25	0	0	0
+kirov	41000	24000	0	47	AIR	1	1	0	1	60	120	1532	0	airFactory	aea-v1.6-ini	0.6	83.3	300	150	0	0	0	0
+laboratory	4000	4000	0	50	NONE	0	0	0	0	0	0	0	1		rwx-ini	0	0.005	0	0	0	0	0	0
+landFactory	700	2000	0	40	STATIC	0	0	0	0	0	0	0	1	builder	classic-default	0	1	0	0	0	0	0	0
+landFactorya	700	1000	0	35	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	10	0	0	0	0	1	0
+landmine	800	10	0	9	LAND	1	1	0	0	70	1	1800	0		aea-v1.6-ini	0	30	600	200	0	0	0	0
+landmineBuilt	800	10	0	9	LAND	1	1	0	0	70	1	1950	0		aea-v1.6-ini	0	12	650	150	0	0	0	0
+landmineOff	800	10	0	9	LAND	1	0	0	0	70	1	1500	0		aea-v1.6-ini	0	0.004	500	200	0	0	0	0
+laserDefence	1200	2000	0	30	STATIC	1	1	1	0	280	120	100	1	builder	classic-default	0	0	0	0	0	0	0	0
+laserTank	1300	2200	0	24	LAND	1	1	1	0	260	110	120	0	landFactory	classic-default	1.0	0	0	0	0	0	0	0
+leviathan_deployed_n	231000	18000	15	65	NONE	1	1	0	0	350	10	1100	1	NONE	aea-v1.6-ini	0	133.9	100000	150	1	0	0	0
+leviathan_deployed_temp_n	231000	18000	15	65	NONE	1	1	0	0	350	10	1100	1	NONE	aea-v1.6-ini	0	133.9	100000	150	1	0	0	0
+leviathan_n	231000	18000	15	45	HOVER	1	1	1	0	350	10	555	0	experimentalLandFactory	aea-v1.6-ini	0.4	133.9	100000	150	0	0	0	0
+leviathan_temp_n	231000	18000	15	45	HOVER	1	1	1	0	350	10	555	0	NONE	aea-v1.6-ini	0.4	133.9	100000	150	0	0	0	0
+lightGunship	250	50	0	7	AIR	1	1	0	0	120	40	10	0	airFactory	rwx-ini	1.1	0.003	0	0	0	0	0	0
+lightSub	450	80	0	7	WATER	1	1	0	1	100	100	10	0	seaFactory	rwx-ini	0.7	0.005	0	0	0	0	0	0
+lightSubAEA	450	100	0	7	WATER	1	1	0	1	100	100	25	0	seaFactory	aea-v1.6-ini	0.9	0.005	0	0	0	0	0	0
+lynxTank	275	120	0	11	LAND	1	1	0	0	130	10	18	0	landFactory	mda-v3.1-ini	1.6	0.002	0	0	3	0	0	0
+machineGunner	320	100	0	7	LAND	1	1	1	0	200	8	5	0		aea-v1.6-ini	1	6.66	0	0	0	0	0	0
+mapMiddleSector	1	1	0	5	LAND	0	0	0	0	0	0	0	0		aea-v1.6-ini	0	0	0	0	0	0	0	0
+mechArtillery	1400	500	0	23	STATIC	1	1	0	0	290	220	100	0	mechFactory	rwx-ini	0.6	0.0006	100	45	0	0	0	0
+mechBunker	4500	800	0	29	OVER_CLIFF	1	1	0	0	200	70	110	0	mechFactory	rwx-ini	0.4	0.0006	110	45	0	0	0	0
+mechBunkerDeployed	0	0	0	23	NONE	0	0	0	0	240	50	0	1	NONE	rwx-ini	0	0	0	0	0	0	0	0
+mechEngineer	5000	2000	0	19	OVER_CLIFF	1	0	1	0	220	90	100	0	mechFactoryT2	rwx-ini	0.85	0.0008	40	35	0	0	0	0
+mechFactory	1000	1800	0	35	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.001	0	0	0	0	1	0
+mechFactoryT2	5000	3100	0	0	STATIC	0	0	0	0	0	0	0	0	NONE	rwx-ini	0	0.0005	0	0	0	0	0	0
+mechFactoryT2c	4500	2400	0	35	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.001	0	0	0	0	1	0
+mechFactoryT3	10500	3100	0	35	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.0005	0	0	0	0	1	0
+mechFlame	12000	4500	0	25	STATIC	1	1	0	0	170	5	12	0	mechFactoryT2	rwx-ini	0.6	0.0005	12	60	0	0	0	0
+mechFlyingLanded	8000	1500	0	25	LAND	1	1	1	0	310	20	110	0		rwx-ini	0.6	0.0025	0	0	4	0	0	0
+mechFlyingTakeoff	0	0	0	0	AIR	1	1	1	0	310	20	110	0	NONE	rwx-ini	2	0	0	0	0	0	0	0
+mechGun	600	500	0	13	STATIC	1	1	0	0	130	30	23	0		rwx-ini	0.8	0.0012	0	0	0	0	0	0
+mechHeavyMissile	8500	2500	0	22	OVER_CLIFF	1	1	1	0	310	130	200	0	mechFactoryT2	rwx-ini	0.61	0.0006	40	35	0	0	0	0
+mechLaser	7000	1200	0	25	STATIC	1	1	1	0	310	5	90	0	mechFactoryT2	rwx-ini	0.6	0.0006	0	0	3	0	0	0
+mechLightning	5200	2000	0	25	STATIC	1	1	0	0	170	80	140	0	mechFactoryT2	rwx-ini	0.71	0.0006	0	0	0	0	0	0
+mechMinigun	5000	600	0	23	STATIC	1	1	0	0	210	34	55	0	mechFactoryT2	rwx-ini	0.6	0.0006	0	0	0	0	0	0
+mechMissile	900	500	0	13	STATIC	1	0	1	0	190	130	70	0		rwx-ini	0.8	0.0017	45	65	0	0	0	0
+mechaTortoise	60000	15000	20	36	OVER_CLIFF_WATER	1	1	0	0	310	160	620	0	experimentalLandFactory	aea-v1.6-ini	0.3	66.6	310	85	0	0	0	0
+mechaTortoiseShell	50000	15000	20	36	OVER_CLIFF_WATER	1	1	0	0	310	140	880	1		aea-v1.6-ini	0	0.00028	310	100	0	0	0	0
+megaTank	800	2500	0	26	LAND	1	1	0	0	240	90	90	0	landFactory	classic-default	1.0	0	0	0	0	0	0	0
+mgTurret	850	800	0	16	BUILDING	1	1	1	0	210	15	11	1	builder	mda-v3.1-ini	0	0.001	0	0	0	0	0	0
+mgTurretT2	2050	1000	0	16	BUILDING	1	1	1	0	235	16	33	1	combatEngineer	mda-v3.1-ini	0	0.0005	0	0	0	0	0	0
+mgTurretT3	3650	1300	0	16	BUILDING	1	1	0	0	240	8	13	1	combatEngineer	mda-v3.1-ini	0	0.0004	0	0	0	0	0	0
+minigunMech	5000	800	0	23	OVER_CLIFF	1	1	0	0	210	31	60	0		aea-v1.6-ini	0.6	24.3	0	0	1	0	0	0
+minigunMechPowered	5000	800	0	23	OVER_CLIFF	1	1	0	0	140	12	60	0		aea-v1.6-ini	0.5	18.3	0	0	1	0	0	0
+missileAirship	3900	1000	0	16	AIR	1	1	1	0	180	25	50	0	AirFactory	rwx-ini	1.4	0.0007	30	55	6	0	0	0
+missileTank	2500	1000	0	17	LAND	1	0	1	0	340	150	300	0	landFactory	aea-v1.6-ini	0.8	24.8	50	45	0	0	0	0
+missile_turret	12400	2500	0	16	BUILDING	1	1	1	0	360	180	690	1		aea-v1.6-ini	0	0.0006	230	120	3	0	0	0
+missing	1000	2	0	7	AIR	0	1	0	0	130	70	30	0		rwx-ini	1.1	0.0025	0	0	0	0	0	0
+mobileTurret	3800	1000	0	29	OVER_CLIFF	1	1	0	0	0	90	115	0		aea-v1.6-ini	0.5	16.7	75	45	0	0	0	0
+mobileTurretDeployed	3800	1000	0	23	NONE	1	1	0	0	0	90	115	1	NONE	aea-v1.6-ini	0	16.7	75	55	0	0	0	0
+modularSpider	90000	10000	0	49	OVER_CLIFF_WATER	1	1	1	0	290	85	0	0		rwx-ini	0.6	0.0002	0	0	0	0	0	0
+modularSpider_antiair	1000	2000	0	0	STATIC	1	0	1	0	0	85	180	0		rwx-ini	0	0	0	0	0	0	0	0
+modularSpider_antiairFlak	12000	0	0	0	STATIC	1	0	1	0	200	160	100	0		rwx-ini	0	0	100	70	0	0	0	0
+modularSpider_antiairT2	18000	0	0	0	STATIC	1	0	1	0	400	70	200	0		rwx-ini	0	0	0	0	0	0	0	0
+modularSpider_antinuke	7000	0	0	0	STATIC	0	1	0	0	0	85	600	0		rwx-ini	0	0	100	60	0	0	0	0
+modularSpider_artillery	5000	0	0	0	STATIC	1	1	0	0	350	85	190	0		rwx-ini	0	0	160	45	0	0	0	0
+modularSpider_blink	15000	0	0	0	STATIC	0	1	0	0	0	85	0	0		rwx-ini	0	0	0	0	0	0	0	0
+modularSpider_emptySlot	1000	3000	0	20	OVER_CLIFF_WATER	0	1	1	0	290	85	0	0		rwx-ini	0	0.0002	0	0	0	0	0	0
+modularSpider_fabricator	3000	0	0	0	STATIC	0	1	0	0	0	85	0	0		rwx-ini	0	0	0	0	0	0	0	0
+modularSpider_fabricatorT2	7000	0	0	0	STATIC	0	0	0	0	0	0	0	0		rwx-ini	0	0	0	0	0	0	0	0
+modularSpider_gunturret	2000	2000	0	0	STATIC	1	1	0	0	0	20	44	0		rwx-ini	0	0	0	0	0	0	0	0
+modularSpider_gunturretT2	18000	0	0	0	STATIC	1	1	0	0	290	13	40	0		rwx-ini	0	0	0	0	0	0	0	0
+modularSpider_laserdefense	3000	0	0	0	STATIC	0	1	0	0	0	85	0	0		rwx-ini	0	0	0	0	1	0	0	0
+modularSpider_lightning	6000	2000	0	0	STATIC	1	1	0	0	0	2000	130	0		rwx-ini	0	0	0	0	0	0	0	0
+modularSpider_nonEmpty	0	0	0	0	STATIC	0	0	0	0	0	0	0	0		rwx-ini	0.4	0	0	0	0	0	0	0
+modularSpider_shieldGen	6000	0	0	0	STATIC	0	1	0	0	0	85	0	0		rwx-ini	0	0	0	0	0	0	0	0
+modularSpider_smallgunturret	700	1000	0	0	STATIC	1	1	1	0	0	85	70	0		rwx-ini	0	0	0	0	0	0	0	0
+modularSpider_smallgunturretT2	3700	2000	0	0	STATIC	1	1	1	0	0	42	70	0		rwx-ini	0	0	0	0	0	0	0	0
+modularSpider_speed	6000	0	0	0	STATIC	0	1	0	0	0	85	0	0		rwx-ini	0	0	0	0	0	0	0	0
+modularSpider_speedIncomplete	0	0	0	0	STATIC	0	0	0	0	0	0	0	0		rwx-ini	0	0	0	0	0	0	0	0
+monarch	9000	3500	0	32	OVER_CLIFF_WATER	1	1	0	0	250	15	125	0	experimentalLandFactory	mda-v3.1-ini	0.55	0.00025	50	50	6	0	0	10
+mooClassBattleship	288000	20000	10	75	WATER	1	1	1	1	480	100	3908.93	0	seaFactory	aea-v1.6-ini	0.5	160.8	300	100	6	0	10	0
+mortar	175	60	0	11	LAND	1	1	0	0	290	320	74	0		aea-v1.6-ini	0.75	3.3	74	44	0	0	0	0
+mothership	145000	18500	10	65	AIR	1	1	1	0	320	0	790	0	experimentalLandFactory	aea-v1.6-ini	0.8	113.8	85	90	9	0	0	28
+mothershipLanded	145000	18500	10	65	LAND	1	1	1	0	320	0	790	0	NONE	aea-v1.6-ini	0	113.8	85	90	9	0	0	28
+nautilusSubmarine	18000	4000	0	36	WATER	1	1	0	1	240	300	600	0	seaFactory	rwx-ini	0.45	0.0003	180	60	6	0	2	3
+nautilusSubmarineLand	0	0	0	0	OVER_CLIFF_WATER	1	1	1	0	0	0	0	0	experimentalLandFactory	rwx-ini	0.35	0	0	0	0	0	0	0
+nautilusSubmarineSurface	0	0	0	0	HOVER	1	1	1	0	0	0	0	0	NONE	rwx-ini	0.6	0	0	0	0	0	0	0
+navalCarrier	85000	7500	0	65	WATER	1	1	1	1	350	6	1059	0	seaFactory	aea-v1.6-ini	0.45	0.00015	100	100	4.95	0	4	0
+nukeLauncherAEA	120000	4000	0	35	NONE	0	0	0	0	9999	0	0	1		aea-v1.6-ini	0	0.0001	10000	600	0	0	0	0
+nukeLauncherC	45000	1500	0	35	NONE	0	1	0	0	9999	0	5400	1		rwx-ini	0	0.001	5400	250	0	0	0	0
+openWall	50	300	0	16	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.001	0	0	0	0	0	0
+openWallT2	850	500	0	16	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.001	0	0	0	0	0	0
+outpostT1	1500	1500	0	20	NONE	0	0	0	0	0	0	0	1		rwx-ini	0	0.0005	0	0	0	0	0	0
+outpostT1AEA	2500	1500	0	20	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.0005	0	0	0	0	0	0
+outpostT2	3500	0	0	0	STATIC	0	0	0	0	0	0	0	0		rwx-ini	0	0.0003	0	0	0	0	0	0
+outpostT2AEA	5500	1500	0	20	NONE	0	0	0	0	0	0	0	1		aea-v1.6-ini	0	0.0003	0	0	0	0	0	0
+paladinMech	4000	500	0	19	LAND	1	1	1	0	230	120	220	0	mechFactory	aea-v1.6-ini	0.85	20.8	80	220	1	0	0	0
+paladinTank	5000	350	0	18	LAND	0	0	0	0	200	70	0	0	landFactory	mda-v3.1-ini	1	0.0004	0	0	2	0	0	0
+phantom	1200	125	0	5	LAND	1	1	1	0	230	70	100	0		aea-v1.6-ini	1.1	8.8	0	0	13	0	0	0
+phantomCloaked	1500	125	0	5	LAND	0	0	0	0	250	4	0	0		aea-v1.6-ini	1.5	33.3	0	0	13	0	0	0
+phantomScout	4200	540	0	16	AIR	0	0	0	0	1	500	0	0	airFactory	aea-v1.6-ini	2	18.2	0	0	1	0	0	0
+phantomScout2	4200	540	0	16	AIR	1	0	0	0	50	33	45	0	airFactory	aea-v1.6-ini	2	0.0025	45	65	1	0	0	0
+planetaryColonizationWalker	395000	30000	10	90	AIR	1	1	1	1	400	65	4206.25	0		aea-v1.6-ini	0.2	9e-07	100000	120	2	0	0	28
+planetaryColonizationWalker_tempB	395000	30000	10	90	AIR	1	1	1	1	400	65	4206.25	0		aea-v1.6-ini	0	9e-07	100000	120	2	0	0	28
+plasmaMech	7000	1500	0	25	OVER_CLIFF	1	1	1	0	330	10	135	0	mechFactoryT2	aea-v1.6-ini	0.5	0.0005	0	0	3	0	0	0
+plasmaMechAmmoTest	7000	1300	0	25	OVER_CLIFF	1	1	1	0	330	10	100	0		aea-v1.6-ini	0.6	0.0006	0	0	3	0	0	0
+plasmaTank	1000	220	0	15	LAND	1	1	0	0	165	90	100	0	landFactory	rwx-ini	0.8	0.0009	0	0	0	0	0	0
+plasmaTankA	1000	210	1	15	LAND	1	1	0	0	180	90	125	0	landFactory	aea-v1.6-ini	0.85	13.6	0	0	0	0	0	0
+quantumTurret	16000	2000	0	20	NONE	1	1	1	1	250	30	800	1		aea-v1.6-ini	0	0.0004	400	180	1	0	0	0
+radar	7500	750	0	35	NONE	0	0	0	0	0	0	0	1	builder	mda-v3.1-ini	0	0.0005	0	0	0	0	0	0
+repairbay	1500	2500	0	40	STATIC	0	0	0	0	0	0	0	1	builder	classic-default	0	0	0	0	0	0	0	0
+rifleInfantry	65	20	0	5	LAND	1	1	0	0	150	30	12	0		aea-v1.6-ini	1.1	1.5	0	0	0	0	0	0
+robotCrab	700	650	0	11	OVER_CLIFF_WATER	1	1	1	0	110	50	17	0		rwx-ini	1	0.002	0	0	1	0	2	0
+robotCrabWater	0	0	0	0	OVER_CLIFF_WATER	1	1	1	0	110	50	17	0		rwx-ini	0.6	0	0	0	0	0	0	0
+rocketInfantry	190	45	0	5	LAND	1	1	1	0	180	320	138	0		aea-v1.6-ini	0.75	2.8	68	40	0	0	0	0
+rocketInfantryHelicopter	190	45	0	5	LAND	1	1	1	0	180	320	138	0		aea-v1.6-ini	0.75	2.8	68	40	0	0	0	0
+rocketMech	6500	1100	0	24	OVER_CLIFF	1	1	1	0	265	80	438.571	0	mechFactoryT2	aea-v1.6-ini	0.65	24.4	70	75	1	0	0	0
+rocketMechPowered	6500	1100	0	24	OVER_CLIFF	1	1	1	0	265	39	381.429	0	NONE	aea-v1.6-ini	0.95	24.4	90	90	1	0	0	0
+rocket_turret	2400	1100	0	16	BUILDING	1	1	1	0	300	200	170	1	builder	aea-v1.6-ini	0	32	90	100	0	0	0	0
+saberTank	800	600	0	17	LAND	1	0	1	0	200	45	45.5	0	landFactory	aea-v1.6-ini	1	10.2	10	120	0	0	0	0
+scienceVessel	55000	1000	0	24	AIR	1	1	1	1	250	200	800	0	experimentalLandFactory	aea-v1.6-ini	1.2	0.0002	400	180	1	0	12	0
+scout	700	350	0	11	HOVER	1	1	1	0	110	50	17	0	commandCenter	rwx-ini	1	0.0015	0	0	0	0	0	0
+scoutBot	850	400	0	11	OVER_CLIFF_WATER	1	1	1	0	110	60	44.2857	0		aea-v1.6-ini	1	21.7	0	0	0	0	2	0
+scoutbotwater	850	400	0	11	OVER_CLIFF_WATER	1	1	1	0	110	60	44.2857	0		aea-v1.6-ini	1	21.7	0	0	0	0	2	0
+seaFactory	1000	2000	0	40	STATIC	0	0	0	0	0	0	0	1	builder	classic-default	0	1	0	0	0	0	0	0
+shredderAATurret	4100	1800	0	16	NONE	1	0	1	0	330	15	15	1		aea-v1.6-ini	0	0.002	15	120	4	0	0	0
+specMammothTank	7900	3200	0	22	LAND	1	1	1	0	240	40	437.273	0	experimentalLandFactory	aea-v1.6-ini	0.6	24.8	60	75	1	0	0	0
+spyDrone	1500	1500	0	16	AIR	0	0	0	0	0	0	0	0	airFactory	rwx-ini	2.4	8	0	0	0	0	0	0
+sushimaki	200000	30000	0	36	OVER_CLIFF_WATER	1	1	1	0	320	70	1088.5	0	experimentalLandFactory	mda-v3.1-ini	0.3	4e-05	800	80	0	0	0	0
+teslaMech	6800	2000	0	25	OVER_CLIFF	1	1	1	0	250	100	800	0	mechFactoryT2	aea-v1.6-ini	0.6	0.0006	520	170	1	0	0	0
+titanOC	274000	12000	10	44	OVER_CLIFF_WATER	1	1	1	0	360	2.5	446	0		aea-v1.6-ini	0.7	135.5	180	100	30	0	0	0
+troopTransport	500	1000	0	16	LAND	0	0	0	0	0	0	0	0		aea-v1.6-ini	1.4	14.2	0	0	20	0	0	12
+turretArtyHeavy	15000	4000	0	30	BUILDING	1	1	0	0	500	170	550	1		aea-v1.6-ini	0	0.0005	275	60	5	0	0	0
+turretArtyHeavyReload	15000	4000	0	30	BUILDING	1	1	0	0	500	170	550	1		aea-v1.6-ini	0	0.0005	275	60	5	0	0	0
+turretArtyLight	7500	2000	0	30	BUILDING	1	1	0	0	390	150	275	1		aea-v1.6-ini	0	0.0004	275	50	5	0	0	0
+turretArtyLightReload	7500	2000	0	30	BUILDING	1	1	0	0	390	150	275	1		aea-v1.6-ini	0	0.0004	275	50	5	0	0	0
+turretT1	500	1000	0	20	STATIC	1	1	0	0	220	80	50	1	builder	classic-default	0	1	0	0	0	0	0	0
+typeUGunship	200000	20000	0	50	AIR	1	1	1	0	250	20	357.792	0	experimentalLandFactory	mda-v3.1-ini	0.5	4e-05	200	80	1	0	0	0
+typeUGunship_Tu	310000	24000	5	50	AIR	1	1	1	0	290	20	1	0	experimentalLandFactory	aea-v1.6-ini	0.6	143.8	0	0	1	0	0	0
+wall	75	500	0	16	NONE	1	0	0	0	25	80	60	1	Builder	aea-v1.6-ini	0	0.01	0	0	0	0	0	0
+wallT2	250	1500	8	16	NONE	1	0	0	0	10	80	1	1		aea-v1.6-ini	0	0.001	0	0	0	0	0	0
+warShip	18500	5500	0	30	WATER	1	1	1	1	275	16	275	0	seaFactory	aea-v1.6-ini	0.6	0.0003	40	50	1	0	4	0
+wyvernTank	12500	750	0	20	LAND	1	0	0	0	400	360	300	0	landFactory	mda-v3.1-ini	0.6	0.0003	0	0	1	0	0	0
+wyvernTankDeployed	7500	750	0	20	LAND	1	1	0	0	400	130	375	0		mda-v3.1-ini	0	0.0003	0	0	1	0	0	0
+xan	25000	1200	0	6	LAND	1	1	1	0	280	24	83	0		aea-v1.6-ini	1.4	165.9	0	0	300	0	0	0
+xanFly	25000	1200	0	6	AIR	1	0	0	0	280	24	83	0		aea-v1.6-ini	1.8	165.9	0	0	300	0	0	0
+zephyrTank	1200	700	0	10	LAND	1	1	0	0	150	4.5	6	0	landFactory	aea-v1.6-ini	1.1	10.2	6	65	0	0	0	0

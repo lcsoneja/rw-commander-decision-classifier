@@ -1,0 +1,7 @@
+id = "rw-commander-classifier"
+name = "RW Commander Decision Classifier"
+description = "Fog-legal local decision-classifier commander layer for an AI team. Two-layer Utility AI + tiny ONNX focus models under 1 GB total; optional NLI off by default; no training."
+version = "0.1.0"
+author = "Leandro Soneja"
+minGameVersion = "1.15"
+entrypoint = "rwcommander.CommanderMod"

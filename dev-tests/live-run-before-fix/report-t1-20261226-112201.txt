@@ -1,0 +1,80 @@
+RW Commander Decision Classifier - performance report
+matchId: t1-20261226-112201
+written: 2026-12-26 11:32:53 (final)
+journal: C:\Users\Leandro Soneja\Desktop\RW_Commander_Playtest\.\commander-logs\commander-t1-20261226-112201.jsonl
+config: deliver=480 ticks (8.0 s), abstainMinProb=0.05, abstainMargin=0.08, useClassifier=true, observeOnly=false
+classifier: ready=true, rulesOnlyForever=false, model=bundled-asset:assets/models/mobilebert_mnli_int8.onnx (26967165 bytes), unavailable=no
+
+== Decisions ==
+decisions: 162
+mode onnx: 161 (99.4%)
+mode rules-only: 0 (0.0%)
+mode fallback-error: 1 (0.6%)
+abstentions: 6 (3.7%)
+posture changes (command bundle to a different command bundle): 124 (5.78 per minute)
+posture change log: 480:produce->defend | 1440:defend->produce | 1920:produce->scout | 2400:scout->defend | 2880:defend->produce | 3360:produce->defend | 4800:defend->produce | 6240:produce->defend | 6720:defend->produce | 7200:produce->defend | 7680:defend->produce | 9120:produce->defend | 9600:defend->produce | 11040:produce->expand | 11520:expand->produce | 12960:produce->defend | 13440:defend->produce | 14880:produce->defend | 16320:defend->scout | 16800:scout->defend | 18240:defend->scout | 18720:scout->defend | 20160:defend->produce | 20640:produce->defend | 21600:defend->scout | 22560:scout->defend | 23520:defend->scout | 24000:scout->defend | 24960:defend->retreat | 25440:retreat->scout | ... (94 more)
+
+== Decision latency (ms, whole decision: observation + options + classifier) ==
+count: 162
+mean: 496.64
+p50: 499.08
+p95: 834.81
+max: 1072.61
+
+== Classifier latency (ms, local ONNX inference only) ==
+count: 162
+mean: 457.57
+p50: 445.22
+p95: 827.65
+max: 1067.18
+
+== Veto counts by reason ==
+dwell: 1
+submit-revalidate: 8
+cooldown: 43
+repeat cap: 8
+
+== Decision bundles ==
+expand: 1
+defend: 43
+produce: 69
+scout: 42
+attack: 0
+retreat: 1
+hold: 6
+
+== Fog audit ==
+max raw->visible enemy drop in one cycle: 0
+decisions with stale (not visible) tracks acted on: 117
+lowest track confidence seen: 0.20
+last fog note: fog disabled on map (fog disabled on map)
+last audit: rawEnemies=97 visibleEnemies=97 remembered=2 rawPools=8 knownPools=8
+
+== Orders ==
+orders submitted: 156
+orders failed: 0
+orders vetoed at submit: 8
+
+== Match outcome (end / last known) ==
+ticks observed: 60 -> 77280 (1287.0 s)
+own credits: 290
+own units: 20
+own combat power: 450
+visible enemy units at end: 97
+visible enemy power at end: 166750
+enemy credits: not available (fog-legal observation only)
+bases built: 1
+bases lost: 30
+units produced: 105
+units lost: 140
+last chosen: defend
+last summary: Situation at tick 77280 (1288.0 s). Economy: 290 credits, -5 net credits change per minute, 8 known resource pools (1 unclaimed). Own forces: 17 buildings, 2 builders, 1 combat units, total combat power 450. Types: 6x fabricatorT1, 1x experimentalLandFactory, 1x commandCenter, 1x extractorT1, 1x airFactory, 1x c_antiAirTurret, 3x landFactory, 1x repairbay, 1x laserDefence, 1x c_turret_t1, 2x builder, 1x hoverTank. Visible enemies (97, total power 166750): - seaFactory hp 1000/1000 at 1715 px from base, stationary. - c_antiAirTurret hp 800/800 at 1391 px from base, stationary. - c_antiAirTurretT2 hp 1400/1400 at 1235 px from base, stationary. - commandCenter hp 4000/4000 at 1162 px from base, stationary. - c_turret_t2_flame hp 1600/1600 at 1191 px from base, stationary. - airFactory hp 1000/1000 at 1122 px from base, stationary. - extractorT2 hp 1000/1000 at 1141 px from base, stationary. - builder hp 170/170 at 1774 px from base, stationary. - ... and 89 more. Counters for seaFactory: experimentalGunship (score 34909.09), mechLaser (score 26181.82), bomber (score 17939.39). Counters for c_antiAirTurret: experimentalGunship (score 48000.00), mechLaser (score 36000.00), bomber (score 24666.67). Counters for c_antiAirTurretT2: experimentalGunship (score 39000.00), mechLaser (score 29250.00), bomber (score 20041.67). Counters for commandCenter: experimentalGunship (score 27870.97), mechLaser (score 20903.23), bomber (score 14322.58). Counters for c_turret_t2_flame: experimentalGunship (score 37333.33), mechLaser (score 28000.00), bomber (score 19185.19). Counters for airFactory: experimentalGunship (score 38117.65), mechLaser (score 28588.24), bomber (score 19588.24). Counters for extractorT2: experimentalGunship (score 44000.00), mechLaser (score 33000.00), bomber (score 22611.11). Counters for builder: experimentalGunship (score 44000.00), [truncated]
+
+== Errors ==
+error count: 0
+last error: (none)
+consecutive inference errors: 0
+last classifier error: (none)
+
+== Recent decisions ==
+tick 68160: scout [onnx, 499 ms] -> accepted | tick 68640: produce [onnx, 500 ms] -> accepted | tick 69120: defend [onnx, 501 ms] -> accepted | tick 69600: produce [onnx, 667 ms] -> accepted | tick 70080: defend [onnx, 583 ms] -> accepted | tick 70560: produce [onnx, 667 ms] -> accepted | tick 71040: defend [onnx, 499 ms] -> accepted | tick 71520: produce [onnx, 667 ms] -> accepted | tick 72000: defend [onnx, 832 ms] -> accepted | tick 72480: defend [fallback-error, 1073 ms] -> accepted | tick 72960: produce [onnx, 750 ms] -> accepted | tick 73440: produce [onnx, 667 ms] -> accepted | tick 73920: produce [onnx, 750 ms] -> accepted | tick 74400: defend [onnx, abstained, 500 ms] -> accepted | tick 74880: produce [onnx, 667 ms] -> accepted | tick 75360: hold [onnx, 667 ms] -> hold: no command issued | tick 75840: produce [onnx, 666 ms] -> accepted | tick 76320: defend [onnx, 500 ms] -> accepted | tick 76800: produce [onnx, 666 ms] -> accepted | tick 77280: defend [onnx, 584 ms] -> accepted
