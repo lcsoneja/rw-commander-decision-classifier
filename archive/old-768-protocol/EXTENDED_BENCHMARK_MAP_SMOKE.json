@@ -1,0 +1,534 @@
+{
+  "generatedAt": "2026-12-31T10:45:31Z",
+  "note": "Derived-map load verification only; not a match result.",
+  "maps": [
+    {
+      "slug": "1v1-land-water-crossing",
+      "file": "[p2]Lake (2p).tmx",
+      "exitCode": 0,
+      "passed": true,
+      "expectedAiTeams": [
+        1,
+        2
+      ],
+      "aiTeamsMissingStartingUnits": [],
+      "expectedNoStartTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "observedNoStartTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "unexpectedNoStartObservations": [],
+      "loadErrors": [],
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/AppData/Local/Temp/rw_bench_map_smoke/1v1-land-water-crossing",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p2]Lake (2p).tmx",
+        "--ticks=10"
+      ],
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\AppData\\Local\\Temp\\rw_bench_map_smoke\\1v1-land-water-crossing\\stdout.txt"
+    },
+    {
+      "slug": "1v1-naval-expansion",
+      "file": "[p2]Small_Island (2p).tmx",
+      "exitCode": 0,
+      "passed": true,
+      "expectedAiTeams": [
+        1,
+        2
+      ],
+      "aiTeamsMissingStartingUnits": [],
+      "expectedNoStartTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "observedNoStartTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "unexpectedNoStartObservations": [],
+      "loadErrors": [],
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/AppData/Local/Temp/rw_bench_map_smoke/1v1-naval-expansion",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p2]Small_Island (2p).tmx",
+        "--ticks=10"
+      ],
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\AppData\\Local\\Temp\\rw_bench_map_smoke\\1v1-naval-expansion\\stdout.txt"
+    },
+    {
+      "slug": "1v1-aerial-lava-separated",
+      "file": "[p2]Volcano Duel (2p).tmx",
+      "exitCode": 0,
+      "passed": true,
+      "expectedAiTeams": [
+        1,
+        2
+      ],
+      "aiTeamsMissingStartingUnits": [],
+      "expectedNoStartTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "observedNoStartTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "unexpectedNoStartObservations": [],
+      "loadErrors": [],
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/AppData/Local/Temp/rw_bench_map_smoke/1v1-aerial-lava-separated",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p2]Volcano Duel (2p).tmx",
+        "--ticks=10"
+      ],
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\AppData\\Local\\Temp\\rw_bench_map_smoke\\1v1-aerial-lava-separated\\stdout.txt"
+    },
+    {
+      "slug": "1v1-land-chokepoints-siege",
+      "file": "[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "exitCode": 0,
+      "passed": true,
+      "expectedAiTeams": [
+        1,
+        2
+      ],
+      "aiTeamsMissingStartingUnits": [],
+      "expectedNoStartTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "observedNoStartTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "unexpectedNoStartObservations": [],
+      "loadErrors": [],
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/AppData/Local/Temp/rw_bench_map_smoke/1v1-land-chokepoints-siege",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "--ticks=10"
+      ],
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\AppData\\Local\\Temp\\rw_bench_map_smoke\\1v1-land-chokepoints-siege\\stdout.txt"
+    },
+    {
+      "slug": "2v2-land-water-crossing",
+      "file": "[p4]Ice Lake (4p) [by hxyy].tmx",
+      "exitCode": 0,
+      "passed": true,
+      "expectedAiTeams": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "aiTeamsMissingStartingUnits": [],
+      "expectedNoStartTeams": [
+        "A",
+        "F",
+        "G",
+        "H"
+      ],
+      "observedNoStartTeams": [
+        "A",
+        "F",
+        "G",
+        "H"
+      ],
+      "unexpectedNoStartObservations": [],
+      "loadErrors": [],
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/AppData/Local/Temp/rw_bench_map_smoke/2v2-land-water-crossing",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "--ticks=10"
+      ],
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\AppData\\Local\\Temp\\rw_bench_map_smoke\\2v2-land-water-crossing\\stdout.txt"
+    },
+    {
+      "slug": "2v2-naval-expansion",
+      "file": "[p4]Islands (4p).tmx",
+      "exitCode": 0,
+      "passed": true,
+      "expectedAiTeams": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "aiTeamsMissingStartingUnits": [],
+      "expectedNoStartTeams": [
+        "A",
+        "F",
+        "G",
+        "H"
+      ],
+      "observedNoStartTeams": [
+        "A",
+        "F",
+        "G",
+        "H"
+      ],
+      "unexpectedNoStartObservations": [],
+      "loadErrors": [],
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/AppData/Local/Temp/rw_bench_map_smoke/2v2-naval-expansion",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p4]Islands (4p).tmx",
+        "--ticks=10"
+      ],
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\AppData\\Local\\Temp\\rw_bench_map_smoke\\2v2-naval-expansion\\stdout.txt"
+    },
+    {
+      "slug": "2v2-aerial-lava-separated",
+      "file": "[p4]Lava Vortex (4p).tmx",
+      "exitCode": 0,
+      "passed": true,
+      "expectedAiTeams": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "aiTeamsMissingStartingUnits": [],
+      "expectedNoStartTeams": [
+        "A",
+        "F",
+        "G",
+        "H"
+      ],
+      "observedNoStartTeams": [
+        "A",
+        "F",
+        "G",
+        "H"
+      ],
+      "unexpectedNoStartObservations": [],
+      "loadErrors": [],
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/AppData/Local/Temp/rw_bench_map_smoke/2v2-aerial-lava-separated",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p4]Lava Vortex (4p).tmx",
+        "--ticks=10"
+      ],
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\AppData\\Local\\Temp\\rw_bench_map_smoke\\2v2-aerial-lava-separated\\stdout.txt"
+    },
+    {
+      "slug": "2v2-land-chokepoints-siege",
+      "file": "[p4]Circle Control (4p).tmx",
+      "exitCode": 0,
+      "passed": true,
+      "expectedAiTeams": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "aiTeamsMissingStartingUnits": [],
+      "expectedNoStartTeams": [
+        "A",
+        "F",
+        "G",
+        "H"
+      ],
+      "observedNoStartTeams": [
+        "A",
+        "F",
+        "G",
+        "H"
+      ],
+      "unexpectedNoStartObservations": [],
+      "loadErrors": [],
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/AppData/Local/Temp/rw_bench_map_smoke/2v2-land-chokepoints-siege",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p4]Circle Control (4p).tmx",
+        "--ticks=10"
+      ],
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\AppData\\Local\\Temp\\rw_bench_map_smoke\\2v2-land-chokepoints-siege\\stdout.txt"
+    },
+    {
+      "slug": "3v3-land-water-crossing",
+      "file": "[p6]Crossing (6p).tmx",
+      "exitCode": 0,
+      "passed": true,
+      "expectedAiTeams": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "aiTeamsMissingStartingUnits": [],
+      "expectedNoStartTeams": [
+        "A",
+        "H"
+      ],
+      "observedNoStartTeams": [
+        "A",
+        "H"
+      ],
+      "unexpectedNoStartObservations": [],
+      "loadErrors": [],
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/AppData/Local/Temp/rw_bench_map_smoke/3v3-land-water-crossing",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p6]Crossing (6p).tmx",
+        "--ticks=10"
+      ],
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\AppData\\Local\\Temp\\rw_bench_map_smoke\\3v3-land-water-crossing\\stdout.txt"
+    },
+    {
+      "slug": "3v3-naval-expansion",
+      "file": "[p6]Shore to Shore (6p).tmx",
+      "exitCode": 0,
+      "passed": true,
+      "expectedAiTeams": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "aiTeamsMissingStartingUnits": [],
+      "expectedNoStartTeams": [
+        "A",
+        "H"
+      ],
+      "observedNoStartTeams": [
+        "A",
+        "H"
+      ],
+      "unexpectedNoStartObservations": [],
+      "loadErrors": [],
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/AppData/Local/Temp/rw_bench_map_smoke/3v3-naval-expansion",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p6]Shore to Shore (6p).tmx",
+        "--ticks=10"
+      ],
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\AppData\\Local\\Temp\\rw_bench_map_smoke\\3v3-naval-expansion\\stdout.txt"
+    },
+    {
+      "slug": "3v3-aerial-lava-separated",
+      "file": "[p8]Bridges Over Lava (8p).tmx",
+      "exitCode": 0,
+      "passed": true,
+      "expectedAiTeams": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "aiTeamsMissingStartingUnits": [],
+      "expectedNoStartTeams": [
+        "A",
+        "H"
+      ],
+      "observedNoStartTeams": [
+        "A",
+        "H"
+      ],
+      "unexpectedNoStartObservations": [],
+      "loadErrors": [],
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/AppData/Local/Temp/rw_bench_map_smoke/3v3-aerial-lava-separated",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p8]Bridges Over Lava (8p).tmx",
+        "--ticks=10"
+      ],
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\AppData\\Local\\Temp\\rw_bench_map_smoke\\3v3-aerial-lava-separated\\stdout.txt"
+    },
+    {
+      "slug": "3v3-land-chokepoints-siege",
+      "file": "[p6]Valley Pass (6p).tmx",
+      "exitCode": 0,
+      "passed": true,
+      "expectedAiTeams": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "aiTeamsMissingStartingUnits": [],
+      "expectedNoStartTeams": [
+        "A",
+        "H"
+      ],
+      "observedNoStartTeams": [
+        "A",
+        "H"
+      ],
+      "unexpectedNoStartObservations": [],
+      "loadErrors": [],
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/AppData/Local/Temp/rw_bench_map_smoke/3v3-land-chokepoints-siege",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p6]Valley Pass (6p).tmx",
+        "--ticks=10"
+      ],
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\AppData\\Local\\Temp\\rw_bench_map_smoke\\3v3-land-chokepoints-siege\\stdout.txt"
+    }
+  ]
+}

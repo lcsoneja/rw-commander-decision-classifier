@@ -8,6 +8,7 @@ import io.github.rwx.mod.api.UnitCommandTarget;
 import io.github.rwx.mod.api.UnitCommandType;
 import io.github.rwx.mod.api.UnitRuntimeState;
 import io.github.rwx.mod.api.WorldPosition;
+import rwcommander.engine.EconomyQuality;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -48,6 +49,11 @@ public final class ActionExecutor {
             if (a == null) return "build action for " + o.targetTypeId + " no longer available";
             Map<String, Double> cost = o.resourceCost == null || o.resourceCost.isEmpty() ? fresh.costOf(a) : o.resourceCost;
             if (!fresh.canAfford(cost)) return "not enough resources (" + fresh.shortfall(cost) + ")";
+            if (o.reserveCost != null && !o.reserveCost.isEmpty()
+                    && !EconomyQuality.canAffordWithReserve(fresh, cost, o.reserveCost)) {
+                return "reserved by economy policy ("
+                        + EconomyQuality.reserveShortfall(fresh, cost, o.reserveCost) + ")";
+            }
             o.action = a;
         } else if ("CUSTOM_ACTION".equals(o.kind)) {
             UnitRuntimeState factory = own.get(o.unitIds.get(0));
@@ -57,6 +63,11 @@ public final class ActionExecutor {
             if (a.getQueued()) return "action " + o.action.getActionId() + " already queued";
             Map<String, Double> cost = o.resourceCost == null || o.resourceCost.isEmpty() ? fresh.costOf(a) : o.resourceCost;
             if (!fresh.canAfford(cost)) return "not enough resources (" + fresh.shortfall(cost) + ")";
+            if (o.reserveCost != null && !o.reserveCost.isEmpty()
+                    && !EconomyQuality.canAffordWithReserve(fresh, cost, o.reserveCost)) {
+                return "reserved by economy policy ("
+                        + EconomyQuality.reserveShortfall(fresh, cost, o.reserveCost) + ")";
+            }
             o.action = a;
         }
         if (o.targetX != null && o.targetY != null) {

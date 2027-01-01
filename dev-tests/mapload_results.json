@@ -1,0 +1,186 @@
+[
+ {
+  "name": "1000x1000_Biomes.tmx",
+  "rc": 0,
+  "prepared": true,
+  "map_size": "Map size: 1000, 1000",
+  "errors": [],
+  "elapsed": 2.2
+ },
+ {
+  "name": "1000x1000_Borderlands.tmx",
+  "rc": 0,
+  "prepared": true,
+  "map_size": "Map size: 1000, 1000",
+  "errors": [],
+  "elapsed": 2.1
+ },
+ {
+  "name": "1000x1000_Land of Anue.tmx",
+  "rc": 0,
+  "prepared": true,
+  "map_size": "Map size: 1000, 1000",
+  "errors": [],
+  "elapsed": 3.0
+ },
+ {
+  "name": "1000x1000_LostKingdom.tmx",
+  "rc": 0,
+  "prepared": true,
+  "map_size": "Map size: 1000, 1000",
+  "errors": [],
+  "elapsed": 2.2
+ },
+ {
+  "name": "1000x1000_reliquus_map_world.tmx",
+  "rc": 0,
+  "prepared": true,
+  "map_size": "Map size: 1000, 1000",
+  "errors": [],
+  "elapsed": 2.1
+ },
+ {
+  "name": "1000x1000_Wasteland.tmx",
+  "rc": 1,
+  "prepared": true,
+  "map_size": "Map size: 1000, 1000",
+  "errors": [
+   "com.corrodinggames.rts.game.map.MapLoadException: Could not find unit type of:????? ?????? at x:17680.0, y:7580.0",
+   "java.lang.IllegalStateException: Headless game did not load"
+  ],
+  "elapsed": 1.6
+ },
+ {
+  "name": "1150x1150_EmpireConquest.tmx",
+  "rc": 0,
+  "prepared": true,
+  "map_size": "Map size: 1150, 1150",
+  "errors": [],
+  "elapsed": 2.2
+ },
+ {
+  "name": "1200x1200_The Naval War (6p).tmx",
+  "rc": 0,
+  "prepared": true,
+  "map_size": "Map size: 1200, 1200",
+  "errors": [],
+  "elapsed": 2.1
+ },
+ {
+  "name": "1500x1500_WOW3.0.tmx",
+  "rc": 0,
+  "prepared": true,
+  "map_size": "Map size: 1500, 1500",
+  "errors": [],
+  "elapsed": 2.4
+ },
+ {
+  "name": "1500x1500_WOW3.1.tmx",
+  "rc": 1,
+  "prepared": true,
+  "map_size": "Map size: 1500, 1500",
+  "errors": [
+   "com.corrodinggames.rts.game.map.MapLoadException: Unable to load or parse sourced tileset: tilesets/../../CE, Maps [unfinished]/X tilesets/WIH_alt_lava.tsx",
+   "Caused by: java.io.IOException: File could not be found:tilesets/../../CE, Maps [unfinished]/X tilesets/WIH_alt_lava.tsx",
+   "java.lang.IllegalStateException: Headless game did not load"
+  ],
+  "elapsed": 1.5
+ },
+ {
+  "name": "1700x1700_Rivers.tmx",
+  "rc": 0,
+  "prepared": true,
+  "map_size": "Map size: 1700, 1700",
+  "errors": [],
+  "elapsed": 2.5
+ },
+ {
+  "name": "0750x0750_Ring Segment.tmx",
+  "rc": 1,
+  "prepared": true,
+  "map_size": "Map size: 1000, 1000",
+  "errors": [
+   "com.corrodinggames.rts.game.map.MapLoadException: Could not find unit type of:???? at x:19400.0, y:19400.0",
+   "java.lang.IllegalStateException: Headless game did not load"
+  ],
+  "elapsed": 1.8
+ },
+ {
+  "name": "1000x1000_5v5.tmx",
+  "rc": 1,
+  "prepared": true,
+  "map_size": "Map size: 1000, 1000",
+  "errors": [
+   "com.corrodinggames.rts.game.map.MapLoadException: Could not find unit type of:???? at x:18260.0, y:18360.0",
+   "java.lang.IllegalStateException: Headless game did not load"
+  ],
+  "elapsed": 1.7
+ },
+ {
+  "name": "1000x1000_Black Shore.tmx",
+  "rc": 1,
+  "prepared": true,
+  "map_size": "Map size: 1000, 1000",
+  "errors": [
+   "com.corrodinggames.rts.game.map.MapLoadException: Could not find unit:neutralTree1 at: 827,10",
+   "java.lang.IllegalStateException: Headless game did not load"
+  ],
+  "elapsed": 1.7
+ },
+ {
+  "name": "1000x1000_ulthuan.tmx",
+  "rc": 1,
+  "prepared": true,
+  "map_size": "Map size: 1000, 1000",
+  "errors": [
+   "com.corrodinggames.rts.game.map.MapLoadException: Could not find unit type of:????? ?????? at x:10620.0, y:10940.0",
+   "java.lang.IllegalStateException: Headless game did not load"
+  ],
+  "elapsed": 1.8
+ },
+ {
+  "name": "1500x1500_harbour.tmx",
+  "rc": 1,
+  "prepared": true,
+  "map_size": "Map size: 1500, 1500",
+  "errors": [
+   "com.corrodinggames.rts.game.map.MapLoadException: Could not find unit:????? ?????? at: 908,286",
+   "java.lang.IllegalStateException: Headless game did not load"
+  ],
+  "elapsed": 2.0
+ },
+ {
+  "name": "1500x1500_WOW 10 adv.tmx",
+  "rc": 1,
+  "prepared": true,
+  "map_size": "Map size: 1500, 1500",
+  "errors": [
+   "com.corrodinggames.rts.game.map.MapLoadException: Could not find unit type of:???? at x:29460.0, y:29480.0",
+   "java.lang.IllegalStateException: Headless game did not load"
+  ],
+  "elapsed": 1.8
+ },
+ {
+  "name": "2000x2000_Arctic.tmx",
+  "rc": 1,
+  "prepared": true,
+  "map_size": "Map size: 2000, 2000",
+  "errors": [
+   "com.corrodinggames.rts.game.map.MapLoadException: Could not find unit type of:???? at x:4000.0, y:35000.0",
+   "java.lang.IllegalStateException: Headless game did not load"
+  ],
+  "elapsed": 2.0
+ },
+ {
+  "name": "2000x2000_Freespace.tmx",
+  "rc": 1,
+  "prepared": true,
+  "map_size": "Map size: 2000, 2000",
+  "errors": [
+   "com.corrodinggames.rts.game.map.MapLoadException: Unable to load or parse sourced tileset: tilesets/../../../CE, Maps [unfinished]/X tilesets/exoplanet_small.tsx",
+   "Caused by: java.io.IOException: File could not be found:tilesets/../../../CE, Maps [unfinished]/X tilesets/exoplanet_small.tsx",
+   "java.lang.IllegalStateException: Headless game did not load"
+  ],
+  "elapsed": 1.7
+ }
+]

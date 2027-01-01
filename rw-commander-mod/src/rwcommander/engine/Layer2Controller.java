@@ -122,8 +122,9 @@ public final class Layer2Controller {
             if (primary == null && !intents.isEmpty()) primary = intents.get(0);
         }
 
-        double[] utility = UtilityAI.teamUtilities(snap, prof, t, intents, map, baseUnderAttack,
-                baseHpFraction, tick);
+        UtilityAI.ScoreSet directiveScores = UtilityAI.teamScoreSet(snap, prof, t, intents, map, baseUnderAttack,
+                baseHpFraction, tick, cfg.savingsGoalCost);
+        double[] utility = directiveScores.scores;
         OutcomeMemory memory = decoder.outcomeMemory();
         boolean catastrophic = memory != null && memory.catastrophicAoeThreat();
         boolean pivotFeasible = !catastrophic || activeModCanCounter(snap, prof);
@@ -140,7 +141,7 @@ public final class Layer2Controller {
         }
         // Belief-state scouting trigger and economy projection nudge only the utility prior;
         // legality and the ONNX blend are unchanged.
-        boolean scoutTrigger = beliefState != null && beliefState.shouldScout(tick);
+        boolean scoutTrigger = FeatureFlags.beliefVisibility() && beliefState != null && beliefState.shouldScout(tick);
         if (scoutTrigger) {
             int mi = TeamDirective.indexOf(TeamDirective.MAP_CONTROL);
             utility[mi] = Math.max(0.0, Math.min(1.0, utility[mi] + 0.08));
@@ -239,6 +240,10 @@ public final class Layer2Controller {
         String evidence = ev.toString();
 
         TeamDirective directive = new TeamDirective(chosen, chosenScore, conf, mode, evidence, option, tick);
+        directive.factorBreakdown = UtilityAI.chosenBreakdown(directiveScores, chosen);
+        directive.momentumMultiplier = beat.momentumMultiplier;
+        directive.momentumBonus = beat.momentumBonus;
+        directive.switchMargin = beat.switchMargin;
         String focusName = focusForDirective(chosen);
         UnitRuntimeState target = targetForTeam(snap, prof, chosen);
         TacticalFocus focus = new TacticalFocus(focusName,

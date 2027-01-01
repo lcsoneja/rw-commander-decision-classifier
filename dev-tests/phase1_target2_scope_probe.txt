@@ -1,0 +1,5 @@
+  PASS targetTeam=2 loads from commander.properties
+  PASS default commandedTeams is blank
+  PASS commandedTeamList is [2] -> multi-team controller inactive (single team)
+  PASS team 2 is the only controlled team; team 1 is not listed
+RESULT: 4/4 checks passed

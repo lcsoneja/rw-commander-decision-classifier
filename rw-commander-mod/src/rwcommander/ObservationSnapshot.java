@@ -3,7 +3,9 @@ package rwcommander;
 import io.github.rwx.mod.api.UnitAvailableAction;
 import io.github.rwx.mod.api.UnitRuntimeState;
 import io.github.rwx.mod.api.WorldPosition;
+import rwcommander.arch.ModProfile;
 import rwcommander.arch.TacticalMapState;
+import rwcommander.arch.UnitProfile;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -75,6 +77,7 @@ public final class ObservationSnapshot {
     public CounterMatrix counters;
     public Map<String, List<CounterMatrix.Pick>> counterPicksByEnemyType;
     public TacticalMapState tacticalMap;
+    public ModProfile profile;
 
     public int auditRawEnemies;
     public int auditVisibleEnemies;
@@ -236,6 +239,100 @@ public final class ObservationSnapshot {
         List<PoolInfo> out = new ArrayList<>();
         for (PoolInfo p : knownPools) if (!p.claimed) out.add(p);
         return out;
+    }
+
+    /** Number of live non-building builders currently owned by this team. */
+    public int builderCount() {
+        return ownBuilders().size();
+    }
+
+    /** Fog-legal own power from visible own units and the active mod profile (0 if no profile/costs). */
+    public double localOwnPower(ModProfile profile) {
+        ModProfile prof = profile == null ? this.profile : profile;
+        if (prof == null) return ownCombatPower();
+        double sum = 0.0;
+        for (UnitRuntimeState u : own) {
+            if (u == null || u.isBuilding()) continue;
+            UnitProfile p = prof.get(u.getTypeId());
+            sum += p != null && p.cost > 0 ? p.cost : 300.0;
+        }
+        if (sum <= 0.0) {
+            double cp = ownCombatPower();
+            return Double.isFinite(cp) && cp > 0 ? cp : 0.0;
+        }
+        return sum;
+    }
+
+    /** Fog-legal visible-enemy power from the active mod profile and visible enemies only. */
+    public double localEnemyPower(ModProfile profile) {
+        ModProfile prof = profile == null ? this.profile : profile;
+        if (prof == null || visibleEnemies.isEmpty()) {
+            double cp = visibleEnemyPower();
+            return Double.isFinite(cp) && cp > 0 ? cp : 0.0;
+        }
+        double sum = 0.0;
+        for (UnitRuntimeState u : visibleEnemies) {
+            if (u == null) continue;
+            UnitProfile p = prof.get(u.getTypeId());
+            sum += p != null && p.cost > 0 ? p.cost : 300.0;
+        }
+        if (sum <= 0.0) {
+            double cp = visibleEnemyPower();
+            return Double.isFinite(cp) && cp > 0 ? cp : 0.0;
+        }
+        return sum;
+    }
+
+    /** Local own/visible-enemy power ratio; 0 when no enemy is visible (unseen is never assumed absent). */
+    public double localPowerRatio(ModProfile profile) {
+        if (visibleEnemies == null || visibleEnemies.isEmpty()) return 0.0;
+        return localOwnPower(profile) / Math.max(1.0, localEnemyPower(profile));
+    }
+
+    /** Number of fog-visible enemy units classified as air by the profile or API flag. */
+    public int visibleAirCount(ModProfile profile) {
+        ModProfile prof = profile == null ? this.profile : profile;
+        int n = 0;
+        for (UnitRuntimeState u : visibleEnemies) {
+            if (u == null) continue;
+            UnitProfile p = prof == null ? null : prof.get(u.getTypeId());
+            if (u.getAirborne() || (p != null && "AIR".equalsIgnoreCase(p.movementType))) n++;
+        }
+        return n;
+    }
+
+    /** Number of fog-visible enemy units able to shoot air targets. */
+    public int visibleAntiAirCount(ModProfile profile) {
+        ModProfile prof = profile == null ? this.profile : profile;
+        int n = 0;
+        for (UnitRuntimeState u : visibleEnemies) {
+            if (u == null) continue;
+            UnitProfile p = prof == null ? null : prof.get(u.getTypeId());
+            if (p != null && p.canAttack && p.dpsAir > 0.0) n++;
+        }
+        return n;
+    }
+
+    /** Number of own live units able to shoot air targets (UnitStatTable first, profile fallback). */
+    public int ownAntiAirCount(ModProfile profile) {
+        ModProfile prof = profile == null ? this.profile : profile;
+        int n = 0;
+        for (UnitRuntimeState u : own) {
+            if (u == null || u.isBuilding()) continue;
+            UnitStat st = stats == null ? null : stats.resolve(u.getTypeId());
+            if (st != null) {
+                if (st.canAttack && st.canHitAir) n++;
+                continue;
+            }
+            UnitProfile p = prof == null ? null : prof.get(u.getTypeId());
+            if (p != null && p.canAttack && p.dpsAir > 0.0) n++;
+        }
+        return n;
+    }
+
+    /** True when an explicit savings goal is configured and the primary balance is still below it. */
+    public boolean savingForGoal(double savingsGoalCost) {
+        return savingsGoalCost > 0.0 && primaryBalance() < savingsGoalCost;
     }
 
     public double ownCombatPower() {

@@ -1,0 +1,2 @@
+0243b39ca89824887f1997ccb9316e0fb1ae9964c2ad875a0f513d7897f8a249 *dist/rw-commander.jar
+0243b39ca89824887f1997ccb9316e0fb1ae9964c2ad875a0f513d7897f8a249 */c/Users/Leandro Soneja/Desktop/RW_Commander_Playtest/mods/units/rw-commander.jar

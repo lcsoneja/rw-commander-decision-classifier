@@ -1,8 +1,5 @@
 #!/usr/bin/env bash
 # Builds dist/rw-commander.jar (mod classes + ONNX Runtime + focus ONNX models + mechanics table).
-# MobileBERT NLI is diagnostic/legacy and disabled by default (useClassifier=false). It is NOT
-# bundled unless INCLUDE_NLI_MODEL=1; enable it at runtime with modelDir pointing to a folder
-# containing mobilebert_mnli_int8.onnx (or model_quantized.onnx) + vocab.txt.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 MOD="$ROOT/rw-commander-mod"
@@ -40,12 +37,9 @@ rm -rf "$STAGE/META-INF"
 
 mkdir -p "$STAGE/assets/models"
 cp "$MOD/assets/mechanics-stats.tsv" "$STAGE/assets/mechanics-stats.tsv"
+cp "$MOD/assets/rwcommander-scoring.properties" "$STAGE/rwcommander-scoring.properties"
 cp "$MOD/assets/models/team_strategy.onnx" "$STAGE/assets/models/team_strategy.onnx"
 cp "$MOD/assets/models/individual_tactic.onnx" "$STAGE/assets/models/individual_tactic.onnx"
-if [ "${INCLUDE_NLI_MODEL:-0}" = "1" ]; then
-  cp "$MOD/models/mobilebert-mnli/model_quantized.onnx" "$STAGE/assets/models/mobilebert_mnli_int8.onnx"
-  cp "$MOD/models/mobilebert-mnli/vocab.txt" "$STAGE/assets/models/vocab.txt"
-fi
 
 rm -f "$JAR"
 JAR_WIN="$(cd "$DIST" && pwd -W)/rw-commander.jar"

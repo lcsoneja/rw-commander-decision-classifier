@@ -4,16 +4,28 @@ A **fog-legal, fully local** decision-classifier commander layer for Rusted Warf
 (RWX fork), packaged as a JVM mod. The built-in game AI keeps per-tick control of
 units; this mod adds a strategic commander that runs every 8 seconds, reasons only
 from what the team can see or remembers, builds legal priced options, lets the two-layer
-Utility-AI + two-layer ONNX CommanderArchitecture choose the order (with a hard
-base-under-attack emergency override). The optional local ONNX NLI model is diagnostic only and
-is **disabled by default** (`useClassifier=false`); the tiny focus ONNX models are always bundled
-and remain authoritative.
+Utility-AI + two-layer local ONNX CommanderArchitecture choose the order (with a hard
+base-under-attack emergency override). The MobileBERT NLI classifier has been removed; the
+tiny local focus ONNX models are bundled and are the ONNX layer.
 
-- **Ready-to-play mod jar:** `dist/rw-commander.jar` (45,361,511 bytes = 43.3 MiB)
-- **SHA-256:** `7f1451850e1f632718c7db0e44b4ee30084d674ca34044280bd694d54e332460`
-- **Source:** `rw-commander-mod/src/rwcommander/` (57 Java files)
-- **Build:** `bash rw-commander-mod/build.sh`
-- **Regression suite:** `python dev-tests/run_regression.py` (132 checks, 132/132 passing)
+- **Author:** Drewboy
+- **GitHub repository:** https://github.com/lcsoneja/rw-commander-decision-classifier
+- **Ready-to-play mod jar:** `rw-commander-0.1.0.jar` (also `dist/rw-commander.jar`) (45,359,438 bytes = 43.3 MiB)
+- **Download package:** https://github.com/lcsoneja/rw-commander-decision-classifier/releases/latest
+- **SHA-256:** `0a2ffbc63c591ab0b0d31ef5e86996536345fa42aac518d35e7dde87c24a7e71`
+- **Source:** `rw-commander-mod/src/rwcommander/` (58 Java files)
+- **Build:** `bash rw-commander-mod/build.sh` (see build prerequisites below)
+- **Regression suite:** `python dev-tests/run_regression.py` (114 checks, 114/114 passing)
+
+### Building from source
+
+`rw-commander-mod/build.sh` expects these local prerequisites, which are not committed to this repository:
+
+- JDK 25 at `tools/jdk-25.0.5.1+2` (or set `JDK=/path/to/jdk`)
+- `libs/onnxruntime-1.32.0.jar` (ONNX Runtime Java package; extracted into the mod jar at build time)
+- The RWX fork source tree at `rwx/` with `rwx/mod-api/build/libs/mod-api-1.2.1.jar` and `rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar` built (the script also falls back to `../RW_Commander_Playtest/RWX-windows-x64-1.2.1.jar` for the game classes)
+
+The source tree, tests, reports, and summary results are in the repository; multi-GB raw benchmark run directories, third-party game assets/fork sources, and unrelated local LLM weights stay out of git.
 
 ## Is the classifier local and under 1 GB?
 
@@ -21,22 +33,16 @@ Yes, with a wide margin.
 
 | Item | Measured value |
 | --- | --- |
-| Focus models (production) | `assets/models/team_strategy.onnx` + `assets/models/individual_tactic.onnx` (about 1.7 KB + 2.4 KB), frozen weights |
-| Optional diagnostic NLI model | MobileBERT-MNLI int8 on disk (`rw-commander-mod/models/mobilebert-mnli/model_quantized.onnx`), **26,967,165 bytes = 25.7 MiB**, NOT bundled in the production jar; enable with `useClassifier=true` plus `modelDir` |
-| Total mod jar (ONNX Runtime + mod classes + mechanics table + focus models) | **45,361,511 bytes = 43.3 MiB = 0.045 GB** |
+| Focus models (production) | `assets/models/team_strategy.onnx` (1,688 bytes) + `assets/models/individual_tactic.onnx` (2,390 bytes), frozen weights |
+| MobileBERT NLI | **Removed** — source classes, config keys, journal fields, model assets, and jar entries are gone; the jar contains no MobileBERT/NLI model |
+| Total mod jar (ONNX Runtime + mod classes + mechanics table + focus models) | **45,359,438 bytes = 43.3 MiB = 0.045 GB** |
 | Where the focus models live | Bundled inside the jar at `assets/models/team_strategy.onnx` and `assets/models/individual_tactic.onnx`; loaded locally |
 | Network use | None. No network APIs exist in the mod sources; no API key, no cloud service, no telemetry |
 | Training | None, at any point. Weights are frozen; only thresholds in `commander.properties` can change |
-| RAM, diagnostic NLI session (only when enabled) | +56 MB working set (71.2 MB bare JVM -> 127.5 MB); the full headless game with classifier measured 255 MB working set |
-| RAM, extra diagnostic sessions | ~45 MB working set per additional session (4 sessions 257 MB, 8 sessions 430 MB) |
-| Load time, diagnostic NLI | ~1.1 s for the single shared session; focus models load in well under 100 ms |
-| Inference latency | Focus ONNX predictions are about 0.01-0.02 ms each. Diagnostic NLI (when enabled): p50 122.8 ms, p95 229.5 ms, max 229.5 ms; whole decision p50 162.8 ms, max 325.0 ms |
+| Inference latency | Focus ONNX predictions are about 0.01-0.02 ms each; 9000-tick soak whole-decision latency p50 2.29 ms, p95 26.96 ms, max 26.96 ms |
 
-When the diagnostic NLI model is explicitly enabled, the mod creates **one shared ONNX
-session** and reuses it for every option and every decision, so multiple classifier roles do
-not each pay for another copy of the model. If you ever run several independent sessions, each
-adds roughly 45-56 MB of working set, not another 1 GB. The two focus ONNX models are tiny and
-loaded once per match.
+Both focus ONNX models are tiny and loaded once per match. The mod no longer creates any
+MobileBERT session or loads any NLI model.
 
 ## Install and play in Rusted Warfare (RWX)
 
@@ -47,7 +53,7 @@ loaded once per match.
 Manual install:
 
 1. Close the game completely.
-2. Copy `dist/rw-commander.jar` into the game's user mods folder:
+2. Copy `rw-commander-0.1.0.jar` (or `dist/rw-commander.jar`) into the game's user mods folder:
    - **Windows:** `<game folder>/mods/units/rw-commander.jar` (the folder containing the RWX game jar/launcher; create `mods/units` if it does not exist)
    - **macOS:** `~/Library/Application Support/rwx/mods/units/rw-commander.jar`
    - **Linux:** `~/.local/share/rwx/mods/units/rw-commander.jar`
@@ -61,7 +67,7 @@ Manual install:
 2. Tracks visible contacts (type, position, velocity/trend, age, confidence).
 3. Summarizes the legal situation (bounded to 240 words).
 4. Generates the legal, priced option bundles: `expand`, `defend`, `produce`, `scout`, `attack`, `retreat`, `hold`.
-5. Runs the two-layer ONNX CommanderArchitecture: Layer 2 (team commander) every 480 ticks / 8 s, Layer 1 (single-AI control) every 120 ticks / 2 s, with emergency checks every 30 ticks / 0.5 s and immediate interrupts under base attack. **The focus hint is the authoritative order source:** if the exact hint is infeasible, the closest legal option for that focus is chosen deterministically. The optional NLI model (default OFF) is only diagnostic/advisory; it never overrides a focus hint. Base-under-attack emergency has the highest priority and overrides all hints.
+5. Runs the two-layer ONNX CommanderArchitecture: Layer 2 (team commander) every 480 ticks / 8 s, Layer 1 (single-AI control) every 120 ticks / 2 s, with emergency checks every 30 ticks / 0.5 s and immediate interrupts under base attack. **The focus hint is the authoritative order source:** if the exact hint is infeasible, the closest legal option for that focus is chosen deterministically. Base-under-attack emergency has the highest priority and overrides all hints.
 6. Validates the chosen option (affordability, target legality, cooldowns, anti flip-flop), submits the order, and logs every decision.
 
 The commander ignores the **main-menu background battle demo** (`isMenuBackgroundMap`), so the demo produces no decisions, orders, or logs. It only commands real matches. When a new match starts in the same RWX session (including after a terminal win/loss), the mod detects the tick reset and starts a fresh `matchId`, journal, and report.
@@ -70,12 +76,9 @@ The commander ignores the **main-menu background battle demo** (`isMenuBackgroun
 
 | Failure | Behavior |
 | --- | --- |
-| NLI disabled (default: `useClassifier=false`) | Focus ONNX architecture + Utility AI; NLI reported as rules-only |
-| NLI model missing/corrupt (only if enabled) | Rules-only NLI (architecture authority still applies if a focus hint exists) |
-| Focus ONNX model missing/corrupt (only if enabled) | 100% Utility AI fallback (`RULES_FALLBACK`); match continues |
-| Inference timeout (> 1000 ms) | Architecture authority if a focus hint exists; otherwise prior legal choice or rules fallback |
-| Inference exception | Architecture authority if a focus hint exists; otherwise rules fallback for that cycle; after 3 consecutive failures, rules-only for the rest of the match |
-| Low confidence / tiny margin | Architecture authority if a focus hint exists; otherwise abstain and use deterministic rule priority |
+| Focus ONNX disabled (`archUseOnnx=false`) | 100% Utility AI focus; match continues |
+| Focus ONNX model missing/corrupt or inference exception | 100% Utility AI fallback (`RULES_FALLBACK` / `ERROR_FALLBACK`); match continues |
+| No architecture focus hint | Deterministic rule priority (`authority=rules`); match continues |
 | No legal option | `HOLD` (always legal) |
 | Chosen option invalid at submit | Re-validate, try next-best, else `HOLD` |
 | Log write fails | Game keeps running, warning recorded |
@@ -85,15 +88,15 @@ The commander ignores the **main-menu background battle demo** (`isMenuBackgroun
 Written to `<game folder>/commander-logs/` on Windows (on macOS/Linux: `<rwx data dir>/commander-logs/`, i.e. `~/Library/Application Support/rwx/commander-logs/` or `~/.local/share/rwx/commander-logs/`):
 
 - `architecture-<matchId>.jsonl` — one JSON line per architecture evaluation (Layer 2 Team Strategy and/or Layer 1 Individual AI): tick, team, directive/priority/confidence/evidence, focus/weights/evidence, model status, map path, team-share evidence, and compact event lines (layer summaries are stored once in the structured `layer2`/`layer1` objects; non-layer events such as OutcomeMemory/TeamShare are kept verbatim).
-- `commander-<matchId>.jsonl` — one JSON line per decision: exact legal input, fog audit (`rawEnemies`, `visibleEnemies`, `remembered`, `rawPools`, `knownPools`), summary text, every option with cost and classifier score, chosen/executed option, architecture focus hint, **order authority** (`authority`, `authorityReason`, `nliChoice`), fallback reason, orders submitted, latency.
-- `report-<matchId>.txt` — post-game (and periodic checkpoint) report: decisions, mode shares, abstentions, posture changes, decision latency and classifier latency percentiles, veto counts, bundle distribution, fog audit, orders, match outcome, errors.
+- `commander-<matchId>.jsonl` — one JSON line per decision: exact legal input, fog audit (`rawEnemies`, `visibleEnemies`, `remembered`, `rawPools`, `knownPools`), summary text, every option with cost and veto information, chosen/executed option, Layer 2 `selection` (mode, evidence, rules choice, authority, architecture hint, authority reason, legal option count), the complete `layer1` decision, architecture focus hint, fallback reason, orders submitted, latency.
+- `report-<matchId>.txt` — post-game (and periodic checkpoint) report: decisions, selection-mode shares, posture changes, whole-decision and Layer 1 latency percentiles, veto counts, bundle distribution, fog audit, orders, match outcome, errors.
 - `commander.properties` — generated default configuration (edit values and restart to tune thresholds).
 
 ### In-game visibility
 
-The mod prints one war-log message per decision, e.g. `[Commander] tick 480: expand [onnx p=0.127 same-as-rules=expand authority=architecture, 161 ms] -> accepted`. `onnx` = local ONNX model scored the candidates; `onnx abstained` = model was unsure; `authority=architecture` = the CommanderArchitecture focus hint (or its deterministic aligned fallback) chose the order; `authority=architecture-emergency` = base-under-attack override; `authority=nli` / `authority=rules` only appear when no architecture focus hint exists. `rules=...` = what the deterministic rules would pick; `CHANGED-from-rules=X` / `same-as-rules=X` = whether NLI differed from rules. The in-game menu also gets a **Commander log** entry that prints the recent decision history to the war log. The same data is in the journal: `authority`, `authorityReason`, `architectureHint`, `nliChoice`, `classifier.classifierDecided`, `classifier.changedFromRules`, `classifier.rulesChoice`, `classifier.legalOptions`; the report has a `classifier influence` section and a `classifier change log`.
+The mod prints one war-log message per decision, e.g. `[RWCommander] decision #1 tick 60: expand [architecture rules=expand authority=architecture hint=expand, 38 ms] -> accepted`. `architecture` = the local focus ONNX architecture chose the order; `authority=architecture` = the focus hint (or its deterministic aligned fallback) is authoritative; `authority=architecture-emergency` = base-under-attack override; `authority=rules` only appears when no architecture focus hint exists. `rules=...` = what the deterministic rules would pick; `hint=...` = the architecture focus hint before alignment/veto. Layer 1 lines look like `layer1 #1 tick 60: L1_HOLD [architecture rules=L1_HOLD authority=architecture hint=L1_HOLD, 3 ms] -> hold: no command issued`. The in-game menu also gets a **Commander log** entry that prints the recent decision history to the war log. The same data is in the journal under `selection` for each layer (`mode`, `evidence`, `rulesChoice`, `authority`, `architectureHint`, `authorityReason`, `legalOptions`), plus top-level `chosen`, `executed`, `authority`, `authorityReason`, and `fallbackReason`.
 
-Why the game's Mods menu shows 0.00 MB: the mod has no texture/graphics/audio assets (only classes, ONNX Runtime native libs, and two tiny focus ONNX models), so the asset-size column is 0.00 MB; the jar itself is about 43.2 MiB.
+Why the game's Mods menu shows 0.00 MB: the mod has no texture/graphics/audio assets (only classes, ONNX Runtime native libs, and two tiny focus ONNX models), so the asset-size column is 0.00 MB; the jar itself is about 43.3 MiB.
 
 Useful settings (in `commander.properties`, or `-Drwcommander.<key>=<value>`):
 
@@ -101,17 +104,11 @@ Useful settings (in `commander.properties`, or `-Drwcommander.<key>=<value>`):
 | --- | --- | --- |
 | `targetTeam` | `1` | Team commanded by the mod |
 | `tickIntervalTicks` | `480` | Decision cadence in game ticks (480 = 8 s at 60 ticks/s) |
-| `useClassifier` | `false` | Enable the optional diagnostic NLI model (`true` needs a model via `modelDir` or the model asset); default keeps focus ONNX + Utility AI only |
-| `abstainMinProb` | `0.05` | Minimum best entailment to trust the classifier |
-| `abstainMargin` | `0.08` | Minimum score margin over the runner-up |
-| `inferenceTimeoutMs` | `1000` | Hard timeout for one classifier cycle |
-| `maxConsecutiveInferErrors` | `3` | Errors before rules-only for the rest of the match |
 | `observeOnly` | `false` | Log decisions without issuing orders |
 | `inGameAnnounce` | `true` | Show one line per decision in the in-game war log |
 | `inGameAnnounceTicks` | `360` | How long each in-game line stays visible (360 = 6 s) |
 | `inGameHistory` | `true` | Add "Commander log" to the in-game menu (shows/hides the HUD overlay, and prints history when no HUD is available) |
 | `hudShowAllTeams` | `false` | Show the Commander Log HUD overlay to every local team, including an enemy commander (use `true` for single-player testing when the commander controls the AI opponent); when `false`, only a spectator, the commander's own team, or an ally can view it |
-| `modelDir` | empty | Load the diagnostic NLI model (`mobilebert_mnli_int8.onnx` or `model_quantized.onnx`) + `vocab.txt` from a folder; only used when `useClassifier=true` |
 | `archTeamTicks` | `480` | Team Strategy (`Layer2Controller`) cadence in ticks (480 = 8 s); legacy alias `archLayer2Ticks` |
 | `archIndividualTicks` | `120` | Individual AI (`Layer1Controller`) cadence in ticks (120 = 2 s); legacy alias `archLayer1Ticks` |
 | `archEmergencyTicks` | `30` | Minimum spacing between emergency interrupts when the HQ is under attack |
@@ -172,7 +169,7 @@ The commander uses a Hybrid Utility AI + optional two-layer ONNX design. Regular
 - Final score = `(1 - archOnnxWeight) * utility + archOnnxWeight * onnx_probability`. If `archUseOnnx=false`, a model is missing/corrupt, or inference throws, the layer runs as 100% Utility AI (`RULES_FALLBACK` / `ERROR_FALLBACK`) and the match continues.
 - Dual-trigger hysteresis (`HysteresisLock`): a locked focus only switches when the new candidate beats it by `archSwitchMargin` after the lock timer, or immediately on an emergency interrupt; `archStalemateTicks`/`archStalemateBias` add pressure when nothing happens for a long time.
 - Architecture decisions are logged as `[RWCommander] architecture ...` lines, shown in the HUD as `[ARCH] ...`, and written to each journal entry under `architecture` with mode, utility, ONNX probabilities, blended scores and evidence.
-- **Command authority:** the architecture's Layer-2 and Layer-1 focus hints are authoritative for order selection whenever present. If the exact hint is not legal in the current snapshot, `DecisionEngine.resolveAuthority` picks the closest legal option deterministically from the focus preference order; NLI never produces an order while an architecture hint exists. Base-under-attack emergency can override any hint and is never overridden. Every journal entry records `authority`, `authorityReason`, `architectureHint`, and `nliChoice` for both layers.
+- **Command authority:** the architecture's Layer-2 and Layer-1 focus hints are authoritative for order selection whenever present. If the exact hint is not legal in the current snapshot, `DecisionEngine.resolveAuthority` picks the closest legal option deterministically from the focus preference order. Base-under-attack emergency can override any hint and is never overridden. Every journal entry records `authority`, `authorityReason`, `architectureHint`, and the layer's `selection` object.
 
 **Outcome Memory (in-match only, no ONNX retraining):** if more than `archOutcomeLossFraction` of local credit value is lost inside `archOutcomeWindowTicks`, the sector is marked HAZARDOUS with a decaying penalty on rebuilding/rallying/clumping there. Spotting a superweapon (derived from stats) or a burst-AoE catastrophe latches a slowly decaying superweapon threat flag that biases toward spreading out and flank/push play.
 
@@ -183,51 +180,53 @@ Prerequisites are already in this folder: JDK 25 at `tools/jdk-25.0.5.1+2`, `lib
 ```bash
 cd "Desktop/RW_Commander_DecisionClassifier"
 bash rw-commander-mod/build.sh          # writes dist/rw-commander.jar
-python dev-tests/run_regression.py     # full suite, 132 checks (includes 9000-tick soak)
-python dev-tests/run_regression.py --quick   # skip the 9000-tick soak (119 checks)
+python dev-tests/run_regression.py     # full suite, 114 checks (includes 9000-tick soak)
+python dev-tests/run_regression.py --quick   # skip the 9000-tick soak (107 checks)
 python tools/generate_stats.py         # regenerate the 400-row mod-aware mechanics-stats.tsv
 # Milestone 1 architecture probe (80 checks: profiler, map, FeatureEncoder, Utility AI,
 # per-AI settings, Outcome Memory, ONNX focus models, pure-Utility/error fallbacks, clean close)
-# Architecture fixes probe (21 checks: NLI default off, cadence defaults, target features,
+# Architecture fixes probe (21 checks: NLI removal, cadence defaults, target features,
 # stalemate pressure, missing-HQ emergency, comments)
-# Runtime stat probe (25 checks: unknown-air flag call sites, MDA/AEA table rows and
+# Runtime stat probe (27 checks: unknown-air flag call sites, MDA/AEA table rows and
 # duplicate precedence, CounterMatrix prices, runtime property learning, guards)
-# CommandAuthorityProbe 15 checks, CommanderLogicProbe 33 checks, TeamShareProbe 27 checks
-# compiled/run with the JDK and the mod + mod-api + onnxruntime + RWX desktop jars on the classpath
+# CommandAuthorityProbe 13 checks, CommanderLogicProbe 33 checks, TeamShareProbe 27 checks,
+# Phase1Probe 21 checks; compiled/run with the JDK and the mod + mod-api + onnxruntime +
+# RWX desktop jars on the classpath
 ```
 
 The regression suite runs real headless matches (`io.github.rwx.DesktopMain --headless --map=... --ticks=...`) and checks:
 
-1. **Baseline fog filter, journal schema, report** — production default (NLI off): hidden enemies/pools dropped, 7 decisions at exact ticks, focus ONNX architecture authority, Layer 1 120-tick cadence, latency, report sections.
-2. **Hidden army / hidden resource pool invariance** — a map with 3 extra hidden team-0 buildings and 1 extra hidden pool produces identical classifier inputs (summary, visible enemies, tracks, explored pools, counters, own state) while `rawEnemies`/`rawPools` in the audit counters prove the extra entities existed and were filtered.
-3. **Rules-only mode** — explicit `useClassifier=false` still plays and decides, with focus ONNX architecture authority.
-4. **NLI diagnostic ON: one inference error** — falls back for that cycle, then recovers to ONNX; focus architecture stays authoritative.
-5. **NLI diagnostic ON: repeated inference errors** — after 3 consecutive failures, NLI rules-only for the rest of the match; the match continues.
-6. **NLI diagnostic ON: corrupt model** — NLI unavailable, rules-only, focus architecture continues.
-7. **Two-layer classifier** — Layer 1 single-AI control and Layer 2 team commander both run and log separately.
-8. **Visible enemy and enemy movement log** — visible enemies produce Layer 1 orders; emergency cadence verified at 30-tick spacing; movement events record moving/continues/stopped/changedDirection and lost-sight.
-9. **New match in the same session** — the old journal/report are closed and a new matchId, journal, HUD lines, and enemy monitor start fresh.
-10. **Log privacy rule** — by default only a spectator, the commander's own team, or an ally in the same ally group can view the log; enemies cannot. For local single-player testing against a commander-controlled AI opponent, set `hudShowAllTeams=true` (already set in `RW_Commander_Playtest/commander-logs/commander.properties`) to show the Commander Log overlay to the local player's team.
-11. **Team switch** — the commander can move to another AI team (enemy or ally), resetting the journal for the new team.
-12. **1v1 spectator match** — no human team; default AI (team 1) vs classifier AI (team 2) with the commander on team 2. 16 regular decisions (plus any emergency interrupts), NLI off with focus ONNX architecture authority, 0 errors, 0 failed orders; both AIs build and produce units, and the classifier AI destroys the default AI's Command Center while the mod keeps running.
-13. **Modded match (MDA + AEA enabled in a temporary run home)** — both third-party mods load, zero `unknown mechanic` warnings, zero runtime-learned stat types (all their ids are in the table); the source mod folders are copied read-only and never modified.
-14. **Soak** — 9000 ticks, default cadence, journal integrity, no rejected orders, latency, final report.
+1. **Baseline fog filter, journal schema, report** — hidden enemies/pools dropped, 7 decisions at exact ticks, local focus ONNX architecture authority for both layers, Layer 1 120-tick cadence, latency, report sections.
+2. **Hidden army / hidden resource pool invariance** — a map with 3 extra hidden team-0 buildings and 1 extra hidden pool produces identical decision inputs (summary, visible enemies, tracks, explored pools, counters, own state) while `rawEnemies`/`rawPools` in the audit counters prove the extra entities existed and were filtered.
+3. **MobileBERT NLI removal** — no NLI classes, model, vocab, config keys, journal fields, report lines, or jar entries; selection records the architecture authority fields only; legacy NLI properties are ignored.
+4. **Two-layer classifier** — Layer 1 single-AI control and Layer 2 team commander both run and log separately, with separate latency fields.
+5. **Visible enemy and enemy movement log** — visible enemies produce Layer 1 orders; emergency cadence verified at 30-tick spacing; movement events record moving/continues/stopped/changedDirection and lost-sight.
+6. **New match in the same session** — the old journal/report are closed and a new matchId, journal, HUD lines, and enemy monitor start fresh.
+7. **Log privacy rule** — by default only a spectator, the commander's own team, or an ally in the same ally group can view the log; enemies cannot. For local single-player testing against a commander-controlled AI opponent, set `hudShowAllTeams=true` (already set in `RW_Commander_Playtest/commander-logs/commander.properties`) to show the Commander Log overlay to the local player's team. Unit probe: 33/33 checks.
+8. **Multi-team config + shared Team-Layer directives/claims** — unit probe: 27/27 checks.
+9. **Phase 1 probe** — runtime stat enrichment, architecture journal, enemy HUD: 21/21 checks.
+10. **Team switch** — the commander can move to another AI team (enemy or ally), resetting the journal for the new team.
+11. **1v1 spectator match** — no human team; default AI (team 1) vs commander AI (team 2) with the commander on team 2. 16 regular decisions (plus any emergency interrupts), focus ONNX architecture authority, 0 errors, 0 failed orders; both AIs build and produce units, and the commander AI destroys the default AI's Command Center while the mod keeps running.
+12. **2v2 multi-team** — per-team personality, shared Team Strategy directive and claims, leader takeover, no rejected orders or errors.
+13. **Modded match (MDA + AEA enabled in a temporary run home)** — both third-party mods load, zero `unknown mechanic` warnings, all loaded types resolve from live runtime properties; the source mod folders are copied read-only and never modified.
+14. **Soak** — 9000 ticks, default cadence, journal integrity, no rejected orders, latency, final report (19/19 decisions architecture, 0 errors, 0 failed orders).
 
 ### Verified vs not yet verified
 
 Verified by automated headless runs (see `dev-tests/runs/`):
 
-- Mod discovery/registration in the real game runtime, fog filtering with engine fog grid, 9000-tick match continuity, local ONNX scoring, abstention, rules fallback, error fallback, corrupt-model fallback, journal/report generation, latency and memory measurements.
-- 1v1 AI-vs-AI spectator-equivalent match with enemy contact: visible enemy tracks, enemy movement log (including lost sight), class-scaled decision latency, and default AI's Command Center destroyed by the classifier AI.
+- Mod discovery/registration in the real game runtime, fog filtering with engine fog grid, 9000-tick match continuity, local ONNX focus scoring, rules fallback, error fallback, journal/report generation, latency measurements.
+- 1v1 AI-vs-AI spectator-equivalent match with enemy contact: visible enemy tracks, enemy movement log (including lost sight), bounded decision latency, and default AI's Command Center destroyed by the commander AI.
 - Same-session new-match reset: fresh journal/report/matchId and HUD overlay clearing; log privacy helper checks for spectator, own team, ally, and enemy.
+- MobileBERT NLI removal: jar contains only the two focus ONNX models; probes confirm no NLI config, classes, journal fields, or report lines remain.
 
 Verified in the live GUI (RWX 1.2.1 window, archived in `dev-tests/live-run-before-fix/`):
 
-- Historical live run (before the NLI-off production default): the mod loaded into the running game, used the local ONNX NLI model, and ran the full decision loop live: 162 decisions, 161 ONNX (99.4%) + 1 inference-timeout fallback (1067 ms > 1000 ms; repeated prior legal choice), 0 errors counted, 0 failed orders (156 submitted), 8 submit-time vetoes with legal fallbacks, 6 abstentions; classifier p50 445 ms, p95 828 ms; final report written cleanly. That run was the main-menu background demo (before the menu-skip fix); the current jar ignores the demo and only commands real matches.
+- Historical live run (before MobileBERT NLI removal and before the menu-skip fix): the mod loaded into the running game and ran the full decision loop live. That run was the main-menu background demo; the current jar ignores the demo and only commands real matches.
 
 Not yet verified (requires your live play test):
 
-- A human-vs-AI GUI match on your installation.
+- A human-vs-AI GUI match on your installation after the MobileBERT NLI removal.
 - Head-to-head win rate against a plain Impossible AI.
 - Manual spectator UI interaction in the GUI (the automated 1v1 uses the headless runner, which has no local human team).
 

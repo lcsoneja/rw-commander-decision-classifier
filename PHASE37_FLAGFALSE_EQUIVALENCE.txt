@@ -1,0 +1,101 @@
+Phase 3.7 flag-false equivalence hard gate
+Date: 2026-12-30T15:39:35
+Result: PASS
+
+Frozen jar unchanged:
+  path: C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\dist\rw-commander.jar
+  size: 45427268 bytes
+  sha256: 98fc934a9da01248f9e295a3c6ad63d9b5e01fcca1353ed451ae24ae5a592cb8
+Candidate jar (built from the same source plus the disabled-by-default flag):
+  path: C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\dist\rw-commander-income-first.jar
+  size: 45429559 bytes
+  sha256: 89f2a73ad22bebc209fbd3eb836e80211526c2ed461491304020e1005e852273
+
+Build command:
+  bash dev-tests/build_income_first_candidate.sh
+
+Source revision:
+  git HEAD: 5436cbe35d26247c33868d2b49ce76c46124a231
+  pre-edit snapshot: C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\dev-tests\_ablation_tmp\phase37-baseline-src
+  diff (src+assets): C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\PHASE37_SOURCE_DIFF.patch (23399 bytes)
+  changed source paths:
+    C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/CommanderMod.java
+    C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/DecisionEngine.java
+    C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/DecisionJournal.java
+    C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/DecisionOption.java
+    C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/MatchStats.java
+    C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/PerformanceReport.java
+    C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/engine/ScoringConfig.java
+    C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\assets/rwcommander-scoring.properties
+
+Gate 1: existing regression suite with candidate jar injected (flag=false)
+  command: python dev-tests/run_regression.py --quick  (MOD_JAR=C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\dist\rw-commander-income-first.jar)
+  exit code: 0
+  output tail:
+      PASS team-2v2 team 2 sees the ally expansion claim flag in its teamShare evidence - ['0', '1', '2', '3', '4']
+      PASS team-2v2 no rejected orders and no errors - results=['accepted', 'hold: no command issued']
+    == 12c. Mod-aware stats table and runtime stat discovery ==
+      PASS runtime-stat probe compiles
+      PASS runtime-stat probe passes (air flag, MDA/AEA table, CounterMatrix prices, runtime learning) - RESULT: 27/27 checks passed
+      PASS modded match (MDA+AEA enabled) exit code 0 - rc=0
+      PASS modded match loaded both MDA and AEA
+      PASS modded match logs zero 'unknown mechanic' warnings - []
+      PASS modded match uses runtime-first stats (every loaded MDA/AEA type is learned from live properties) - ['2026-12-30 15:38:49.074 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] learned runtime stat typeId=faction_picker price=500 hp=2000 shield=0 armor=0 movement=NONE attack=false building=true mobile=false airborne=false source=runtime-properties']
+    
+    RESULT: 116/116 checks passed
+    ALL CHECKS PASSED
+  full log: C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\dev-tests\_ablation_tmp\phase37-gate\regression.log
+
+Gate 2: Phase37IncomeFirstProbe
+  command: javac/run rwcommander.Phase37IncomeFirstProbe with rw-commander-mod/build/classes
+  exit code: 0
+    == 1. Flag defaults and configuration parsing ==
+      PASS library default incomeFirstEmergency is false
+      PASS default summary omits the enabled marker and toJson reports false
+      PASS shipped scoring asset keeps economy.incomeFirstEmergency=false
+      PASS scoring properties file enables economy.incomeFirstEmergency
+      PASS scoring properties file disables economy.incomeFirstEmergency
+    == 2. Trigger, precedence and guardrails ==
+      PASS fixture: incomeRate=0, quality=1, spendable 550 covers cost 500 under reserve 750
+      PASS flag=true zero income + eligible EXPAND overrides non-defense PRODUCE hint
+      PASS flag=false keeps prior authority (PRODUCE hint) and emits no income-first evidence
+      PASS EXPAND failing the normal construction reserve is NOT accepted; falls back to HOLD with reason
+      PASS raw affordability guardrail: no order chosen when the commander cannot afford it
+      PASS base-under-attack DEFEND still outranks the income-first emergency
+      PASS under attack without legal DEFEND, eligible income-first EXPAND is accepted
+      PASS incomeRate > 0 does not trigger the emergency
+      PASS Layer 1 (Single AI Control) outcome is not changed by the Layer 2 emergency
+    == 3. Journal, report and stats exposure ==
+      PASS stats count an accepted emergency
+      PASS journal records incomeFirstEmergency=true and the option flag
+      PASS stats count a fallback separately from accepted emergencies
+      PASS stats count a defend-priority outcome
+      PASS performance report exposes income-first counters and policy flag when enabled
+      PASS flag=false journal contains no income-first fields
+      PASS flag=false report contains no income-first counters or policy marker
+    RESULT: passed=21 failed=0
+
+Gate 3: deterministic frozen-vs-candidate decision probe (flag=false)
+  command: javac/run rwcommander.Phase37EquivalenceProbe with frozen jar vs candidate jar
+  frozen exit code: 0; candidate exit code: 0; outputs byte-identical: True
+  frozen log: C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\dev-tests\_ablation_tmp\phase37-gate\equiv-frozen.log
+  candidate log: C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\dev-tests\_ablation_tmp\phase37-gate\equiv-candidate.log
+    policy=version=phase3.6-economy source=classpath:/rwcommander-scoring.properties momentumMultiplier=1.250 compensationStrength=1.000 switchMargin=0.200 replaceFixedSwitchGap=false economyBaseReserveFactor=0.500 economyBuildReserveFactor=1.000 economyDefendDrawFactor=1.500 economyHealthyFactor=1.000 economyMinQuality=0.200 economyReferenceCost=500.000 economyMinScoringFactor=0.350 curves=28 overrides=0
+    zero-income-reserve-ok|chosen=produce|executed=produce|authority=architecture|reason=architecture focus hint|mode=architecture|fallback=|holdReason=|utility=-1.0000|legal=3|rules=expand|evidence=authority=architecture reason=architecture focus hint rules=expand legal=3 hardFeasible=true utility=-1.0000|l1chosen=hold|l1authority=rules
+    zero-income-reserve-blocked|chosen=produce|executed=produce|authority=architecture|reason=architecture focus hint|mode=architecture|fallback=|holdReason=|utility=-1.0000|legal=3|rules=expand|evidence=authority=architecture reason=architecture focus hint rules=expand legal=3 hardFeasible=true utility=-1.0000|l1chosen=hold|l1authority=rules
+    zero-income-raw-unaffordable|chosen=produce|executed=produce|authority=architecture|reason=architecture focus hint|mode=architecture|fallback=|holdReason=|utility=-1.0000|legal=3|rules=expand|evidence=authority=architecture reason=architecture focus hint rules=expand legal=3 hardFeasible=true utility=-1.0000|l1chosen=hold|l1authority=rules
+    under-attack-with-defend|chosen=defend|executed=defend|authority=architecture-emergency|reason=base under attack (hint produce overridden)|mode=emergency|fallback=|holdReason=|utility=-1.0000|legal=4|rules=defend|evidence=authority=architecture-emergency reason=base under attack (hint produce overridden) rules=defend legal=4 hardFeasible=true utility=-1.0000|l1chosen=hold|l1authority=rules
+    under-attack-no-defend|chosen=produce|executed=produce|authority=architecture-emergency|reason=base under attack|mode=emergency|fallback=|holdReason=|utility=-1.0000|legal=3|rules=expand|evidence=authority=architecture-emergency reason=base under attack rules=expand legal=3 hardFeasible=true utility=-1.0000|l1chosen=hold|l1authority=rules
+    positive-income|chosen=produce|executed=produce|authority=architecture|reason=architecture focus hint|mode=architecture|fallback=|holdReason=|utility=-1.0000|legal=3|rules=expand|evidence=authority=architecture reason=architecture focus hint rules=expand legal=3 hardFeasible=true utility=-1.0000|l1chosen=hold|l1authority=rules
+    layer1-present|chosen=produce|executed=produce|authority=architecture|reason=architecture focus hint|mode=architecture|fallback=|holdReason=|utility=-1.0000|legal=3|rules=expand|evidence=authority=architecture reason=architecture focus hint rules=expand legal=3 hardFeasible=true utility=-1.0000|l1chosen=L1_HOLD|l1authority=rules
+
+Gate 4: paired frozen vs candidate smoke matches (flag=false; health only)
+  map: [p3]King of the Middle_spectator_1v1 (2AI).tmx; ticks: 12000; interval: 480; seed: 20270001
+  all matches rc=0, 0 failed orders, 0 errors: True
+  frozen-vs-frozen control exact equality (expected False: simulation is frame-timing nondeterministic): [False, False]
+  team 1: equal=False journalEntries frozen=20 candidate=11
+    mismatches: {"_arch_entries_normalized": "DIFF", "_enemy_entries_normalized": "DIFF", "_entries_normalized": "DIFF", "categories": {"candidate": {"architecture": 2, "architecture-emergency": 9}, "frozen": {"architecture-emergency": 20}}, "commanderTeamWon": {"candidate": true, "frozen": false}, "decisions": {"candidate": 11, "frozen": 20}, "l1Choices": {"candidate": {"L1_DEFEND": 9, "L1_ENGAGE": 1, "L1_REGROUP": 1}, "frozen": {"L1_DEFEND": 13, "L1_HOLD": 5, "L1_SCOUT": 2}}, "l2Choices": {"candidate": {"defend": 9, "produce": 2}, "frozen": {"defend": 13, "expand": 2, "produce": 3, "scout": 2}}, "modes": {"candidate": {"architecture": 2, "emergency": 9}, "frozen": {"emergency": 20}}, "orderResults": {"candidate": {"accepted": 11}, "frozen": {"accepted": 20}}, "reportMeta": {"candidate": {"decisions": 11, "error_count": 0, "idle_sweeper_fires": 5, "idle_sweeper_lease_skipped": 60, "orders_failed": 0, "orders_submitted": 11, "orders_vetoed_submit": 0}, "frozen": {"decisions": 20, "error_count": 0, "idle_sweeper_fires": 5, "idle_sweeper_lease_skipped": 149, "orders_failed": 0, "orders_submitted": 15, "orders_vetoed_submit": 0}}, "result": {"candidate": "commander-team win", "frozen": "commander-team loss"}}
+  team 2: equal=False journalEntries frozen=9 candidate=18
+    mismatches: {"_arch_entries_normalized": "DIFF", "_enemy_entries_normalized": "DIFF", "_entries_normalized": "DIFF", "categories": {"candidate": {"architecture": 7, "architecture-emergency": 11}, "frozen": {"architecture-emergency": 9}}, "commanderTeamWon": {"candidate": true, "frozen": false}, "decisions": {"candidate": 18, "frozen": 9}, "l1Choices": {"candidate": {"L1_DEFEND": 11, "L1_ENGAGE": 6, "L1_REGROUP": 1}, "frozen": {"L1_DEFEND": 8, "L1_HOLD": 1}}, "l2Choices": {"candidate": {"defend": 11, "produce": 7}, "frozen": {"defend": 8, "expand": 1}}, "modes": {"candidate": {"architecture": 7, "emergency": 11}, "frozen": {"emergency": 9}}, "orderResults": {"candidate": {"accepted": 18}, "frozen": {"accepted": 9}}, "reportMeta": {"candidate": {"decisions": 18, "error_count": 0, "idle_sweeper_fires": 8, "idle_sweeper_lease_skipped": 251, "orders_failed": 0, "orders_submitted": 18, "orders_vetoed_submit": 0}, "frozen": {"decisions": 9, "error_count": 0, "idle_sweeper_fires": 5, "idle_sweeper_lease_skipped": 41, "orders_failed": 0, "orders_submitted": 8, "orders_vetoed_submit": 0}}, "result": {"candidate": "commander-team win", "frozen": "commander-team loss"}}
+
+Elapsed: 60.9s

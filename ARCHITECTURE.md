@@ -1,6 +1,6 @@
 # RW Commander Architecture (Milestone 1)
 
-Hybrid Utility AI + optional two-layer ONNX focus classifiers for the Rusted Warfare commander mod.
+Hybrid Utility AI + two-layer local ONNX focus classifiers for the Rusted Warfare commander mod.
 All game reasoning is derived at runtime from the combined active mod pool and live engine state;
 no unit names, IDs, factions, or vanilla stat baselines are hardcoded.
 
@@ -110,8 +110,8 @@ journal fields.
 
 ### Phase 5: Close / cleanup
 - `onMatchEnd()` clears all per-match architecture state.
-- `close()` is idempotent: closes both ONNX sessions, releases per-match memory, and marks the
-  architecture closed.
+- `close()` is idempotent: closes both focus ONNX sessions, releases per-match memory, and marks
+  the architecture closed.
 
 ## Outcome Memory (in-match only, no ONNX retraining)
 - **Zone hazard:** if more than `archOutcomeLossFraction` (0.30) of local credit value is lost
@@ -131,19 +131,18 @@ journal fields.
      scout, expand, hold; Layer 1: defend, regroup, engage, scout, hold). Never overridden.
   2. **Exact architecture focus hint legal** → that option, `authority=architecture`.
   3. **Hint infeasible** → deterministic aligned fallback from the focus preference order,
-     still `authority=architecture` (so NLI never produces an order while a hint exists).
-  4. **No hint at all** (startup/architecture disabled) → NLI if it decides, otherwise rules;
-     recorded as `authority=nli` / `authority=rules`.
-- The ONNX NLI classifier is **disabled by default** (`useClassifier=false`) and is not bundled
-  in the production jar. When explicitly enabled (`useClassifier=true` plus `modelDir` pointing
-  at `model_quantized.onnx` / `mobilebert_mnli_int8.onnx` + `vocab.txt`), it is scored for
-  advisory evidence, abstention and diagnostics, but its choice cannot override the architecture.
-  The journal records `authority`, `authorityReason`, `architectureHint`, and `nliChoice` for
-  both layers.
+     still `authority=architecture`.
+  4. **No hint at all** (startup/architecture unavailable) → deterministic rule priority;
+     recorded as `authority=rules`.
+- The MobileBERT ONNX NLI classifier has been removed: its source classes, configuration keys,
+  model assets, journal fields, and report lines are no longer present. Every journal entry
+  records `authority`, `authorityReason`, `architectureHint`, and a per-layer `selection` object
+  (`mode`, `evidence`, `rulesChoice`, `authority`, `architectureHint`, `authorityReason`,
+  `legalOptions`) for both layers.
 
 ## ONNX boundary and fallbacks
-- `FocusModelLoader` loads both models from bundled `assets/models/` (or `modelDir`), validating
-  input/output shapes.
+- `FocusModelLoader` loads both models from bundled `assets/models/` (or an external
+  `<launchDir>/rw-commander-model/` folder), validating input/output shapes.
 - `FeatureEncoder`: all six target features (20-25: hp, distance, building, threat, value,
   known) are populated from a known target and are all `0.0` when the target is unknown.
   `Layer2Controller` passes the real `stalemate_pressure` (feature 63) and the team's online
@@ -182,7 +181,7 @@ journal fields.
 - Command authority probe: `dev-tests/CommandAuthorityProbe.java`
 - Regression suite: `dev-tests/run_regression.py`
 
-## Verification (2026-12-26)
+## Verification (2026-12-28)
 - `Milestone1Probe`: **80/80 checks passed** (profiler, crash-proof math, capability vectors,
   critical infrastructure, tactical map, FeatureEncoder, Utility AI, per-AI settings, Outcome
   Memory, ONNX model shapes/probabilities, valid ONNX blend, RULES_FALLBACK, ERROR_FALLBACK,
@@ -190,20 +189,17 @@ journal fields.
   visibility, EconomyProjector finiteness, scouting trigger cooldown, hysteresis lock/margin/
   emergency bypass, reproducible top-K randomness, personality weighting, anti-stalemate switch,
   and live scouting-trigger evidence).
-- `python dev-tests/run_regression.py`: **95/95 checks passed, ALL CHECKS PASSED** before wiring
-  the belief/economy/threat-matrix context models. After wiring them, the repeated full runs
-  scored **94/95**: every functional check passed, and the sole failure was a single
-  `fallback-error` entry (`inference timeout (> 1000 ms)`) occurring while the user's live
-  Rusted Warfare game and 9 parallel regression JVMs competed for CPU; the fallback path itself
-  behaved correctly (match continued, decisions logged). Soak run (9000 ticks) had max classifier
-  latency 199.4 ms and 19/19 ONNX decisions.
-- After making the architecture authoritative: `CommandAuthorityProbe` **15/15 checks passed**.
-- After the NLI-off / cadence / target-feature / missing-HQ fixes:
-  - `ArchitectureFixesProbe`: **21/21 checks passed**.
-  - `Milestone1Probe`: **80/80 checks passed**.
-  - `CommanderLogicProbe`: **33/33 checks passed**.
-  - `CommandAuthorityProbe`: **15/15 checks passed**.
-  - `python dev-tests/run_regression.py`: **105/105 checks passed, ALL CHECKS PASSED**
-    (production default NLI off; diagnostic NLI-on error/recovery tests pass; soak 19/19
-    decisions, max decision latency 161.7 ms, 0 errors, 0 failed orders; spectator 1v1
-    16 regular decisions, 0 errors, 0 failed orders).
+- `ArchitectureFixesProbe`: **21/21 checks passed** (MobileBERT NLI removed, cadence defaults,
+  target features, stalemate pressure, missing-HQ emergency, comments).
+- `CommandAuthorityProbe`: **13/13 checks passed** (architecture authority, infeasible-hint
+  alignment, emergency override for both layers, no NLI API/classes, deterministic rules
+  fallback).
+- `python dev-tests/run_regression.py`: **114/114 checks passed, ALL CHECKS PASSED**.
+  Production jar: 45,362,563 bytes, SHA-256
+  `d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920`, no
+  MobileBERT/NLI model, vocab, classes, config, or journal fields. Soak (9000 ticks): 19/19
+  decisions `architecture`, 0 errors, 0 failed orders, whole-decision latency p50 2.29 ms /
+  p95 26.96 ms / max 26.96 ms. Spectator 1v1: 16 regular decisions, 0 errors, 0 failed
+  orders, commander AI destroyed the default AI Command Center. 2v2: shared Team Strategy
+  directive/claims with per-team personalities, no rejected orders. Modded MDA+AEA: zero
+  unknown-mechanic warnings.

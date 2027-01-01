@@ -1,0 +1,373 @@
+{
+ "definition": {
+  "activeMatches": 100,
+  "observerMatches": 100,
+  "acceptedThroughput": "accepted expand/produce orders and their chosen-option credits",
+  "deferred": "option-events where economyDeferred=true; an option can be deferred repeatedly",
+  "episode": "consecutive decisions with the same family deferred; recovered if a later same-family order is accepted",
+  "proxyCredits": "deferred events/episodes multiplied by same-family accepted mean (or median) cost; candidate cost is not logged",
+  "limitations": "engine global seed uncontrolled; no causal inference; exact deferred action identity not logged"
+ },
+ "matches": {
+  "active": 100,
+  "observer": 100,
+  "activeOutcomes": {
+   "commander-team loss": 26,
+   "commander-team win": 73,
+   "tick limit (no defeat line)": 1
+  },
+  "observerOutcomes": {
+   "tick limit (no defeat line)": 42,
+   "commander-team win": 28,
+   "commander-team loss": 30
+  }
+ },
+ "acceptedThroughput": {
+  "expand": {
+   "acceptedOrders": 230,
+   "creditsTotal": 159350.0,
+   "creditsMean": 692.8260869565217,
+   "creditsMedian": 700.0,
+   "creditsMin": 350.0,
+   "creditsMax": 1400.0,
+   "byType": {
+    "extractorT1": 217,
+    "c_turret_t1": 9,
+    "c_antiAirTurret": 2,
+    "extractorT2_0": 1,
+    "u_c_tank": 1
+   }
+  },
+  "produce": {
+   "acceptedOrders": 312,
+   "creditsTotal": 169100.0,
+   "creditsMean": 541.9871794871794,
+   "creditsMedian": 500.0,
+   "creditsMin": 250.0,
+   "creditsMax": 800.0,
+   "byType": {
+    "u_builder": 169,
+    "u_scout": 84,
+    "u_hovercraft": 23,
+    "u_c_tank": 18,
+    "u_lightGunship": 14,
+    "u_gunBoat": 2,
+    "u_dropship": 2
+   }
+  },
+  "combined": {
+   "acceptedOrders": 542,
+   "creditsTotal": 328450.0,
+   "ordersPerMatch": 5.42,
+   "creditsPerMatch": 3284.5
+  }
+ },
+ "deferred": {
+  "expand": {
+   "deferredEvents": 243,
+   "qualityBlockedEvents": 152,
+   "reserveBlockedEvents": 91,
+   "qualityBins": {
+    "<0.05": 110,
+    "0.05-0.10": 5,
+    "0.10-0.20": 37,
+    ">=0.20": 91
+   },
+   "qualityMedian": 0.128,
+   "spendableMedian": 44.7999,
+   "spendableMax": 6607.55,
+   "episodes": 56,
+   "recoveredEpisodes": 15,
+   "lostEpisodes": 41,
+   "lostEpisodeDeferredDecisions": 220,
+   "proxyCreditsPerEventAvg": 168356.73913043478,
+   "proxyCreditsLostEpisodesAvg": 28405.869565217392,
+   "proxyCreditsLostEpisodesMedian": 28700.0
+  },
+  "produce": {
+   "deferredEvents": 184,
+   "qualityBlockedEvents": 115,
+   "reserveBlockedEvents": 69,
+   "qualityBins": {
+    "<0.05": 80,
+    "0.05-0.10": 3,
+    "0.10-0.20": 32,
+    ">=0.20": 69
+   },
+   "qualityMedian": 0.128,
+   "spendableMedian": 44.7999,
+   "spendableMax": 344.7,
+   "episodes": 39,
+   "recoveredEpisodes": 15,
+   "lostEpisodes": 24,
+   "lostEpisodeDeferredDecisions": 166,
+   "proxyCreditsPerEventAvg": 99725.64102564102,
+   "proxyCreditsLostEpisodesAvg": 13007.692307692307,
+   "proxyCreditsLostEpisodesMedian": 12000.0
+  },
+  "combined": {
+   "deferredEvents": 427,
+   "laterSameFamilyAcceptedEvents": 41,
+   "neverLaterSameFamilyAcceptedEvents": 386,
+   "neverLaterPct": 90.39812646370024,
+   "episodes": 95,
+   "recoveredEpisodes": 30,
+   "lostEpisodes": 65,
+   "proxyCreditsPerEventAvg": 268082.3801560758,
+   "proxyCreditsLostEpisodesAvg": 41413.5618729097,
+   "proxyCreditsLostEpisodesMedian": 40700.0
+  }
+ },
+ "deferredByChosenAction": {
+  "hold / hold: no command issued": 124,
+  "attack / accepted": 58,
+  "scout / accepted": 35,
+  "produce / accepted": 9,
+  "retreat / accepted": 9,
+  "defend / accepted": 8
+ },
+ "deferralDecisions": {
+  "total": 243,
+  "chosenNonHold": 119,
+  "chosenHold": 124,
+  "holdPct": 51.03
+ },
+ "observerDeferredEvents": {
+  "expand": 371,
+  "produce": 263
+ },
+ "thresholdSimulation": {
+  "typical_700_500": {
+   "baseline_build1.0_minQ0.20": {
+    "passCount": 3,
+    "newlyUnlocked": 0,
+    "newlyUnlockedByFamily": {
+     "expand": 0,
+     "produce": 0
+    }
+   },
+   "build0.5_minQ0.20": {
+    "passCount": 3,
+    "newlyUnlocked": 0,
+    "newlyUnlockedByFamily": {
+     "expand": 0,
+     "produce": 0
+    }
+   },
+   "build0.25_minQ0.20": {
+    "passCount": 6,
+    "newlyUnlocked": 3,
+    "newlyUnlockedByFamily": {
+     "expand": 2,
+     "produce": 1
+    }
+   },
+   "build0.0_minQ0.20": {
+    "passCount": 8,
+    "newlyUnlocked": 5,
+    "newlyUnlockedByFamily": {
+     "expand": 3,
+     "produce": 2
+    }
+   },
+   "build1.0_minQ0.10": {
+    "passCount": 3,
+    "newlyUnlocked": 0,
+    "newlyUnlockedByFamily": {
+     "expand": 0,
+     "produce": 0
+    }
+   },
+   "build1.0_minQ0.0": {
+    "passCount": 3,
+    "newlyUnlocked": 0,
+    "newlyUnlockedByFamily": {
+     "expand": 0,
+     "produce": 0
+    }
+   },
+   "build0.0_minQ0.0": {
+    "passCount": 8,
+    "newlyUnlocked": 5,
+    "newlyUnlockedByFamily": {
+     "expand": 3,
+     "produce": 2
+    }
+   }
+  },
+  "high_700_700": {
+   "baseline_build1.0_minQ0.20": {
+    "passCount": 3,
+    "newlyUnlocked": 0,
+    "newlyUnlockedByFamily": {
+     "expand": 0,
+     "produce": 0
+    }
+   },
+   "build0.5_minQ0.20": {
+    "passCount": 3,
+    "newlyUnlocked": 0,
+    "newlyUnlockedByFamily": {
+     "expand": 0,
+     "produce": 0
+    }
+   },
+   "build0.25_minQ0.20": {
+    "passCount": 5,
+    "newlyUnlocked": 2,
+    "newlyUnlockedByFamily": {
+     "expand": 2,
+     "produce": 0
+    }
+   },
+   "build0.0_minQ0.20": {
+    "passCount": 6,
+    "newlyUnlocked": 3,
+    "newlyUnlockedByFamily": {
+     "expand": 3,
+     "produce": 0
+    }
+   },
+   "build1.0_minQ0.10": {
+    "passCount": 3,
+    "newlyUnlocked": 0,
+    "newlyUnlockedByFamily": {
+     "expand": 0,
+     "produce": 0
+    }
+   },
+   "build1.0_minQ0.0": {
+    "passCount": 3,
+    "newlyUnlocked": 0,
+    "newlyUnlockedByFamily": {
+     "expand": 0,
+     "produce": 0
+    }
+   },
+   "build0.0_minQ0.0": {
+    "passCount": 6,
+    "newlyUnlocked": 3,
+    "newlyUnlockedByFamily": {
+     "expand": 3,
+     "produce": 0
+    }
+   }
+  },
+  "low_350_250": {
+   "baseline_build1.0_minQ0.20": {
+    "passCount": 20,
+    "newlyUnlocked": 0,
+    "newlyUnlockedByFamily": {
+     "expand": 0,
+     "produce": 0
+    }
+   },
+   "build0.5_minQ0.20": {
+    "passCount": 37,
+    "newlyUnlocked": 17,
+    "newlyUnlockedByFamily": {
+     "expand": 10,
+     "produce": 7
+    }
+   },
+   "build0.25_minQ0.20": {
+    "passCount": 74,
+    "newlyUnlocked": 54,
+    "newlyUnlockedByFamily": {
+     "expand": 16,
+     "produce": 38
+    }
+   },
+   "build0.0_minQ0.20": {
+    "passCount": 118,
+    "newlyUnlocked": 98,
+    "newlyUnlockedByFamily": {
+     "expand": 49,
+     "produce": 49
+    }
+   },
+   "build1.0_minQ0.10": {
+    "passCount": 20,
+    "newlyUnlocked": 0,
+    "newlyUnlockedByFamily": {
+     "expand": 0,
+     "produce": 0
+    }
+   },
+   "build1.0_minQ0.0": {
+    "passCount": 20,
+    "newlyUnlocked": 0,
+    "newlyUnlockedByFamily": {
+     "expand": 0,
+     "produce": 0
+    }
+   },
+   "build0.0_minQ0.0": {
+    "passCount": 118,
+    "newlyUnlocked": 98,
+    "newlyUnlockedByFamily": {
+     "expand": 49,
+     "produce": 49
+    }
+   }
+  },
+  "meanAccepted": {
+   "baseline_build1.0_minQ0.20": {
+    "passCount": 3,
+    "newlyUnlocked": 0,
+    "newlyUnlockedByFamily": {
+     "expand": 0,
+     "produce": 0
+    }
+   },
+   "build0.5_minQ0.20": {
+    "passCount": 3,
+    "newlyUnlocked": 0,
+    "newlyUnlockedByFamily": {
+     "expand": 0,
+     "produce": 0
+    }
+   },
+   "build0.25_minQ0.20": {
+    "passCount": 5,
+    "newlyUnlocked": 2,
+    "newlyUnlockedByFamily": {
+     "expand": 2,
+     "produce": 0
+    }
+   },
+   "build0.0_minQ0.20": {
+    "passCount": 7,
+    "newlyUnlocked": 4,
+    "newlyUnlockedByFamily": {
+     "expand": 3,
+     "produce": 1
+    }
+   },
+   "build1.0_minQ0.10": {
+    "passCount": 3,
+    "newlyUnlocked": 0,
+    "newlyUnlockedByFamily": {
+     "expand": 0,
+     "produce": 0
+    }
+   },
+   "build1.0_minQ0.0": {
+    "passCount": 3,
+    "newlyUnlocked": 0,
+    "newlyUnlockedByFamily": {
+     "expand": 0,
+     "produce": 0
+    }
+   },
+   "build0.0_minQ0.0": {
+    "passCount": 7,
+    "newlyUnlocked": 4,
+    "newlyUnlockedByFamily": {
+     "expand": 3,
+     "produce": 1
+    }
+   }
+  }
+ }
+}

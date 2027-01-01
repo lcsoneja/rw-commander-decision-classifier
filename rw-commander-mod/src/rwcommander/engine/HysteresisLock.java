@@ -53,6 +53,17 @@ public final class HysteresisLock<T> {
      */
     public Result<T> choose(T candidate, double candidateScore, double incumbentScore, long nowTick,
                               long nowMillis, long minLockTicks, double margin, boolean emergency) {
+        return choose(candidate, candidateScore, incumbentScore, nowTick, nowMillis,
+                minLockTicks, margin, emergency, false);
+    }
+
+    /**
+     * @param release breaks a HOLD-equivalent lock when the new situation offers a real action.
+     *                It never pins the commander to a no-action choice.
+     */
+    public Result<T> choose(T candidate, double candidateScore, double incumbentScore, long nowTick,
+                              long nowMillis, long minLockTicks, double margin, boolean emergency,
+                              boolean release) {
         if (current == null) {
             current = candidate;
             sinceTick = nowTick;
@@ -63,7 +74,7 @@ public final class HysteresisLock<T> {
             return new Result<>(current, false, false, heldTicks(nowTick), heldMillis(nowMillis));
         }
         long held = heldTicks(nowTick);
-        if (emergency) {
+        if (emergency || release) {
             current = candidate;
             sinceTick = nowTick;
             sinceMillis = nowMillis;

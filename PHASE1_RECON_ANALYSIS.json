@@ -1,0 +1,246 @@
+{
+  "phase1_recon": {
+    "jarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_phase1_rebuild\\rw-commander-phase1-recon.jar",
+    "jarSha256": "8cb4c04989ff541c2e0cb51b9aae829ee4ff287652da2a1762c7f624c03487cd",
+    "reconstruction": "0.1.0 jar + documented Phase 1 Validator/lease fixes; original Phase 1 jar missing",
+    "map": "[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+    "ticks": 36000,
+    "interval": 480,
+    "seeds": [
+      20270001,
+      20270002,
+      20270003,
+      20270004,
+      20270005,
+      20270006,
+      20270007,
+      20270008,
+      20270009,
+      20270010,
+      20270011,
+      20270012,
+      20270013,
+      20270014,
+      20270015,
+      20270016,
+      20270017,
+      20270018,
+      20270019,
+      20270020,
+      20270021,
+      20270022,
+      20270023,
+      20270024,
+      20270025,
+      20270026,
+      20270027,
+      20270028,
+      20270029,
+      20270030,
+      20270031,
+      20270032,
+      20270033,
+      20270034,
+      20270035,
+      20270036,
+      20270037,
+      20270038,
+      20270039,
+      20270040,
+      20270041,
+      20270042,
+      20270043,
+      20270044,
+      20270045,
+      20270046,
+      20270047,
+      20270048,
+      20270049,
+      20270050
+    ],
+    "matches": 100,
+    "win": 77,
+    "loss": 22,
+    "unknown": 1,
+    "decided": 99,
+    "decidedPct": 77.77777777777777,
+    "decidedCi95": [
+      68.63847893929328,
+      84.84189816804964
+    ],
+    "winSharePct": 77.0,
+    "winShareCi95": [
+      67.84561697712623,
+      84.15673411969654
+    ],
+    "decisions": 1871,
+    "l1HoldCount": 446,
+    "l1HoldPct": 23.837520042757884,
+    "l2HoldCount": 298,
+    "l2HoldPct": 15.927311598075896,
+    "meanDurationTicks": 8682.2,
+    "failedOrders": 0,
+    "errors": 0,
+    "byTargetTeam": {
+      "1": {
+        "win": 37,
+        "loss": 12,
+        "unknown": 1
+      },
+      "2": {
+        "win": 40,
+        "loss": 10,
+        "unknown": 0
+      }
+    }
+  },
+  "baseline_0_1_0": {
+    "jarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dist\\rw-commander-0.1.0.jar",
+    "jarSha256": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920",
+    "matches": 100,
+    "win": 88,
+    "loss": 10,
+    "unknown": 2,
+    "decided": 98,
+    "decidedPct": 89.79591836734694,
+    "decidedCi95": [
+      82.22723377188417,
+      94.36239966741063
+    ],
+    "winSharePct": 88.0,
+    "winShareCi95": [
+      80.18790057328857,
+      93.00059356298051
+    ],
+    "decisions": 1560,
+    "l1HoldCount": 283,
+    "l1HoldPct": 18.141025641025642,
+    "l2HoldCount": 145,
+    "l2HoldPct": 9.294871794871796,
+    "meanDurationTicks": 7323.5,
+    "failedOrders": 0,
+    "errors": 0,
+    "byTargetTeam": {
+      "1": {
+        "win": 45,
+        "loss": 3,
+        "unknown": 2
+      },
+      "2": {
+        "win": 43,
+        "loss": 7,
+        "unknown": 0
+      }
+    }
+  },
+  "phase36": {
+    "matches": 100,
+    "win": 73,
+    "loss": 26,
+    "unknown": 1,
+    "decided": 99,
+    "decidedPct": 73.73737373737374,
+    "decidedCi95": [
+      64.29956284754338,
+      81.40185031691331
+    ],
+    "winSharePct": 73.0,
+    "winShareCi95": [
+      63.56788323205499,
+      80.73041585042365
+    ],
+    "decisions": 2005,
+    "l1HoldCount": 491,
+    "l1HoldPct": 24.48877805486284,
+    "l2HoldCount": 168,
+    "l2HoldPct": 8.379052369077307,
+    "meanDurationTicks": 9404.4,
+    "failedOrders": 0,
+    "errors": 0,
+    "byTargetTeam": {
+      "1": {
+        "win": 37,
+        "loss": 13,
+        "unknown": 0
+      },
+      "2": {
+        "win": 36,
+        "loss": 13,
+        "unknown": 1
+      }
+    }
+  },
+  "phase3_neutral": {
+    "matches": 100,
+    "win": 70,
+    "loss": 28,
+    "unknown": 2,
+    "decided": 98,
+    "decidedPct": 71.42857142857143,
+    "decidedCi95": [
+      61.80933267840759,
+      79.43123917352038
+    ],
+    "winSharePct": 70.0,
+    "winShareCi95": [
+      60.41514536665332,
+      78.10511470506724
+    ],
+    "decisions": 1955,
+    "l1HoldCount": 473,
+    "l1HoldPct": 24.194373401534527,
+    "l2HoldCount": 212,
+    "l2HoldPct": 10.843989769820972,
+    "meanDurationTicks": 9112.6,
+    "failedOrders": 0,
+    "errors": 0,
+    "byTargetTeam": {
+      "1": {
+        "win": 34,
+        "loss": 16,
+        "unknown": 0
+      },
+      "2": {
+        "win": 36,
+        "loss": 12,
+        "unknown": 2
+      }
+    }
+  },
+  "comparisons": {
+    "phase1_recon_vs_0_1_0": {
+      "decidedDeltaPp": -12.018140589569171,
+      "winShareDeltaPp": -11.0,
+      "l1HoldDeltaPp": 5.696494401732242,
+      "l2HoldDeltaPp": 6.6324398032041,
+      "meanDurationDeltaTicks": 1358.7000000000007,
+      "durationMannWhitneyP": 0.14783095504984328,
+      "decidedP": 0.03252606447661291,
+      "winShareP": 0.061685405646080126
+    },
+    "phase1_recon_vs_phase36": {
+      "decidedDeltaPp": 4.040404040404027,
+      "winShareDeltaPp": 4.0,
+      "decidedP": 0.6191287067537998,
+      "winShareP": 0.6244769925457376
+    },
+    "phase1_recon_vs_phase3_neutral": {
+      "decidedDeltaPp": 6.349206349206341,
+      "winShareDeltaPp": 7.0,
+      "decidedP": 0.3295622109570747,
+      "winShareP": 0.33643978906585886
+    }
+  },
+  "unknowns": [
+    {
+      "name": "bench-kingmiddle-phase1recon-t1-active-s20270019",
+      "result": "tick limit (no defeat line)",
+      "durationTicks": 36000,
+      "winnerTeams": [],
+      "remainingTeams": [
+        "B",
+        "C"
+      ]
+    }
+  ]
+}

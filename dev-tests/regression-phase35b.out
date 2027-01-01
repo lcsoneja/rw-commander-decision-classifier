@@ -1,0 +1,154 @@
+== Static checks ==
+  PASS mod jar < 1 GB - jar=45409375 bytes (43.3 MiB)
+  PASS production jar omits the MobileBERT NLI model and vocab
+  PASS production jar bundles both focus ONNX models - []
+  PASS MobileBERT NLI model directories are removed
+  PASS MobileBERT NLI source classes are removed
+  PASS CommanderConfig has no NLI switch/model settings and no archMaxOnnxCandidates
+  PASS no network APIs in mod sources (local only)
+== Running 9 headless matches in parallel (short matches + 2v2 + soak, interval 240) ==
+  completed baseline: rc=0 in 35.7s
+  completed hidden: rc=0 in 33.6s
+  completed visible: rc=0 in 34.7s
+  completed new-match: rc=0 in 32.7s
+  completed switch-team: rc=0 in 32.0s
+  completed spectator-1v1: rc=0 in 40.9s
+  completed team-2v2: rc=0 in 42.7s
+  completed soak: rc=0 in 43.5s
+  completed modded: rc=0 in 44.3s
+== 1. Baseline fog filter, journal, report ==
+  PASS baseline exit code 0 - rc=0
+  PASS baseline journal written
+  PASS baseline report written
+  PASS baseline decisions == 7 (ticks 60..1440 step 240) - got 7
+  PASS baseline decision ticks are exact - [60, 240, 480, 720, 960, 1200, 1440]
+  PASS every journal entry has the required schema keys
+  PASS seq increments 1..7
+  PASS fog note says engine fog grid - engine fog grid
+  PASS fog filter dropped hidden enemies (raw > 0, visible == 0) - raw=2 visible=0 remembered=0
+  PASS fog filter dropped hidden resource pools (known < raw) - raw=4 known=1
+  PASS summary does not leak hidden enemies
+  PASS summary word cap respected (<= 240) - max=79
+  PASS local focus architecture is authoritative for all baseline decisions - L2=['architecture'] L1=['architecture']
+  PASS baseline report has 7 architecture decisions and 0 errors
+  PASS baseline report has decision latency and both-layer sections
+  PASS baseline report has idle sweeper counters and order-persistence proxy section
+  PASS baseline log reports focus ONNX ready, NLI removed, and no NLI load
+  PASS Layer 1 runs at its 120-tick cadence (not only on 240-tick decisions) - count=13 first=[60, 180, 300, 420, 540, 660]
+== 2. Hidden army / hidden pool invariance ==
+  PASS hidden-map exit code 0 - rc=0
+  PASS hidden run also has 7 decisions - got 7
+  PASS hidden map rawEnemies = baseline + 3 hidden buildings - baseline=2 hidden=5
+  PASS hidden map rawPools = baseline + 1 hidden pool - baseline=4 hidden=5
+  PASS hidden map still visibleEnemies == 0 and knownPools unchanged - visible=0 known=1
+  PASS every decision with identical own state has identical classifier input (except raw audit counts and tick-timing income EMA) - compared=7 decisions; diffs=[]
+  PASS first decision chosen option identical on baseline and hidden map - produce vs produce
+== 3. MobileBERT NLI removal ==
+  PASS journal entries expose selection and no classifier/NLI fields
+  PASS journal options carry no MobileBERT/NLI scores or notes
+  PASS journal selection has architecture authority fields only
+  PASS production jar contains no MobileBERT/NLI classes
+  PASS production report states MobileBERT NLI removed and has no classifier readiness line
+  PASS CommanderConfig rejects/ignores legacy NLI system properties (source absent)
+== 7. Two-layer classifier (Layer 1 single-AI control + Layer 2 team commander) ==
+  PASS every baseline entry declares both layers
+  PASS every baseline entry has layer1 and layer2 objects with selection and latency
+  PASS Layer 1 offers all 5 tactical options - [['L1_DEFEND', 'L1_ENGAGE', 'L1_HOLD', 'L1_REGROUP', 'L1_SCOUT']]
+  PASS Layer 1 chosen/executed are legal layer-1 option ids
+  PASS Layer 1 focus ONNX runs with architecture authority - ['architecture']
+  PASS Layer 1 and Layer 2 have separate latency fields and decision latency is bounded - maxDecision=191.6 ms
+  PASS baseline report has Layer 1 and enemy movement sections
+== 8. Visible enemy: Layer 1 orders and enemy movement log ==
+  PASS visible-enemy exit code 0 - rc=0
+  PASS emergency cadence runs every 30 ticks (0.5 s) while base is under attack - l1Ticks=[60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 360, 390] emergencyLines=13
+  PASS visible-enemy has 7 decisions - got 7
+  PASS visible-enemy Layer 1 made at least one non-HOLD decision - ['L1_DEFEND', 'L1_HOLD', 'L1_SCOUT', 'L1_SCOUT', 'L1_SCOUT', 'L1_SCOUT', 'L1_SCOUT']
+  PASS visible-enemy Layer 1 orders were accepted (none rejected) - [('L1_DEFEND', 'accepted'), ('L1_HOLD', 'hold: no command issued'), ('L1_SCOUT', 'accepted'), ('L1_SCOUT', 'accepted'), ('L1_SCOUT', 'accepted'), ('L1_SCOUT', 'accepted'), ('L1_SCOUT', 'accepted')]
+  PASS visible-enemy enemy movement log written - ['enemy-movement-t1-20261229-042311.jsonl']
+  PASS enemy movement log lines are valid JSON - lines=4
+  PASS enemy movement log only has visible enemies (stillVisible true while seen)
+  PASS enemy movement events carry moving/continues/stopped/changedDirection
+  PASS lost-sight events are marked not visible and keep last motion - lostCounts=[0, 0, 0, 1]
+  PASS visible-enemy report has enemy movement counts
+== 9. New match in the same session resets log/journal/report ==
+  PASS new-match exit code 0 - rc=0
+  PASS new-match produced two journal files (old match + new match) - ['commander-t1-20261229-042311.jsonl', 'commander-t1-20261229-042332.jsonl']
+  PASS new-match produced a report for the old match and the new match - ['report-t1-20261229-042311.txt', 'report-t1-20261229-042332.txt']
+  PASS old journal has decisions before the reset (ticks 60,240,480) - [60, 240, 480]
+  PASS new journal starts at seq 1 and tick 720 - [(1, 720), (2, 960)]
+  PASS new journal ticks continue 720..1440 - [720, 960, 1200, 1440]
+  PASS new journal has a different matchId - t1-20261229-042311 vs t1-20261229-042332
+  PASS new-match log mentions reset of HUD and enemy monitor
+  PASS new-match architecture journal also resets (two files; second starts at seq 1 after the match reset) - [(1, 60, 690), (1, 720, 1500)]
+== 10. Log privacy rule (unit probe, spectator/own team only) ==
+  PASS logic probe compiles
+  PASS logic probe passes (new-match detection, motion classification, privacy) - RESULT: 33/33 checks passed
+== 10b. Multi-team config + shared Team-Layer directives/claims (unit probe) ==
+  PASS team-share probe compiles
+  PASS team-share probe passes (commandedTeams, per-team config, leader election, adoption, claims, expiry) - RESULT: 27/27 checks passed
+== 10c. Phase 1 probe: runtime stat enrichment, architecture journal, enemy HUD ==
+  PASS phase-1 probe compiles
+  PASS phase-1 probe passes (runtime stats, architecture journal, enemy HUD) - RESULT: 21/21 checks passed
+== 10d. Phase 1 fixes probe: validators, leases, order persistence ==
+  PASS phase-1 fixes probe compiles - Note: C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\dev-tests\Phase1FixesProbe.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+  PASS phase-1 fixes probe passes (legality, stability ownership, leases, order persistence) - RESULT: 38/38 checks passed
+== 10e. Phase 3 probe: unified legality, late-game features, local-order odds ==
+  PASS phase-3 probe compiles
+  PASS phase-3 probe passes (control layers, late-game features, local-order odds) - passed=40 failed=0
+== 10f. Phase 3.5 probe: Category 1 scoring, feasibility, local observation ==
+  PASS phase-3.5 probe compiles
+  PASS phase-3.5 probe passes (Category 1 scoring, feasibility, momentum, local observation) - RESULT: passed=43 failed=0
+== 11. Commander can move to another AI team (enemy or ally) ==
+  PASS switch-team exit code 0 - rc=0
+  PASS switch-team produced two journals (team 1 then team 2) - ['commander-t1-20261229-042311.jsonl', 'commander-t2-20261229-042331.jsonl']
+  PASS before switch entries target team 1 - [1, 1, 1]
+  PASS after switch entries target team 2 with seq from 1 - [(2, 1, 960), (2, 2, 1200), (2, 3, 1440)]
+  PASS switch-team log records team 1 -> team 2
+== 12. 1v1 spectator match: default AI (team 1) vs classifier AI (team 2) ==
+  PASS spectator-1v1 exit code 0 - rc=0
+  PASS spectator-1v1 has no human/local team (headless spectator-equivalent)
+  PASS only team 2 is given the commander layer (team 1 keeps default AI)
+  PASS spectator-1v1 produced every regular decision up to match end (ticks 60,240,...), all for team 2 - [(1, 60), (2, 240), (3, 480)] ... [(15, 3360), (16, 3600)]
+  PASS spectator-1v1 keeps focus ONNX architecture authoritative, no errors/failed/rejected orders - modes=['emergency'] authorities=['architecture-emergency']
+  PASS classifier AI damages default AI's Command Center (visible HP drops below 1000) - [(60, [3975]), (2880, []), (3120, []), (3360, [])]
+  PASS both AIs build and act in the 1v1 (classifier + default AI produce scouts and new units) - own=['builder', 'c_tank', 'commandCenter', 'scout'] enemy=['builder', 'c_tank', 'commandCenter', 'extractorT1', 'landFactory', 'scout']
+  PASS classifier AI destroys default AI's Command Center and keeps making decisions until match end - [(60, [3975]), (2880, []), (3120, []), (3360, [])]
+  PASS spectator-1v1 enemy movement log tracks the default AI and records lost sight - lines=60, lost=6
+  PASS spectator-1v1 report has final summary and both layers
+  PASS spectator-1v1 architecture journal exists with team 2 records for the whole match - files=['architecture-t2-20261229-042311.jsonl'] rows=135 teams=[2] ticks=[60, 3600]
+  PASS spectator-1v1 architecture records carry layer2 directive/evidence, layer1 focus/evidence and events - l2=['Team_Defend'] l1=['Defend_Choke']
+  PASS spectator-1v1 architecture journal records emergency and outcome-memory events - baseUnderAttackRows=135
+== 12b. 2v2 multi-team: per-team personality + shared Team-Layer strategy and claims ==
+  PASS team-2v2 exit code 0 - rc=0
+  PASS team-2v2 produced one journal per commanded team (team 1 and team 2) - ['commander-t1-20261229-042311.jsonl', 'commander-t2-20261229-042313.jsonl']
+  PASS team-2v2 log shows multi-team controller with shared director and both team layers
+  PASS team-2v2 applies per-team personalities in game (team1 Balanced, team2 Rusher)
+  PASS team-2v2 team 2 adopts leader team 1's directive while keeping its own local personality choice
+  PASS team-2v2 team 1 records a shared expansion claim in the ally group
+  PASS team-2v2 both teams have >= 10 decisions (team 1 may be eliminated early) - t1=21 t2=17
+  PASS team-2v2 every decision has share=true; while both teams are alive leader=T1 and teams=2 - [(60, 'T1', '2'), (240, 'T1', '2'), (480, 'T1', '2'), (60, 'T1', '2'), (240, 'T1', '2'), (480, 'T1', '2')]
+  PASS team-2v2 team 2's shared directive matches leader team 1 at every common decision tick - common=16 mismatches=[]
+  PASS team-2v2 each AI's Layer 1 can choose a different focus while Team Strategy is shared - diffTicks=11 examples=[(60, 'L1_SCOUT', 'L1_DEFEND'), (240, 'L1_SCOUT', 'L1_DEFEND'), (480, 'L1_SCOUT', 'L1_DEFEND'), (720, 'L1_SCOUT', 'L1_DEFEND')]
+  PASS team-2v2 if leader team 1 is eliminated, team 2 keeps the last shared directive until its TTL, then becomes leader T2 with its local directive - grace=[] late=[]
+  PASS team-2v2 team 2 sees the ally expansion claim flag in its teamShare evidence - ['0', '1', '2', '3', '4']
+  PASS team-2v2 no rejected orders and no errors - results=['accepted', 'hold: no command issued']
+== 12c. Mod-aware stats table and runtime stat discovery ==
+  PASS runtime-stat probe compiles
+  PASS runtime-stat probe passes (air flag, MDA/AEA table, CounterMatrix prices, runtime learning) - RESULT: 27/27 checks passed
+  PASS modded match (MDA+AEA enabled) exit code 0 - rc=0
+  PASS modded match loaded both MDA and AEA
+  PASS modded match logs zero 'unknown mechanic' warnings - []
+  PASS modded match uses runtime-first stats (every loaded MDA/AEA type is learned from live properties) - ['2026-12-29 04:23:51.477 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] learned runtime stat typeId=faction_picker price=500 hp=2000 shield=0 armor=0 movement=NONE attack=false building=true mobile=false airborne=false source=runtime-properties']
+== 13. Soak run (9000 ticks, default interval 480 -> ~8 s cadence) ==
+  PASS soak exit code 0 - rc=0
+  PASS soak produced all 19 regular decisions plus possible emergency interrupts - got 19
+  PASS soak seq and ticks are strictly increasing
+  PASS soak has no rejected orders - []
+  PASS soak decision latency <= 1000 ms for all calls - max=342.1 ms
+  PASS soak report: 0 errors, 0 failed orders, final report
+  PASS soak keeps focus ONNX architecture authority without MobileBERT/NLI fields - {'architecture': 19}
+
+RESULT: 121/121 checks passed
+ALL CHECKS PASSED

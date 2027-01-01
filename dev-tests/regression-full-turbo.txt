@@ -1,0 +1,64 @@
+== Static checks ==
+  PASS diagnostic NLI model exists on disk and is exactly 26,967,165 bytes (25.7 MiB) - size=26967165
+  PASS model size < 1 GB
+  PASS mod jar < 1 GB - jar=45357365 bytes (43.3 MiB)
+  PASS production jar omits the diagnostic NLI model (MobileBERT)
+  PASS production jar bundles both focus ONNX models - []
+  PASS CommanderConfig defaults useClassifier=false and has no archMaxOnnxCandidates
+  PASS no network APIs in mod sources (local only)
+== Running 13 headless matches in parallel (short matches + 2v2 + soak, interval 240) ==
+  completed baseline: rc=0 in 8.4s
+  completed hidden: rc=0 in 10.2s
+  completed rules: rc=0 in 6.9s
+  completed error-once: rc=0 in 10.9s
+  completed error-always: rc=0 in 10.9s
+  completed corrupt: rc=0 in 7.4s
+  completed visible: rc=0 in 8.1s
+  completed new-match: rc=0 in 8.2s
+  completed switch-team: rc=0 in 9.9s
+  completed spectator-1v1: rc=0 in 10.2s
+  completed team-2v2: rc=0 in 12.4s
+  completed soak: rc=0 in 9.7s
+  completed modded: rc=0 in 19.6s
+== 1. Baseline fog filter, journal, report ==
+  PASS baseline exit code 0 - rc=0
+  PASS baseline journal written
+  PASS baseline report written
+  FAIL baseline decisions == 7 (ticks 60..1440 step 240) - got 4
+  FAIL baseline decision ticks are exact - [60, 960, 1200, 1440]
+  PASS every journal entry has the required schema keys
+  FAIL seq increments 1..7
+  PASS fog note says engine fog grid - engine fog grid
+  PASS fog filter dropped hidden enemies (raw > 0, visible == 0) - raw=2 visible=0 remembered=0
+  PASS fog filter dropped hidden resource pools (known < raw) - raw=4 known=1
+  PASS summary does not leak hidden enemies
+  PASS summary word cap respected (<= 240) - max=81
+  PASS production default disables NLI: all baseline decisions are rules-only - ['rules-only']
+  PASS focus ONNX architecture remains authoritative with NLI disabled - ['architecture']
+  FAIL baseline report has 7 rules-only decisions, classifier ready=false, 0 errors
+  PASS baseline report has separate decision and classifier latency sections
+  PASS baseline log reports focus ONNX ready, NLI disabled, and no NLI load
+  PASS Layer 1 runs at its 120-tick cadence (not only on 240-tick decisions) - count=13 first=[60, 180, 300, 420, 540, 660]
+== 2. Hidden army / hidden pool invariance ==
+  PASS hidden-map exit code 0 - rc=0
+  PASS hidden run also has 7 decisions - got 7
+== 3. Rules-only mode ==
+  PASS rules-only exit code 0 - rc=0
+  PASS rules-only has 7 decisions - got 7
+  PASS all decisions in rules-only mode - ['rules-only']
+  PASS rules-only fallback reason names the disabled classifier
+  PASS rules-only report shows mode rules-only: 7 and 0 errors
+  PASS rules-only still uses focus ONNX architecture authority
+== 4. NLI diagnostic ON: one inference error -> fallback then recovery ==
+  PASS error-once exit code 0 - rc=0
+  FAIL error-once has 7 decisions - got 1
+  PASS first decision is fallback-error with forced reason - inference error: java.lang.IllegalStateException: forced inference error once (test hook)
+  PASS remaining decisions recover to onnx - ['fallback-error']
+Traceback (most recent call last):
+  File "C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\dev-tests\run_regression.py", line 947, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\dev-tests\run_regression.py", line 563, in main
+    f"maxL2={max(e['classifier']['latencyMs'] for e in eo['entries'][1:]):.1f} ms")
+             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: max() iterable argument is empty

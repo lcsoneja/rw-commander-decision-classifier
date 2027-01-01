@@ -1,0 +1,3779 @@
+{
+  "date": "2026-12-30T15:40:27",
+  "verification": {
+    "frozenJarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dist\\rw-commander.jar",
+    "frozenJarSha256": "98fc934a9da01248f9e295a3c6ad63d9b5e01fcca1353ed451ae24ae5a592cb8",
+    "frozenJarUnchanged": true,
+    "candidateJarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dist\\rw-commander-income-first.jar",
+    "candidateJarSha256": "89f2a73ad22bebc209fbd3eb836e80211526c2ed461491304020e1005e852273",
+    "overridePath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\rwcommander-scoring.income-first.properties",
+    "controlReportsChecked": 100,
+    "controlPolicyMismatches": 0,
+    "candidateReportsChecked": 100,
+    "candidatePolicyMismatches": 0,
+    "candidateJarCopiesChecked": 100,
+    "candidateJarCopyMismatches": 0
+  },
+  "controlSource": [
+    "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\PHASE36_ECONOMY_LARGE_BATCH1_RESULTS.json",
+    "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\PHASE36_ECONOMY_LARGE_BATCH2_RESULTS.json",
+    "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\PHASE36_ECONOMY_LARGE_BATCH3_RESULTS.json"
+  ],
+  "candidateSource": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\PHASE37_INCOME_FIRST_CANDIDATE_RESULTS.json",
+  "control": {
+    "n": 100,
+    "outcomes": {
+      "win": 73,
+      "loss": 26,
+      "unknown": 1
+    },
+    "decided": 99,
+    "decidedWins": 73,
+    "decidedPct": 73.73737373737374,
+    "decidedCi": [
+      64.29956284754338,
+      81.40185031691331
+    ],
+    "winSharePct": 73.0,
+    "winShareCi": [
+      63.56788323205499,
+      80.73041585042365
+    ],
+    "decisions": 2005,
+    "totalTicks": 940440,
+    "avgTicks": 9404.4,
+    "l1HoldCount": 491,
+    "l1HoldPct": 24.48877805486284,
+    "l2HoldCount": 168,
+    "l2HoldPct": 8.379052369077307,
+    "failedOrders": 0,
+    "errors": 0,
+    "acceptedOrders": 542,
+    "acceptedCredits": 328450.0,
+    "acceptedByFamily": {
+      "expand": {
+        "orders": 230,
+        "credits": 159350.0
+      },
+      "produce": {
+        "orders": 312,
+        "credits": 169100.0
+      }
+    },
+    "ordersPerDecision": 0.27032418952618453,
+    "creditsPerDecision": 163.8154613466334,
+    "ordersPer1000Ticks": 0.5763259750754965,
+    "creditsPer1000Ticks": 349.25141423163626,
+    "deferredEvents": 427,
+    "deferredByFamily": {
+      "expand": 243,
+      "produce": 184
+    },
+    "episodes": 95,
+    "recoveredEpisodes": 30,
+    "lostEpisodes": 65,
+    "deferralDecisions": 243,
+    "holdAfterDeferral": 124,
+    "holdAfterDeferralPct": 51.02880658436214,
+    "zeroIncomeHolds": 99,
+    "zeroIncomeHoldRatePct": 40.74074074074074,
+    "zeroIncomeShareOfHoldsPct": 79.83870967741936,
+    "zeroIncomeHoldEvents": [
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 24,
+        "tick": 11040,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 25,
+        "tick": 11520,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 26,
+        "tick": 12000,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 27,
+        "tick": 12480,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 28,
+        "tick": 12960,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 29,
+        "tick": 13440,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 30,
+        "tick": 13920,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 31,
+        "tick": 14400,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 32,
+        "tick": 14880,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 33,
+        "tick": 15360,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 34,
+        "tick": 15840,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 35,
+        "tick": 16320,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 36,
+        "tick": 16800,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 37,
+        "tick": 17280,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 38,
+        "tick": 17760,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 39,
+        "tick": 18240,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 40,
+        "tick": 18720,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 41,
+        "tick": 19200,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 42,
+        "tick": 19680,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 43,
+        "tick": 20160,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 44,
+        "tick": 20640,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 45,
+        "tick": 21120,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 46,
+        "tick": 21600,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 47,
+        "tick": 22080,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 48,
+        "tick": 22530,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 49,
+        "tick": 22560,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 50,
+        "tick": 23040,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270001",
+        "seed": 20270001,
+        "targetTeam": 2,
+        "seq": 51,
+        "tick": 23520,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 19,
+        "tick": 8160,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270015",
+        "seed": 20270015,
+        "targetTeam": 2,
+        "seq": 19,
+        "tick": 8640,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270015",
+        "seed": 20270015,
+        "targetTeam": 2,
+        "seq": 20,
+        "tick": 9120,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270015",
+        "seed": 20270015,
+        "targetTeam": 2,
+        "seq": 21,
+        "tick": 9600,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270015",
+        "seed": 20270015,
+        "targetTeam": 2,
+        "seq": 22,
+        "tick": 10080,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270015",
+        "seed": 20270015,
+        "targetTeam": 2,
+        "seq": 23,
+        "tick": 10560,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270015",
+        "seed": 20270015,
+        "targetTeam": 2,
+        "seq": 24,
+        "tick": 11040,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270015",
+        "seed": 20270015,
+        "targetTeam": 2,
+        "seq": 25,
+        "tick": 11520,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270015",
+        "seed": 20270015,
+        "targetTeam": 2,
+        "seq": 26,
+        "tick": 12000,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270015",
+        "seed": 20270015,
+        "targetTeam": 2,
+        "seq": 27,
+        "tick": 12480,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270015",
+        "seed": 20270015,
+        "targetTeam": 2,
+        "seq": 28,
+        "tick": 12960,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270015",
+        "seed": 20270015,
+        "targetTeam": 2,
+        "seq": 29,
+        "tick": 13440,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270015",
+        "seed": 20270015,
+        "targetTeam": 2,
+        "seq": 30,
+        "tick": 13920,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 17,
+        "tick": 7680,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 18,
+        "tick": 8160,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 19,
+        "tick": 8640,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 20,
+        "tick": 9120,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 21,
+        "tick": 9600,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 22,
+        "tick": 10080,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 23,
+        "tick": 10560,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 24,
+        "tick": 11040,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 25,
+        "tick": 11520,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 26,
+        "tick": 12000,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 27,
+        "tick": 12480,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 28,
+        "tick": 12960,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 29,
+        "tick": 13440,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 30,
+        "tick": 13920,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 31,
+        "tick": 14400,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 32,
+        "tick": 14880,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 33,
+        "tick": 15360,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 34,
+        "tick": 15840,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 35,
+        "tick": 16320,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 36,
+        "tick": 16800,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 37,
+        "tick": 17280,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 38,
+        "tick": 17760,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 39,
+        "tick": 18240,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 40,
+        "tick": 18720,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 41,
+        "tick": 19200,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 42,
+        "tick": 19620,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 43,
+        "tick": 19680,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t1-active-s20270020",
+        "seed": 20270020,
+        "targetTeam": 1,
+        "seq": 44,
+        "tick": 20160,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270031",
+        "seed": 20270031,
+        "targetTeam": 2,
+        "seq": 22,
+        "tick": 9600,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270031",
+        "seed": 20270031,
+        "targetTeam": 2,
+        "seq": 23,
+        "tick": 10080,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 14,
+        "tick": 6240,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 15,
+        "tick": 6720,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 16,
+        "tick": 7200,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 23,
+        "tick": 10560,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 30,
+        "tick": 13440,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 31,
+        "tick": 13920,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 32,
+        "tick": 14400,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 33,
+        "tick": 14880,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 34,
+        "tick": 15360,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 35,
+        "tick": 15840,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 37,
+        "tick": 16800,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 38,
+        "tick": 17280,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 39,
+        "tick": 17760,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 40,
+        "tick": 18240,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 41,
+        "tick": 18720,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 42,
+        "tick": 19200,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 43,
+        "tick": 19680,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 44,
+        "tick": 20160,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 45,
+        "tick": 20640,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 46,
+        "tick": 20820,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 47,
+        "tick": 21120,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 48,
+        "tick": 21600,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 49,
+        "tick": 22080,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 50,
+        "tick": 22560,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 51,
+        "tick": 23040,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 52,
+        "tick": 23520,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 53,
+        "tick": 24000,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-t2-active-s20270033",
+        "seed": 20270033,
+        "targetTeam": 2,
+        "seq": 54,
+        "tick": 24480,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      }
+    ],
+    "incomeFirst": {
+      "triggerDecisions": 0,
+      "emergencySelected": 0,
+      "emergencyAccepted": 0,
+      "emergencyAcceptedCosts": [],
+      "defendPriorityDecisions": 0,
+      "fallbackDecisions": 0,
+      "unaffordableEmergencyAccepted": 0,
+      "emergencyRejections": [],
+      "matchesWithEmergencySelected": 0,
+      "matchesWithEmergencyAccepted": 0,
+      "matchesWithEmergencyFallback": 0,
+      "reportTriggerDecisions": 0,
+      "reportEmergencyDecisions": 0,
+      "reportDefendPriorityDecisions": 0,
+      "reportFallbackDecisions": 0
+    },
+    "byTeam": {
+      "1": {
+        "loss": 13,
+        "win": 37
+      },
+      "2": {
+        "loss": 13,
+        "win": 36,
+        "unknown": 1
+      }
+    }
+  },
+  "candidate": {
+    "n": 100,
+    "outcomes": {
+      "win": 59,
+      "loss": 37,
+      "unknown": 4
+    },
+    "decided": 96,
+    "decidedWins": 59,
+    "decidedPct": 61.458333333333336,
+    "decidedCi": [
+      51.46070303586874,
+      70.57423140905956
+    ],
+    "winSharePct": 59.0,
+    "winShareCi": [
+      49.201430053410775,
+      68.13268697886348
+    ],
+    "decisions": 2244,
+    "totalTicks": 1036290,
+    "avgTicks": 10362.9,
+    "l1HoldCount": 601,
+    "l1HoldPct": 26.7825311942959,
+    "l2HoldCount": 323,
+    "l2HoldPct": 14.393939393939394,
+    "failedOrders": 0,
+    "errors": 0,
+    "acceptedOrders": 700,
+    "acceptedCredits": 453700.0,
+    "acceptedByFamily": {
+      "expand": {
+        "orders": 329,
+        "credits": 242050.0
+      },
+      "produce": {
+        "orders": 371,
+        "credits": 211650.0
+      }
+    },
+    "ordersPerDecision": 0.31194295900178254,
+    "creditsPerDecision": 202.18360071301248,
+    "ordersPer1000Ticks": 0.6754865915911569,
+    "creditsPer1000Ticks": 437.8118094355827,
+    "deferredEvents": 550,
+    "deferredByFamily": {
+      "expand": 312,
+      "produce": 238
+    },
+    "episodes": 93,
+    "recoveredEpisodes": 48,
+    "lostEpisodes": 45,
+    "deferralDecisions": 312,
+    "holdAfterDeferral": 243,
+    "holdAfterDeferralPct": 77.88461538461539,
+    "zeroIncomeHolds": 192,
+    "zeroIncomeHoldRatePct": 61.53846153846154,
+    "zeroIncomeShareOfHoldsPct": 79.01234567901234,
+    "zeroIncomeHoldEvents": [
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270002",
+        "seed": 20270002,
+        "targetTeam": 2,
+        "seq": 26,
+        "tick": 11040,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270002",
+        "seed": 20270002,
+        "targetTeam": 2,
+        "seq": 27,
+        "tick": 11520,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270002",
+        "seed": 20270002,
+        "targetTeam": 2,
+        "seq": 28,
+        "tick": 12000,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270002",
+        "seed": 20270002,
+        "targetTeam": 2,
+        "seq": 29,
+        "tick": 12480,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 14,
+        "tick": 6240,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 15,
+        "tick": 6720,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 16,
+        "tick": 7200,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 17,
+        "tick": 7680,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 18,
+        "tick": 8160,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 19,
+        "tick": 8640,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 20,
+        "tick": 9120,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 21,
+        "tick": 9600,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 22,
+        "tick": 10080,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 23,
+        "tick": 10560,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 24,
+        "tick": 11040,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 25,
+        "tick": 11520,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 26,
+        "tick": 12000,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 27,
+        "tick": 12480,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 28,
+        "tick": 12960,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 29,
+        "tick": 13440,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 30,
+        "tick": 13920,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 31,
+        "tick": 14400,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 32,
+        "tick": 14880,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 33,
+        "tick": 15360,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 34,
+        "tick": 15840,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 35,
+        "tick": 16320,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 36,
+        "tick": 16800,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 37,
+        "tick": 17280,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 38,
+        "tick": 17760,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 39,
+        "tick": 18240,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 40,
+        "tick": 18720,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 41,
+        "tick": 19200,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 42,
+        "tick": 19680,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 43,
+        "tick": 20160,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 44,
+        "tick": 20640,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 45,
+        "tick": 21120,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 46,
+        "tick": 21600,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 47,
+        "tick": 22080,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 48,
+        "tick": 22560,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 49,
+        "tick": 23040,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 50,
+        "tick": 23520,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 51,
+        "tick": 24000,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 52,
+        "tick": 24480,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 53,
+        "tick": 24960,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 54,
+        "tick": 25440,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 55,
+        "tick": 25920,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 56,
+        "tick": 26400,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 57,
+        "tick": 26880,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 58,
+        "tick": 27360,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 59,
+        "tick": 27840,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 60,
+        "tick": 28320,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 61,
+        "tick": 28800,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 62,
+        "tick": 29280,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 63,
+        "tick": 29760,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 64,
+        "tick": 30240,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 67,
+        "tick": 31200,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 68,
+        "tick": 31680,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 69,
+        "tick": 32160,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 70,
+        "tick": 32640,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 71,
+        "tick": 33120,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 72,
+        "tick": 33600,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 73,
+        "tick": 34080,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270003",
+        "seed": 20270003,
+        "targetTeam": 2,
+        "seq": 74,
+        "tick": 34560,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 17,
+        "tick": 7680,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 18,
+        "tick": 8160,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 19,
+        "tick": 8640,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 20,
+        "tick": 9120,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 21,
+        "tick": 9600,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 22,
+        "tick": 10080,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 23,
+        "tick": 10560,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 24,
+        "tick": 11040,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 25,
+        "tick": 11520,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 26,
+        "tick": 12000,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 27,
+        "tick": 12480,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 28,
+        "tick": 12960,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 29,
+        "tick": 13440,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 30,
+        "tick": 13920,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 31,
+        "tick": 14400,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 32,
+        "tick": 14880,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 33,
+        "tick": 15360,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 34,
+        "tick": 15840,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 35,
+        "tick": 16320,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 36,
+        "tick": 16800,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 37,
+        "tick": 17280,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 38,
+        "tick": 17760,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 39,
+        "tick": 18240,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 40,
+        "tick": 18720,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 41,
+        "tick": 18780,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 42,
+        "tick": 19200,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 43,
+        "tick": 19680,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 44,
+        "tick": 20160,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 45,
+        "tick": 20640,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 46,
+        "tick": 21120,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 47,
+        "tick": 21600,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 48,
+        "tick": 22080,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 49,
+        "tick": 22560,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270009",
+        "seed": 20270009,
+        "targetTeam": 2,
+        "seq": 50,
+        "tick": 23040,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 21,
+        "tick": 9600,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 22,
+        "tick": 10080,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 23,
+        "tick": 10560,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 24,
+        "tick": 11040,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 25,
+        "tick": 11520,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 26,
+        "tick": 12000,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 27,
+        "tick": 12480,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 28,
+        "tick": 12960,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 29,
+        "tick": 13440,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 30,
+        "tick": 13920,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 31,
+        "tick": 14400,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 32,
+        "tick": 14880,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 33,
+        "tick": 15360,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 34,
+        "tick": 15840,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 35,
+        "tick": 16320,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 36,
+        "tick": 16800,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 37,
+        "tick": 17280,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 38,
+        "tick": 17760,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 39,
+        "tick": 18240,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 40,
+        "tick": 18720,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 41,
+        "tick": 19200,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 42,
+        "tick": 19680,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 43,
+        "tick": 20160,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 44,
+        "tick": 20640,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 45,
+        "tick": 21120,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 46,
+        "tick": 21600,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 47,
+        "tick": 22080,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 48,
+        "tick": 22560,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 49,
+        "tick": 23040,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 50,
+        "tick": 23520,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 51,
+        "tick": 24000,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 52,
+        "tick": 24480,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 53,
+        "tick": 24960,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 54,
+        "tick": 25440,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 55,
+        "tick": 25470,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 56,
+        "tick": 25920,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 57,
+        "tick": 26400,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270017",
+        "seed": 20270017,
+        "targetTeam": 2,
+        "seq": 58,
+        "tick": 26880,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 22,
+        "tick": 9600,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 23,
+        "tick": 10080,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 24,
+        "tick": 10560,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 25,
+        "tick": 11040,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 26,
+        "tick": 11520,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 27,
+        "tick": 12000,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 28,
+        "tick": 12480,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 29,
+        "tick": 12960,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 30,
+        "tick": 13440,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 31,
+        "tick": 13920,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 32,
+        "tick": 14400,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 33,
+        "tick": 14880,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 34,
+        "tick": 15360,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 35,
+        "tick": 15840,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 36,
+        "tick": 16320,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 37,
+        "tick": 16800,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 38,
+        "tick": 17280,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 39,
+        "tick": 17760,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 40,
+        "tick": 18240,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 41,
+        "tick": 18720,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 42,
+        "tick": 19200,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 43,
+        "tick": 19680,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 44,
+        "tick": 20160,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 45,
+        "tick": 20640,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 46,
+        "tick": 21120,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 47,
+        "tick": 21600,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 49,
+        "tick": 22080,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 50,
+        "tick": 22560,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 51,
+        "tick": 22680,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 52,
+        "tick": 23040,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 54,
+        "tick": 24000,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 55,
+        "tick": 24480,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270025",
+        "seed": 20270025,
+        "targetTeam": 2,
+        "seq": 56,
+        "tick": 24960,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270026",
+        "seed": 20270026,
+        "targetTeam": 2,
+        "seq": 13,
+        "tick": 5760,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270026",
+        "seed": 20270026,
+        "targetTeam": 2,
+        "seq": 14,
+        "tick": 6240,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270026",
+        "seed": 20270026,
+        "targetTeam": 2,
+        "seq": 15,
+        "tick": 6720,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270026",
+        "seed": 20270026,
+        "targetTeam": 2,
+        "seq": 16,
+        "tick": 7200,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270026",
+        "seed": 20270026,
+        "targetTeam": 2,
+        "seq": 17,
+        "tick": 7680,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270026",
+        "seed": 20270026,
+        "targetTeam": 2,
+        "seq": 18,
+        "tick": 8160,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270026",
+        "seed": 20270026,
+        "targetTeam": 2,
+        "seq": 19,
+        "tick": 8640,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270027",
+        "seed": 20270027,
+        "targetTeam": 2,
+        "seq": 75,
+        "tick": 32160,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270027",
+        "seed": 20270027,
+        "targetTeam": 2,
+        "seq": 76,
+        "tick": 32640,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270027",
+        "seed": 20270027,
+        "targetTeam": 2,
+        "seq": 77,
+        "tick": 33120,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270027",
+        "seed": 20270027,
+        "targetTeam": 2,
+        "seq": 78,
+        "tick": 33600,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270027",
+        "seed": 20270027,
+        "targetTeam": 2,
+        "seq": 79,
+        "tick": 34080,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270032",
+        "seed": 20270032,
+        "targetTeam": 2,
+        "seq": 17,
+        "tick": 7200,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270032",
+        "seed": 20270032,
+        "targetTeam": 2,
+        "seq": 18,
+        "tick": 7680,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270032",
+        "seed": 20270032,
+        "targetTeam": 2,
+        "seq": 19,
+        "tick": 8160,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270032",
+        "seed": 20270032,
+        "targetTeam": 2,
+        "seq": 20,
+        "tick": 8640,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270032",
+        "seed": 20270032,
+        "targetTeam": 2,
+        "seq": 21,
+        "tick": 9120,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270032",
+        "seed": 20270032,
+        "targetTeam": 2,
+        "seq": 22,
+        "tick": 9600,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270032",
+        "seed": 20270032,
+        "targetTeam": 2,
+        "seq": 23,
+        "tick": 10080,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270032",
+        "seed": 20270032,
+        "targetTeam": 2,
+        "seq": 24,
+        "tick": 10560,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270032",
+        "seed": 20270032,
+        "targetTeam": 2,
+        "seq": 25,
+        "tick": 11040,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270032",
+        "seed": 20270032,
+        "targetTeam": 2,
+        "seq": 26,
+        "tick": 11520,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270032",
+        "seed": 20270032,
+        "targetTeam": 2,
+        "seq": 27,
+        "tick": 12000,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand"
+        ]
+      },
+      {
+        "match": "bench-kingmiddle-incomefirst-t2-active-s20270040",
+        "seed": 20270040,
+        "targetTeam": 2,
+        "seq": 26,
+        "tick": 11520,
+        "incomeRate": 0.0,
+        "deferFamilies": [
+          "expand",
+          "produce"
+        ]
+      }
+    ],
+    "incomeFirst": {
+      "triggerDecisions": 402,
+      "emergencySelected": 73,
+      "emergencyAccepted": 73,
+      "emergencyAcceptedCosts": [
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        250.0,
+        700.0,
+        700.0,
+        700.0,
+        500.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0,
+        700.0
+      ],
+      "defendPriorityDecisions": 114,
+      "fallbackDecisions": 215,
+      "unaffordableEmergencyAccepted": 0,
+      "emergencyRejections": [],
+      "matchesWithEmergencySelected": 24,
+      "matchesWithEmergencyAccepted": 24,
+      "matchesWithEmergencyFallback": 14,
+      "reportTriggerDecisions": 402,
+      "reportEmergencyDecisions": 73,
+      "reportDefendPriorityDecisions": 114,
+      "reportFallbackDecisions": 215
+    },
+    "byTeam": {
+      "1": {
+        "win": 28,
+        "loss": 19,
+        "unknown": 3
+      },
+      "2": {
+        "win": 31,
+        "loss": 18,
+        "unknown": 1
+      }
+    }
+  },
+  "paired": {
+    "pairs": 100,
+    "controlWins": 73,
+    "candidateWins": 59,
+    "controlDecided": 99,
+    "candidateDecided": 96,
+    "winDiscordantControlWinCandidateNot": 32,
+    "winDiscordantControlNotCandidateWin": 18,
+    "mcnemarWinVsNotWinP": 0.06490864707227217,
+    "bothDecidedPairs": 95,
+    "decidedDiscordantControlWinCandidateLoss": 30,
+    "decidedDiscordantControlLossCandidateWin": 18,
+    "mcnemarBothDecidedP": 0.11140289106101878,
+    "fisherDecidedOddsRatio": 0.5679378008145132,
+    "fisherDecidedP": 0.09166653947068622,
+    "fisherWinShareOddsRatio": 0.5322418977614434,
+    "fisherWinShareP": 0.05192330118409406,
+    "decidedRateDiffPp": -12.279040404040398,
+    "decidedRateDiffCiPp": [
+      -26.0,
+      1.6594516594516606
+    ],
+    "winShareDiffPp": -14.0,
+    "winShareDiffCiPp": [
+      -27.0,
+      0.0
+    ]
+  },
+  "decisionRule": {
+    "zeroIncomeHoldsTargetMax": 79,
+    "zeroIncomeHoldsMaterial": false,
+    "zeroIncomeHoldRateTargetMaxPct": 35.74074074074074,
+    "holdRateMaterial": false,
+    "holdRateTargetMaxPct": 46.02880658436214,
+    "guardrailL1Hold": false,
+    "guardrailL2Hold": false,
+    "guardrailLostEpisodes": true,
+    "guardrailActivity": true,
+    "guardrailSafety": true,
+    "mechanismGuardrails": false,
+    "nonInferiorDecided": false,
+    "nonInferiorWinShare": false,
+    "nonInferior": false,
+    "adopt": false
+  }
+}

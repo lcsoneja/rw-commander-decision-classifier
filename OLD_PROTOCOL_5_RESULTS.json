@@ -1,0 +1,599 @@
+{
+  "date": "2026-12-31T15:04:06+00:00",
+  "partial": false,
+  "jarSha256": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920",
+  "rwxJarSha256": "be4e3a4382053d036e84de9b63d8cd784c585b11ec6823f0c0b4a13a3b2180eb",
+  "protocol": {
+    "jar": "dist/rw-commander-0.1.0.jar",
+    "map": "[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+    "mapPath": "test-assets/maps/skirmish/[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+    "mods": "classifier jar only; no external mods; no Area Control",
+    "ticks": 36000,
+    "tickInterval": 480,
+    "difficulty": "Impossible (run_ab.impossible_prefs)",
+    "observeOnly": false,
+    "runner": "io.github.rwx.DesktopMain --headless",
+    "rwxJar": "rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar"
+  },
+  "picks": [
+    {
+      "seed": 20270042,
+      "targetTeam": 2
+    },
+    {
+      "seed": 20270021,
+      "targetTeam": 2
+    },
+    {
+      "seed": 20270033,
+      "targetTeam": 1
+    },
+    {
+      "seed": 20270005,
+      "targetTeam": 1
+    },
+    {
+      "seed": 20270009,
+      "targetTeam": 2
+    }
+  ],
+  "historical": {
+    "win": 88,
+    "loss": 10,
+    "unknown": 2,
+    "matches": 100,
+    "decidedWinRatePct": 89.8,
+    "decidedCi95Pct": [
+      82.23,
+      94.36
+    ],
+    "winSharePct": 88.0,
+    "winShareCi95Pct": [
+      80.19,
+      93.0
+    ]
+  },
+  "summary": {
+    "matches": 5,
+    "win": 3,
+    "loss": 2,
+    "unknown": 0,
+    "decided": 5,
+    "decidedWinRatePct": 60.0,
+    "winSharePct": 60.0,
+    "note": "Directional only: n=5 cannot confirm or refute the historical 88W/10L/2U (89.80% decided, 95% CI 82.23-94.36)."
+  },
+  "results": [
+    {
+      "name": "oldproto-0.1.0-t1-active-s20270005",
+      "seed": 20270005,
+      "targetTeam": 1,
+      "commandedTeams": [
+        1
+      ],
+      "map": "[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+      "jarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dist\\rw-commander-0.1.0.jar",
+      "jarSha256": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920",
+      "rwxJarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+      "rwxJarSha256": "be4e3a4382053d036e84de9b63d8cd784c585b11ec6823f0c0b4a13a3b2180eb",
+      "ticks": 36000,
+      "tickInterval": 480,
+      "observeOnly": false,
+      "difficulty": "Impossible",
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/ab-runs-old-protocol-5/oldproto-0.1.0-t1-active-s20270005",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.observeOnly=false",
+        "-Drwcommander.team1.rng_seed=20270005",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=maps/skirmish/[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+        "--ticks=36000"
+      ],
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\ab-runs-old-protocol-5\\oldproto-0.1.0-t1-active-s20270005\\stdout.txt",
+      "reportPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\ab-runs-old-protocol-5\\oldproto-0.1.0-t1-active-s20270005\\commander-logs\\report-t1-20261231-230340.txt",
+      "rc": 0,
+      "elapsedSec": 23.69,
+      "failed": false,
+      "unexpectedExternalModsMentioned": [
+        "Area Control"
+      ],
+      "outcome": "W",
+      "outcomeLabel": "commander-team win",
+      "commandedTeamLetter": "B",
+      "opponentTeamLetter": "C",
+      "noStartTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "defeatedTeams": [
+        "C"
+      ],
+      "terminalTick": 3840,
+      "stoppedTick": 36000,
+      "durationTicks": 3840,
+      "decisions": 8,
+      "selectionModes": {
+        "architecture": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "architecture-emergency": {
+          "count": 8,
+          "pct": 100.0
+        },
+        "rules fallback": {
+          "count": 0,
+          "pct": 0.0
+        }
+      },
+      "postureChangeCount": 3,
+      "postureChangesPerMinute": 3.0,
+      "postureChangeLogRaw": "1440:defend->produce | 1920:produce->defend | 3360:defend->produce",
+      "topPostureChanges": [
+        "1440:defend->produce",
+        "1920:produce->defend",
+        "3360:defend->produce"
+      ],
+      "postureLogTruncated": false,
+      "l1Bundles": {
+        "L1_DEFEND": 8
+      },
+      "l1HoldCount": 0,
+      "l1HoldPct": 0.0,
+      "l2Bundles": {
+        "expand": 0,
+        "defend": 6,
+        "produce": 2,
+        "scout": 0,
+        "attack": 0,
+        "retreat": 0,
+        "hold": 0
+      },
+      "l2HoldCount": 0,
+      "l2HoldPct": 0.0,
+      "observedStartTick": 60,
+      "observedEndTick": 3360,
+      "errorCount": 0,
+      "ordersFailed": 0,
+      "finalSection": "ticks observed: 60 -> 3360 (55.0 s)\nown credits: 5184\nown units: 7\nown combat power: 1750\nvisible enemy units at end: 2\nvisible enemy power at end: 1050\nenemy credits: not available (fog-legal observation only)\nbases built: 2\nbases lost: 1\nunits produced: 4\nunits lost: 1\nlast chosen: produce\nlast summary: Situation at tick 3360 (56.0 s). Economy: 5184 credits, 37 net credits change per minute, 9 known resource pools (8 unclaimed). Own forces: 2 buildings, 2 builders, 3 combat units, total combat power 1750. Types: 1x c_tank, 2x builder, 1x extractorT1, 2x scout, 1x landFactory. Visible enemies (2, total power 1050): - c_tank hp 210/210 at 134 px from base, stationary. - scout hp 3/350 at 103 px from base, stationary. Counters for c_tank: c_tank (score 50.00), scout (score 50.00). Counters for scout: c_tank (score 50.00), scout (score 50.00). Not visible now (remembered, could be outdated): - commandCenter last seen 8.0 s ago, confidence 0.73, 144 px from base. - scout last seen 24.0 s ago, confidence 0.20, 88 px from base. - scout last seen 8.0 s ago, confidence 0.73, 90 px from base. Rules: the fog of war is disabled on this map, but only currently observed facts are listed; only legal and priced options are supplied; commander decisions happen every 8.0 s.\n\n== Errors ==\nerror count: 0\nlast error: (none)\n\n== Recent decisions ==\ntick 60: defend [emergency rules=defend authority=architecture-emergency hint=defend, 105 ms] -> accepted | tick 480: defend [emergency rules=defend authority=architecture-emergency hint=defend, 24 ms] -> accepted | tick 960: defend [emergency rules=defend authority=architecture-emergency hint=defend, 17 ms] -> accepted | tick 1440: produce [emergency rules=expand authority=architecture-emergency hint=defend, 10 ms] -> accepted | tick 1920: defend [emergency rules=defend authority=architecture-emergency hint=defend, 7 ms] -> accepted | tick 2400: defend [emergency rules=defend authority=architecture-emergency hint=defend, 4 ms] -> accepted | tick 2880: defend [emergency rules=defend authority=architecture-emergency hint=defend, 6 ms] -> accepted | tick 3360: produce [emergency rules=expand authority=architecture-emergency hint=defend, 29 ms] -> accepted\n\n== Recent Layer 1 decisions ==\ntick 60: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 35 ms] -> accepted | tick 480: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 960: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 1440: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 1920: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 2400: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 2880: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 3360: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted"
+    },
+    {
+      "name": "oldproto-0.1.0-t2-active-s20270009",
+      "seed": 20270009,
+      "targetTeam": 2,
+      "commandedTeams": [
+        2
+      ],
+      "map": "[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+      "jarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dist\\rw-commander-0.1.0.jar",
+      "jarSha256": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920",
+      "rwxJarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+      "rwxJarSha256": "be4e3a4382053d036e84de9b63d8cd784c585b11ec6823f0c0b4a13a3b2180eb",
+      "ticks": 36000,
+      "tickInterval": 480,
+      "observeOnly": false,
+      "difficulty": "Impossible",
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/ab-runs-old-protocol-5/oldproto-0.1.0-t2-active-s20270009",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=2",
+        "-Drwcommander.observeOnly=false",
+        "-Drwcommander.team1.rng_seed=20270009",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=maps/skirmish/[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+        "--ticks=36000"
+      ],
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\ab-runs-old-protocol-5\\oldproto-0.1.0-t2-active-s20270009\\stdout.txt",
+      "reportPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\ab-runs-old-protocol-5\\oldproto-0.1.0-t2-active-s20270009\\commander-logs\\report-t2-20261231-230340.txt",
+      "rc": 0,
+      "elapsedSec": 24.62,
+      "failed": false,
+      "unexpectedExternalModsMentioned": [
+        "Area Control"
+      ],
+      "outcome": "W",
+      "outcomeLabel": "commander-team win",
+      "commandedTeamLetter": "C",
+      "opponentTeamLetter": "B",
+      "noStartTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "defeatedTeams": [
+        "B"
+      ],
+      "terminalTick": 5280,
+      "stoppedTick": 36000,
+      "durationTicks": 5280,
+      "decisions": 11,
+      "selectionModes": {
+        "architecture": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "architecture-emergency": {
+          "count": 11,
+          "pct": 100.0
+        },
+        "rules fallback": {
+          "count": 0,
+          "pct": 0.0
+        }
+      },
+      "postureChangeCount": 4,
+      "postureChangesPerMinute": 3.04,
+      "postureChangeLogRaw": "1440:defend->produce | 1920:produce->defend | 3360:defend->produce | 3840:produce->defend",
+      "topPostureChanges": [
+        "1440:defend->produce",
+        "1920:produce->defend",
+        "3360:defend->produce",
+        "3840:produce->defend"
+      ],
+      "postureLogTruncated": false,
+      "l1Bundles": {
+        "L1_DEFEND": 11
+      },
+      "l1HoldCount": 0,
+      "l1HoldPct": 0.0,
+      "l2Bundles": {
+        "expand": 0,
+        "defend": 9,
+        "produce": 2,
+        "scout": 0,
+        "attack": 0,
+        "retreat": 0,
+        "hold": 0
+      },
+      "l2HoldCount": 0,
+      "l2HoldPct": 0.0,
+      "observedStartTick": 60,
+      "observedEndTick": 4800,
+      "errorCount": 0,
+      "ordersFailed": 0,
+      "finalSection": "ticks observed: 60 -> 4800 (79.0 s)\nown credits: 6075\nown units: 11\nown combat power: 3850\nvisible enemy units at end: 1\nvisible enemy power at end: 2100\nenemy credits: not available (fog-legal observation only)\nbases built: 1\nbases lost: 0\nunits produced: 7\nunits lost: 0\nlast chosen: defend\nlast summary: Situation at tick 4800 (80.0 s). Economy: 6075 credits, 11 net credits change per minute, 9 known resource pools (8 unclaimed). Own forces: 2 buildings, 3 builders, 6 combat units, total combat power 3850. Types: 1x commandCenter, 3x builder, 1x c_tank, 5x scout, 1x landFactory. Visible enemies (1, total power 2100): - extractorT2 hp 58/1000 at 340 px from base, stationary. Counters for extractorT2: c_tank (score 36.67), scout (score 36.67). Not visible now (remembered, could be outdated): - c_tank last seen 24.0 s ago, confidence 0.20, 128 px from base. - builder last seen 24.0 s ago, confidence 0.20, 202 px from base. - builder last seen 24.0 s ago, confidence 0.20, 152 px from base. - landFactory last seen 16.0 s ago, confidence 0.47, 253 px from base. - airFactory last seen 24.0 s ago, confidence 0.20, 200 px from base. Rules: the fog of war is disabled on this map, but only currently observed facts are listed; only legal and priced options are supplied; commander decisions happen every 8.0 s.\n\n== Errors ==\nerror count: 0\nlast error: (none)\n\n== Recent decisions ==\ntick 60: defend [emergency rules=defend authority=architecture-emergency hint=defend, 61 ms] -> accepted | tick 480: defend [emergency rules=defend authority=architecture-emergency hint=defend, 61 ms] -> accepted | tick 960: defend [emergency rules=defend authority=architecture-emergency hint=defend, 19 ms] -> accepted | tick 1440: produce [emergency rules=expand authority=architecture-emergency hint=defend, 19 ms] -> accepted | tick 1920: defend [emergency rules=defend authority=architecture-emergency hint=defend, 10 ms] -> accepted | tick 2400: defend [emergency rules=defend authority=architecture-emergency hint=defend, 5 ms] -> accepted | tick 2880: defend [emergency rules=defend authority=architecture-emergency hint=defend, 6 ms] -> accepted | tick 3360: produce [emergency rules=expand authority=architecture-emergency hint=defend, 6 ms] -> accepted | tick 3840: defend [emergency rules=defend authority=architecture-emergency hint=defend, 7 ms] -> accepted | tick 4320: defend [emergency rules=defend authority=architecture-emergency hint=defend, 21 ms] -> accepted | tick 4800: defend [emergency rules=defend authority=architecture-emergency hint=defend, 3 ms] -> accepted\n\n== Recent Layer 1 decisions ==\ntick 60: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 10 ms] -> accepted | tick 480: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 960: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 2 ms] -> accepted | tick 1440: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 1920: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 2400: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 2880: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 3360: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 3840: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 4320: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 4800: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted"
+    },
+    {
+      "name": "oldproto-0.1.0-t2-active-s20270021",
+      "seed": 20270021,
+      "targetTeam": 2,
+      "commandedTeams": [
+        2
+      ],
+      "map": "[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+      "jarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dist\\rw-commander-0.1.0.jar",
+      "jarSha256": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920",
+      "rwxJarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+      "rwxJarSha256": "be4e3a4382053d036e84de9b63d8cd784c585b11ec6823f0c0b4a13a3b2180eb",
+      "ticks": 36000,
+      "tickInterval": 480,
+      "observeOnly": false,
+      "difficulty": "Impossible",
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/ab-runs-old-protocol-5/oldproto-0.1.0-t2-active-s20270021",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=2",
+        "-Drwcommander.observeOnly=false",
+        "-Drwcommander.team1.rng_seed=20270021",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=maps/skirmish/[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+        "--ticks=36000"
+      ],
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\ab-runs-old-protocol-5\\oldproto-0.1.0-t2-active-s20270021\\stdout.txt",
+      "reportPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\ab-runs-old-protocol-5\\oldproto-0.1.0-t2-active-s20270021\\commander-logs\\report-t2-20261231-230340.txt",
+      "rc": 0,
+      "elapsedSec": 24.47,
+      "failed": false,
+      "unexpectedExternalModsMentioned": [
+        "Area Control"
+      ],
+      "outcome": "L",
+      "outcomeLabel": "commander-team loss",
+      "commandedTeamLetter": "C",
+      "opponentTeamLetter": "B",
+      "noStartTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "defeatedTeams": [
+        "C"
+      ],
+      "terminalTick": 11030,
+      "stoppedTick": 36000,
+      "durationTicks": 11030,
+      "decisions": 25,
+      "selectionModes": {
+        "architecture": {
+          "count": 1,
+          "pct": 4.0
+        },
+        "architecture-emergency": {
+          "count": 24,
+          "pct": 96.0
+        },
+        "rules fallback": {
+          "count": 0,
+          "pct": 0.0
+        }
+      },
+      "postureChangeCount": 12,
+      "postureChangesPerMinute": 4.11,
+      "postureChangeLogRaw": "1440:defend->produce | 1920:produce->defend | 3180:defend->produce | 3360:produce->defend | 4800:defend->produce | 5280:produce->defend | 5760:defend->produce | 6240:produce->retreat | 6720:retreat->defend | 8160:defend->scout | 8640:scout->defend | 9120:defend->scout",
+      "topPostureChanges": [
+        "1440:defend->produce",
+        "1920:produce->defend",
+        "3180:defend->produce",
+        "3360:produce->defend",
+        "4800:defend->produce"
+      ],
+      "postureLogTruncated": false,
+      "l1Bundles": {
+        "L1_DEFEND": 18,
+        "L1_SCOUT": 4,
+        "L1_REGROUP": 1,
+        "L1_HOLD": 2
+      },
+      "l1HoldCount": 2,
+      "l1HoldPct": 8.0,
+      "l2Bundles": {
+        "expand": 0,
+        "defend": 14,
+        "produce": 4,
+        "scout": 2,
+        "attack": 0,
+        "retreat": 1,
+        "hold": 4
+      },
+      "l2HoldCount": 4,
+      "l2HoldPct": 16.0,
+      "observedStartTick": 60,
+      "observedEndTick": 10560,
+      "errorCount": 0,
+      "ordersFailed": 0,
+      "finalSection": "ticks observed: 60 -> 10560 (175.0 s)\nown credits: 229\nown units: 1\nown combat power: 0\nvisible enemy units at end: 11\nvisible enemy power at end: 12450\nenemy credits: not available (fog-legal observation only)\nbases built: 2\nbases lost: 2\nunits produced: 9\nunits lost: 11\nlast chosen: hold\nlast summary: Situation at tick 10560 (176.0 s). Economy: 229 credits, -2 net credits change per minute, 9 known resource pools (8 unclaimed). Own forces: 1 buildings, 0 builders, 0 combat units, total combat power 0. Types: 1x airFactory. Visible enemies (11, total power 12450): - extractorT3 hp 1040/2000 at 483 px from base, stationary. - landFactory hp 300/1200 at 649 px from base, stationary. - airFactory hp 671/1000 at 588 px from base, stationary. - scout hp 288/350 at 103 px from base, stationary. - scout hp 108/350 at 102 px from base, stationary. - builder hp 170/170 at 563 px from base, stationary. - builder hp 170/170 at 432 px from base, stationary. - c_antiAirTurret hp 800/800 at 442 px from base, stationary. - ... and 3 more. Counters for extractorT3: c_tank (score 29.09), scout (score 29.09), c_interceptor (score 29.09). Counters for landFactory: c_tank (score 34.29), scout (score 34.29), c_interceptor (score 34.29). Counters for airFactory: c_tank (score 36.67), scout (score 36.67), c_interceptor (score 36.67). Counters for scout: c_tank (score 50.00), scout (score 50.00), c_interceptor (score 50.00). Counters for builder: c_tank (score 50.00), scout (score 50.00), c_interceptor (score 50.00). Counters for c_antiAirTurret: c_tank (score 40.00), scout (score 40.00), c_interceptor (score 40.00). Counters for hoverTank: c_tank (score 50.00), scout (score 50.00), c_interceptor (score 50.00). Counters for c_turret_t1: c_tank (score 42.22), scout (score 42.22), c_interceptor (score 42.22). Rules: the fog of war is disabled on this map, but only currently observed facts are [truncated]\n\n== Errors ==\nerror count: 0\nlast error: (none)\n\n== Recent decisions ==\ntick 2400: defend [emergency rules=defend authority=architecture-emergency hint=defend, 4 ms] -> accepted | tick 2880: defend [emergency rules=defend authority=architecture-emergency hint=defend, 4 ms] -> accepted | tick 3180: produce [emergency rules=expand authority=architecture-emergency hint=defend, 5 ms] -> accepted | tick 3360: defend [emergency rules=defend authority=architecture-emergency hint=defend, 2 ms] -> accepted | tick 3840: defend [emergency rules=defend authority=architecture-emergency hint=attack, 9 ms] -> accepted | tick 4320: defend [emergency rules=defend authority=architecture-emergency hint=attack, 18 ms] -> accepted | tick 4800: produce [emergency rules=retreat authority=architecture-emergency hint=attack, 14 ms] -> accepted | tick 5280: defend [emergency rules=defend authority=architecture-emergency hint=attack, 4 ms] -> accepted | tick 5760: produce [emergency rules=produce authority=architecture-emergency hint=attack, 9 ms] -> accepted | tick 6240: retreat [emergency rules=retreat authority=architecture-emergency hint=defend, 2 ms] -> accepted | tick 6720: defend [emergency rules=defend authority=architecture-emergency hint=attack, 2 ms] -> accepted | tick 7200: defend [emergency rules=defend authority=architecture-emergency hint=defend, 2 ms] -> accepted | tick 7680: defend [emergency rules=defend authority=architecture-emergency hint=defend, 2 ms] -> accepted | tick 8160: scout [emergency rules=scout authority=architecture-emergency hint=defend, 2 ms] -> accepted | tick 8640: defend [emergency rules=defend authority=architecture-emergency hint=defend, 2 ms] -> accepted | tick 9120: scout [architecture rules=scout authority=architecture hint=defend, 2 ms] -> accepted | tick 9150: hold [emergency rules=hold authority=architecture-emergency hint=defend, 1 ms] -> hold: no command issued | tick 9600: hold [emergency rules=hold authority=architecture-emergency hint=defend, 5 ms] -> hold: no command issued | tick 10080: hold [emergency rules=hold authority=architecture-emergency hint=defend, 2 ms] -> hold: no command issued | tick 10560: hold [emergency rules=hold authority=architecture-emergency hint=defend, 3 ms] -> hold: no command issued\n\n== Recent Layer 1 decisions ==\ntick 2400: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 2880: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 3180: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 3360: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 3840: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 4320: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 4800: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 5280: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 5760: L1_SCOUT [emergency rules=L1_SCOUT authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 6240: L1_REGROUP [emergency rules=L1_REGROUP authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 6720: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 7200: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 7680: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 8160: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 8640: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 9120: L1_SCOUT [architecture rules=L1_SCOUT authority=architecture hint=L1_DEFEND, 0 ms] -> accepted | tick 9150: L1_SCOUT [emergency rules=L1_SCOUT authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 9600: L1_SCOUT [emergency rules=L1_SCOUT authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 10080: L1_HOLD [emergency rules=L1_HOLD authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> hold: no command issued | tick 10560: L1_HOLD [emergency rules=L1_HOLD authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> hold: no command issued"
+    },
+    {
+      "name": "oldproto-0.1.0-t1-active-s20270033",
+      "seed": 20270033,
+      "targetTeam": 1,
+      "commandedTeams": [
+        1
+      ],
+      "map": "[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+      "jarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dist\\rw-commander-0.1.0.jar",
+      "jarSha256": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920",
+      "rwxJarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+      "rwxJarSha256": "be4e3a4382053d036e84de9b63d8cd784c585b11ec6823f0c0b4a13a3b2180eb",
+      "ticks": 36000,
+      "tickInterval": 480,
+      "observeOnly": false,
+      "difficulty": "Impossible",
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/ab-runs-old-protocol-5/oldproto-0.1.0-t1-active-s20270033",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.observeOnly=false",
+        "-Drwcommander.team1.rng_seed=20270033",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=maps/skirmish/[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+        "--ticks=36000"
+      ],
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\ab-runs-old-protocol-5\\oldproto-0.1.0-t1-active-s20270033\\stdout.txt",
+      "reportPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\ab-runs-old-protocol-5\\oldproto-0.1.0-t1-active-s20270033\\commander-logs\\report-t1-20261231-230340.txt",
+      "rc": 0,
+      "elapsedSec": 24.19,
+      "failed": false,
+      "unexpectedExternalModsMentioned": [
+        "Area Control"
+      ],
+      "outcome": "W",
+      "outcomeLabel": "commander-team win",
+      "commandedTeamLetter": "B",
+      "opponentTeamLetter": "C",
+      "noStartTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "defeatedTeams": [
+        "C"
+      ],
+      "terminalTick": 3360,
+      "stoppedTick": 36000,
+      "durationTicks": 3360,
+      "decisions": 7,
+      "selectionModes": {
+        "architecture": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "architecture-emergency": {
+          "count": 7,
+          "pct": 100.0
+        },
+        "rules fallback": {
+          "count": 0,
+          "pct": 0.0
+        }
+      },
+      "postureChangeCount": 2,
+      "postureChangesPerMinute": 2.0,
+      "postureChangeLogRaw": "1440:defend->produce | 1920:produce->defend",
+      "topPostureChanges": [
+        "1440:defend->produce",
+        "1920:produce->defend"
+      ],
+      "postureLogTruncated": false,
+      "l1Bundles": {
+        "L1_DEFEND": 7
+      },
+      "l1HoldCount": 0,
+      "l1HoldPct": 0.0,
+      "l2Bundles": {
+        "expand": 0,
+        "defend": 6,
+        "produce": 1,
+        "scout": 0,
+        "attack": 0,
+        "retreat": 0,
+        "hold": 0
+      },
+      "l2HoldCount": 0,
+      "l2HoldPct": 0.0,
+      "observedStartTick": 60,
+      "observedEndTick": 2880,
+      "errorCount": 0,
+      "ordersFailed": 0,
+      "finalSection": "ticks observed: 60 -> 2880 (47.0 s)\nown credits: 4563\nown units: 8\nown combat power: 2450\nvisible enemy units at end: 3\nvisible enemy power at end: 3850\nenemy credits: not available (fog-legal observation only)\nbases built: 1\nbases lost: 0\nunits produced: 4\nunits lost: 0\nlast chosen: defend\nlast summary: Situation at tick 2880 (48.0 s). Economy: 4563 credits, 19 net credits change per minute, 9 known resource pools (8 unclaimed). Own forces: 2 buildings, 2 builders, 4 combat units, total combat power 2450. Types: 1x commandCenter, 1x c_tank, 2x builder, 1x extractorT1, 3x scout. Visible enemies (3, total power 3850): - commandCenter hp 669/4000 at 100 px from base, stationary. - c_tank hp 176/210 at 120 px from base, stationary. - builder hp 136/170 at 81 px from base, stationary. Counters for commandCenter: c_tank (score 24.76), scout (score 24.76). Counters for c_tank: c_tank (score 50.00), scout (score 50.00). Counters for builder: c_tank (score 50.00), scout (score 50.00). Not visible now (remembered, could be outdated): - scout last seen 16.0 s ago, confidence 0.47, 85 px from base. - scout last seen 8.0 s ago, confidence 0.73, 81 px from base. Rules: the fog of war is disabled on this map, but only currently observed facts are listed; only legal and priced options are supplied; commander decisions happen every 8.0 s.\n\n== Errors ==\nerror count: 0\nlast error: (none)\n\n== Recent decisions ==\ntick 60: defend [emergency rules=defend authority=architecture-emergency hint=defend, 61 ms] -> accepted | tick 480: defend [emergency rules=defend authority=architecture-emergency hint=defend, 23 ms] -> accepted | tick 960: defend [emergency rules=defend authority=architecture-emergency hint=defend, 9 ms] -> accepted | tick 1440: produce [emergency rules=expand authority=architecture-emergency hint=defend, 5 ms] -> accepted | tick 1920: defend [emergency rules=defend authority=architecture-emergency hint=defend, 8 ms] -> accepted | tick 2400: defend [emergency rules=defend authority=architecture-emergency hint=defend, 4 ms] -> accepted | tick 2880: defend [emergency rules=defend authority=architecture-emergency hint=defend, 4 ms] -> accepted\n\n== Recent Layer 1 decisions ==\ntick 60: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 3 ms] -> accepted | tick 480: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 960: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 1440: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 1920: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 2400: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 2880: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted"
+    },
+    {
+      "name": "oldproto-0.1.0-t2-active-s20270042",
+      "seed": 20270042,
+      "targetTeam": 2,
+      "commandedTeams": [
+        2
+      ],
+      "map": "[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+      "jarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dist\\rw-commander-0.1.0.jar",
+      "jarSha256": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920",
+      "rwxJarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+      "rwxJarSha256": "be4e3a4382053d036e84de9b63d8cd784c585b11ec6823f0c0b4a13a3b2180eb",
+      "ticks": 36000,
+      "tickInterval": 480,
+      "observeOnly": false,
+      "difficulty": "Impossible",
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/ab-runs-old-protocol-5/oldproto-0.1.0-t2-active-s20270042",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=2",
+        "-Drwcommander.observeOnly=false",
+        "-Drwcommander.team1.rng_seed=20270042",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=maps/skirmish/[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+        "--ticks=36000"
+      ],
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\ab-runs-old-protocol-5\\oldproto-0.1.0-t2-active-s20270042\\stdout.txt",
+      "reportPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\ab-runs-old-protocol-5\\oldproto-0.1.0-t2-active-s20270042\\commander-logs\\report-t2-20261231-230340.txt",
+      "rc": 0,
+      "elapsedSec": 27.07,
+      "failed": false,
+      "unexpectedExternalModsMentioned": [
+        "Area Control"
+      ],
+      "outcome": "L",
+      "outcomeLabel": "commander-team loss",
+      "commandedTeamLetter": "C",
+      "opponentTeamLetter": "B",
+      "noStartTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "defeatedTeams": [
+        "C"
+      ],
+      "terminalTick": 33260,
+      "stoppedTick": 36000,
+      "durationTicks": 33260,
+      "decisions": 75,
+      "selectionModes": {
+        "architecture": {
+          "count": 34,
+          "pct": 45.3
+        },
+        "architecture-emergency": {
+          "count": 41,
+          "pct": 54.7
+        },
+        "rules fallback": {
+          "count": 0,
+          "pct": 0.0
+        }
+      },
+      "postureChangeCount": 44,
+      "postureChangesPerMinute": 4.79,
+      "postureChangeLogRaw": "1440:defend->produce | 1920:produce->defend | 3360:defend->produce | 3840:produce->defend | 4320:defend->expand | 5280:expand->defend | 6720:defend->scout | 7200:scout->defend | 8160:defend->scout | 8640:scout->expand | 9120:expand->attack | 9600:attack->scout | 10080:scout->expand | 10560:expand->scout | 11040:scout->expand | 12480:expand->scout | 12960:scout->expand | 13440:expand->scout | 13920:scout->expand | 14400:expand->scout | 14880:scout->expand | 15360:expand->produce | 15840:produce->expand | 16320:expand->produce | 17280:produce->expand | 17760:expand->produce | 18240:produce->expand | 18720:expand->produce | 20160:produce->retreat | 20640:retreat->produce | ... (14 more)",
+      "topPostureChanges": [
+        "1440:defend->produce",
+        "1920:produce->defend",
+        "3360:defend->produce",
+        "3840:produce->defend",
+        "4320:defend->expand"
+      ],
+      "postureLogTruncated": true,
+      "l1Bundles": {
+        "L1_DEFEND": 20,
+        "L1_HOLD": 38,
+        "L1_SCOUT": 5,
+        "L1_ENGAGE": 1,
+        "L1_REGROUP": 11
+      },
+      "l1HoldCount": 38,
+      "l1HoldPct": 50.67,
+      "l2Bundles": {
+        "expand": 14,
+        "defend": 17,
+        "produce": 17,
+        "scout": 8,
+        "attack": 1,
+        "retreat": 4,
+        "hold": 14
+      },
+      "l2HoldCount": 14,
+      "l2HoldPct": 18.67,
+      "observedStartTick": 60,
+      "observedEndTick": 33120,
+      "errorCount": 0,
+      "ordersFailed": 0,
+      "finalSection": "ticks observed: 60 -> 33120 (551.0 s)\nown credits: 10\nown units: 2\nown combat power: 0\nvisible enemy units at end: 91\nvisible enemy power at end: 99400\nenemy credits: not available (fog-legal observation only)\nbases built: 5\nbases lost: 4\nunits produced: 37\nunits lost: 39\nlast chosen: hold\nlast summary: Situation at tick 33120 (552.0 s). Economy: 10 credits, -1 net credits change per minute, 9 known resource pools (2 unclaimed). Own forces: 2 buildings, 0 builders, 0 combat units, total combat power 0. Types: 1x landFactory, 1x c_antiAirTurret. Visible enemies (91, total power 99400): - builder hp 170/170 at 2797 px from base, stationary. - extractorT3_reinforced hp 4700/4700 at 1680 px from base, stationary. - landFactory hp 1200/1200 at 1648 px from base, stationary. - extractorT3_reinforced hp 4700/4700 at 1726 px from base, stationary. - builder hp 170/170 at 1020 px from base, moving north-west at 42.5 px/s. - airFactory hp 1000/1000 at 1922 px from base, stationary. - airFactory hp 1000/1000 at 1740 px from base, stationary. - scout hp 120/350 at 1500 px from base, stationary. - ... and 83 more. Counters for builder: c_tank (score 50.00), scout (score 50.00), c_interceptor (score 50.00). Counters for extractorT3_reinforced: c_tank (score 24.08), scout (score 24.08), c_interceptor (score 24.08). Counters for landFactory: c_tank (score 34.29), scout (score 34.29), c_interceptor (score 34.29). Counters for airFactory: c_tank (score 36.67), scout (score 36.67), c_interceptor (score 36.67). Counters for scout: c_tank (score 50.00), scout (score 50.00), c_interceptor (score 50.00). Counters for extractorT2: c_tank (score 36.67), scout (score 36.67), c_interceptor (score 36.67). Counters for c_antiAirTurret: c_tank (score 40.00), scout (score 40.00), c_interceptor (score 40.00). Counters for antiAirTurretFlak: c_tank (score 28.33), scout (score 28.33), c_interceptor (score 28.33). Counters for c_tank: c_tank (score 50.00), scout (score 50.00), c_interceptor [truncated]\n\n== Errors ==\nerror count: 0\nlast error: (none)\n\n== Recent decisions ==\ntick 25440: produce [architecture rules=produce authority=architecture hint=expand, 4 ms] -> accepted | tick 25530: hold [emergency rules=hold authority=architecture-emergency hint=expand, 1 ms] -> hold: no command issued | tick 25770: hold [emergency rules=hold authority=architecture-emergency hint=expand, 1 ms] -> hold: no command issued | tick 25920: produce [emergency rules=expand authority=architecture-emergency hint=expand, 4 ms] -> accepted | tick 26400: produce [emergency rules=produce authority=architecture-emergency hint=defend, 5 ms] -> accepted | tick 26880: produce [emergency rules=produce authority=architecture-emergency hint=defend, 3 ms] -> accepted | tick 27360: defend [emergency rules=defend authority=architecture-emergency hint=defend, 3 ms] -> accepted | tick 27660: defend [emergency rules=defend authority=architecture-emergency hint=defend, 1 ms] -> accepted | tick 27840: produce [emergency rules=expand authority=architecture-emergency hint=defend, 3 ms] -> accepted | tick 28320: defend [emergency rules=defend authority=architecture-emergency hint=defend, 3 ms] -> accepted | tick 28800: defend [emergency rules=defend authority=architecture-emergency hint=defend, 3 ms] -> accepted | tick 29280: scout [emergency rules=scout authority=architecture-emergency hint=defend, 7 ms] -> accepted | tick 29760: retreat [emergency rules=retreat authority=architecture-emergency hint=defend, 3 ms] -> accepted | tick 30240: hold [emergency rules=hold authority=architecture-emergency hint=defend, 3 ms] -> hold: no command issued | tick 30720: hold [emergency rules=hold authority=architecture-emergency hint=defend, 3 ms] -> hold: no command issued | tick 31200: hold [emergency rules=hold authority=architecture-emergency hint=defend, 3 ms] -> hold: no command issued | tick 31680: hold [emergency rules=hold authority=architecture-emergency hint=defend, 3 ms] -> hold: no command issued | tick 32160: hold [emergency rules=hold authority=architecture-emergency hint=defend, 3 ms] -> hold: no command issued | tick 32640: hold [emergency rules=hold authority=architecture-emergency hint=defend, 3 ms] -> hold: no command issued | tick 33120: hold [emergency rules=hold authority=architecture-emergency hint=defend, 2 ms] -> hold: no command issued\n\n== Recent Layer 1 decisions ==\ntick 25440: L1_HOLD [architecture rules=L1_HOLD authority=architecture hint=L1_ENGAGE, 0 ms] -> hold: no command issued | tick 25530: L1_HOLD [emergency rules=L1_HOLD authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> hold: no command issued | tick 25770: L1_HOLD [emergency rules=L1_HOLD authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> hold: no command issued | tick 25920: L1_HOLD [emergency rules=L1_HOLD authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> hold: no command issued | tick 26400: L1_HOLD [emergency rules=L1_HOLD authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> hold: no command issued | tick 26880: L1_HOLD [emergency rules=L1_HOLD authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> hold: no command issued | tick 27360: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 27660: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 27840: L1_SCOUT [emergency rules=L1_SCOUT authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 28320: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 28800: L1_DEFEND [emergency rules=L1_DEFEND authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 29280: L1_REGROUP [emergency rules=L1_REGROUP authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 29760: L1_REGROUP [emergency rules=L1_REGROUP authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 30240: L1_REGROUP [emergency rules=L1_REGROUP authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> accepted | tick 30720: L1_HOLD [emergency rules=L1_HOLD authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> hold: no command issued | tick 31200: L1_HOLD [emergency rules=L1_HOLD authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> hold: no command issued | tick 31680: L1_HOLD [emergency rules=L1_HOLD authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> hold: no command issued | tick 32160: L1_HOLD [emergency rules=L1_HOLD authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> hold: no command issued | tick 32640: L1_HOLD [emergency rules=L1_HOLD authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> hold: no command issued | tick 33120: L1_HOLD [emergency rules=L1_HOLD authority=architecture-emergency hint=L1_DEFEND, 0 ms] -> hold: no command issued"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+== Running bench-kingmiddle-t1-observe-s20270035: observeOnly=True targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270035 ticks=36000
+   rc=0 elapsed=15.9s decisions=63
+== Running bench-kingmiddle-t1-active-s20270035: observeOnly=False targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270035 ticks=36000
+   rc=0 elapsed=14.4s decisions=20
+== Running bench-kingmiddle-t2-observe-s20270035: observeOnly=True targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270035 ticks=36000
+   rc=0 elapsed=14.5s decisions=20
+== Running bench-kingmiddle-t2-active-s20270035: observeOnly=False targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270035 ticks=36000
+   rc=0 elapsed=14.7s decisions=14
+== Running bench-kingmiddle-t1-observe-s20270036: observeOnly=True targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270036 ticks=36000
+   rc=0 elapsed=17.4s decisions=78
+== Running bench-kingmiddle-t1-active-s20270036: observeOnly=False targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270036 ticks=36000
+   rc=0 elapsed=14.4s decisions=8
+== Running bench-kingmiddle-t2-observe-s20270036: observeOnly=True targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270036 ticks=36000
+   rc=0 elapsed=14.4s decisions=12
+== Running bench-kingmiddle-t2-active-s20270036: observeOnly=False targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270036 ticks=36000
+   rc=0 elapsed=18.1s decisions=73
+== Running bench-kingmiddle-t1-observe-s20270037: observeOnly=True targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270037 ticks=36000
+   rc=0 elapsed=14.6s decisions=11
+== Running bench-kingmiddle-t1-active-s20270037: observeOnly=False targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270037 ticks=36000
+   rc=0 elapsed=13.9s decisions=9
+== Running bench-kingmiddle-t2-observe-s20270037: observeOnly=True targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270037 ticks=36000
+   rc=0 elapsed=14.3s decisions=11
+== Running bench-kingmiddle-t2-active-s20270037: observeOnly=False targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270037 ticks=36000
+   rc=0 elapsed=14.5s decisions=20
+== Running bench-kingmiddle-t1-observe-s20270038: observeOnly=True targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270038 ticks=36000
+   rc=0 elapsed=14.6s decisions=37
+== Running bench-kingmiddle-t1-active-s20270038: observeOnly=False targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270038 ticks=36000
+   rc=0 elapsed=14.6s decisions=10
+== Running bench-kingmiddle-t2-observe-s20270038: observeOnly=True targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270038 ticks=36000
+   rc=0 elapsed=17.5s decisions=80
+== Running bench-kingmiddle-t2-active-s20270038: observeOnly=False targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270038 ticks=36000
+   rc=0 elapsed=13.7s decisions=20
+== Running bench-kingmiddle-t1-observe-s20270039: observeOnly=True targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270039 ticks=36000
+   rc=0 elapsed=13.8s decisions=20
+== Running bench-kingmiddle-t1-active-s20270039: observeOnly=False targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270039 ticks=36000
+   rc=0 elapsed=14.7s decisions=9
+== Running bench-kingmiddle-t2-observe-s20270039: observeOnly=True targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270039 ticks=36000
+   rc=0 elapsed=15.5s decisions=17
+== Running bench-kingmiddle-t2-active-s20270039: observeOnly=False targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270039 ticks=36000
+   rc=0 elapsed=14.9s decisions=19
+== Running bench-kingmiddle-t1-observe-s20270040: observeOnly=True targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270040 ticks=36000
+   rc=0 elapsed=17.9s decisions=89
+== Running bench-kingmiddle-t1-active-s20270040: observeOnly=False targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270040 ticks=36000
+   rc=0 elapsed=15.4s decisions=8
+== Running bench-kingmiddle-t2-observe-s20270040: observeOnly=True targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270040 ticks=36000
+   rc=0 elapsed=15.6s decisions=14
+== Running bench-kingmiddle-t2-active-s20270040: observeOnly=False targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270040 ticks=36000
+   rc=0 elapsed=14.8s decisions=22
+== Running bench-kingmiddle-t1-observe-s20270041: observeOnly=True targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270041 ticks=36000
+   rc=0 elapsed=15.9s decisions=25
+== Running bench-kingmiddle-t1-active-s20270041: observeOnly=False targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270041 ticks=36000
+   rc=0 elapsed=14.8s decisions=22
+== Running bench-kingmiddle-t2-observe-s20270041: observeOnly=True targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270041 ticks=36000
+   rc=0 elapsed=14.4s decisions=25
+== Running bench-kingmiddle-t2-active-s20270041: observeOnly=False targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270041 ticks=36000
+   rc=0 elapsed=14.7s decisions=15
+== Running bench-kingmiddle-t1-observe-s20270042: observeOnly=True targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270042 ticks=36000
+   rc=0 elapsed=14.2s decisions=13
+== Running bench-kingmiddle-t1-active-s20270042: observeOnly=False targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270042 ticks=36000
+   rc=0 elapsed=14.4s decisions=22
+== Running bench-kingmiddle-t2-observe-s20270042: observeOnly=True targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270042 ticks=36000
+   rc=0 elapsed=17.0s decisions=83
+== Running bench-kingmiddle-t2-active-s20270042: observeOnly=False targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270042 ticks=36000
+   rc=0 elapsed=14.9s decisions=15
+== Running bench-kingmiddle-t1-observe-s20270043: observeOnly=True targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270043 ticks=36000
+   rc=0 elapsed=17.2s decisions=82
+== Running bench-kingmiddle-t1-active-s20270043: observeOnly=False targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270043 ticks=36000
+   rc=0 elapsed=14.6s decisions=9
+== Running bench-kingmiddle-t2-observe-s20270043: observeOnly=True targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270043 ticks=36000
+   rc=0 elapsed=13.9s decisions=29
+== Running bench-kingmiddle-t2-active-s20270043: observeOnly=False targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270043 ticks=36000
+   rc=0 elapsed=14.4s decisions=12
+== Running bench-kingmiddle-t1-observe-s20270044: observeOnly=True targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270044 ticks=36000
+   rc=0 elapsed=17.1s decisions=77
+== Running bench-kingmiddle-t1-active-s20270044: observeOnly=False targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270044 ticks=36000
+   rc=0 elapsed=14.5s decisions=9
+== Running bench-kingmiddle-t2-observe-s20270044: observeOnly=True targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270044 ticks=36000
+   rc=0 elapsed=14.7s decisions=27
+== Running bench-kingmiddle-t2-active-s20270044: observeOnly=False targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270044 ticks=36000
+   rc=0 elapsed=14.5s decisions=15
+== Running bench-kingmiddle-t1-observe-s20270045: observeOnly=True targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270045 ticks=36000
+   rc=0 elapsed=17.2s decisions=82
+== Running bench-kingmiddle-t1-active-s20270045: observeOnly=False targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270045 ticks=36000
+   rc=0 elapsed=14.4s decisions=9
+== Running bench-kingmiddle-t2-observe-s20270045: observeOnly=True targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270045 ticks=36000
+   rc=0 elapsed=14.2s decisions=11
+== Running bench-kingmiddle-t2-active-s20270045: observeOnly=False targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270045 ticks=36000
+   rc=0 elapsed=14.9s decisions=15
+== Running bench-kingmiddle-t1-observe-s20270046: observeOnly=True targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270046 ticks=36000
+   rc=0 elapsed=14.3s decisions=12
+== Running bench-kingmiddle-t1-active-s20270046: observeOnly=False targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270046 ticks=36000
+   rc=0 elapsed=14.5s decisions=8
+== Running bench-kingmiddle-t2-observe-s20270046: observeOnly=True targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270046 ticks=36000
+   rc=0 elapsed=17.7s decisions=82
+== Running bench-kingmiddle-t2-active-s20270046: observeOnly=False targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270046 ticks=36000
+   rc=0 elapsed=14.6s decisions=15
+== Running bench-kingmiddle-t1-observe-s20270047: observeOnly=True targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270047 ticks=36000
+   rc=0 elapsed=14.2s decisions=11
+== Running bench-kingmiddle-t1-active-s20270047: observeOnly=False targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270047 ticks=36000
+   rc=0 elapsed=14.5s decisions=8
+== Running bench-kingmiddle-t2-observe-s20270047: observeOnly=True targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270047 ticks=36000
+   rc=0 elapsed=14.3s decisions=12
+== Running bench-kingmiddle-t2-active-s20270047: observeOnly=False targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270047 ticks=36000
+   rc=0 elapsed=15.0s decisions=29
+== Running bench-kingmiddle-t1-observe-s20270048: observeOnly=True targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270048 ticks=36000
+   rc=0 elapsed=16.8s decisions=81
+== Running bench-kingmiddle-t1-active-s20270048: observeOnly=False targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270048 ticks=36000
+   rc=0 elapsed=14.2s decisions=13
+== Running bench-kingmiddle-t2-observe-s20270048: observeOnly=True targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270048 ticks=36000
+   rc=0 elapsed=16.7s decisions=81
+== Running bench-kingmiddle-t2-active-s20270048: observeOnly=False targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270048 ticks=36000
+   rc=0 elapsed=18.2s decisions=74
+== Running bench-kingmiddle-t1-observe-s20270049: observeOnly=True targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270049 ticks=36000
+   rc=0 elapsed=16.5s decisions=80
+== Running bench-kingmiddle-t1-active-s20270049: observeOnly=False targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270049 ticks=36000
+   rc=0 elapsed=14.4s decisions=8
+== Running bench-kingmiddle-t2-observe-s20270049: observeOnly=True targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270049 ticks=36000
+   rc=0 elapsed=17.1s decisions=90
+== Running bench-kingmiddle-t2-active-s20270049: observeOnly=False targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270049 ticks=36000
+   rc=0 elapsed=13.8s decisions=19
+== Running bench-kingmiddle-t1-observe-s20270050: observeOnly=True targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270050 ticks=36000
+   rc=0 elapsed=14.1s decisions=12
+== Running bench-kingmiddle-t1-active-s20270050: observeOnly=False targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270050 ticks=36000
+   rc=0 elapsed=14.5s decisions=8
+== Running bench-kingmiddle-t2-observe-s20270050: observeOnly=True targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270050 ticks=36000
+   rc=0 elapsed=16.9s decisions=84
+== Running bench-kingmiddle-t2-active-s20270050: observeOnly=False targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20270050 ticks=36000
+   rc=0 elapsed=14.9s decisions=18
+
+== BENCHMARK SUMMARY ==
+bench-kingmiddle-t1-observe-s20270035: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=B (teamId=1) outcome=WON globalSeed=196420460 ticks=30240 decisions=63 L2hold=1/63 L1hold=10/63 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20270035: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=C (teamId=2) outcome=LOST globalSeed=824234013 ticks=9290 decisions=20 L2hold=5/20 L1hold=8/20 failedOrders=0 errors=0 sweepers=7/90
+bench-kingmiddle-t2-observe-s20270035: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=B (teamId=1) outcome=LOST globalSeed=108579830 ticks=8910 decisions=20 L2hold=0/20 L1hold=2/20 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20270035: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=B (teamId=1) outcome=LOST globalSeed=706041799 ticks=6530 decisions=14 L2hold=0/14 L1hold=6/14 failedOrders=0 errors=0 sweepers=4/43
+bench-kingmiddle-t1-observe-s20270036: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=B (teamId=1) outcome=WON globalSeed=217719301 ticks=36000 decisions=78 L2hold=0/78 L1hold=7/78 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20270036: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=B (teamId=1) outcome=WON globalSeed=916755517 ticks=3840 decisions=8 L2hold=0/8 L1hold=0/8 failedOrders=0 errors=0 sweepers=2/128
+bench-kingmiddle-t2-observe-s20270036: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=C (teamId=2) outcome=WON globalSeed=559065422 ticks=5760 decisions=12 L2hold=0/12 L1hold=0/12 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20270036: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=C (teamId=2) outcome=WON globalSeed=926350877 ticks=34080 decisions=73 L2hold=0/73 L1hold=5/73 failedOrders=0 errors=0 sweepers=50/305
+bench-kingmiddle-t1-observe-s20270037: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=B (teamId=1) outcome=WON globalSeed=421797182 ticks=5280 decisions=11 L2hold=0/11 L1hold=0/11 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20270037: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=B (teamId=1) outcome=WON globalSeed=273386985 ticks=4320 decisions=9 L2hold=0/9 L1hold=0/9 failedOrders=0 errors=0 sweepers=5/61
+bench-kingmiddle-t2-observe-s20270037: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=C (teamId=2) outcome=WON globalSeed=765914851 ticks=5280 decisions=11 L2hold=0/11 L1hold=3/11 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20270037: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=C (teamId=2) outcome=WON globalSeed=43213766 ticks=9120 decisions=20 L2hold=0/20 L1hold=0/20 failedOrders=0 errors=0 sweepers=8/245
+bench-kingmiddle-t1-observe-s20270038: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=B (teamId=1) outcome=WON globalSeed=629377335 ticks=17760 decisions=37 L2hold=5/37 L1hold=18/37 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20270038: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=B (teamId=1) outcome=WON globalSeed=794424366 ticks=4800 decisions=10 L2hold=0/10 L1hold=0/10 failedOrders=0 errors=0 sweepers=5/58
+bench-kingmiddle-t2-observe-s20270038: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=none/undetermined outcome=UNKNOWN globalSeed=487897835 ticks=36000 decisions=80 L2hold=1/80 L1hold=4/80 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20270038: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=C (teamId=2) outcome=WON globalSeed=448091570 ticks=9600 decisions=20 L2hold=0/20 L1hold=0/20 failedOrders=0 errors=0 sweepers=11/112
+bench-kingmiddle-t1-observe-s20270039: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=C (teamId=2) outcome=LOST globalSeed=997823301 ticks=9250 decisions=20 L2hold=4/20 L1hold=5/20 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20270039: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=B (teamId=1) outcome=WON globalSeed=215691413 ticks=4320 decisions=9 L2hold=0/9 L1hold=0/9 failedOrders=0 errors=0 sweepers=4/59
+bench-kingmiddle-t2-observe-s20270039: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=B (teamId=1) outcome=LOST globalSeed=369854549 ticks=7680 decisions=17 L2hold=3/17 L1hold=3/17 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20270039: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=C (teamId=2) outcome=WON globalSeed=65364901 ticks=8640 decisions=19 L2hold=0/19 L1hold=3/19 failedOrders=0 errors=0 sweepers=8/153
+bench-kingmiddle-t1-observe-s20270040: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=none/undetermined outcome=UNKNOWN globalSeed=393575904 ticks=36000 decisions=89 L2hold=0/89 L1hold=24/89 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20270040: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=B (teamId=1) outcome=WON globalSeed=610862633 ticks=3840 decisions=8 L2hold=0/8 L1hold=0/8 failedOrders=0 errors=0 sweepers=3/56
+bench-kingmiddle-t2-observe-s20270040: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=B (teamId=1) outcome=LOST globalSeed=488084147 ticks=6320 decisions=14 L2hold=2/14 L1hold=5/14 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20270040: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=C (teamId=2) outcome=WON globalSeed=933982850 ticks=10080 decisions=22 L2hold=0/22 L1hold=0/22 failedOrders=0 errors=0 sweepers=9/120
+bench-kingmiddle-t1-observe-s20270041: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=B (teamId=1) outcome=WON globalSeed=283551501 ticks=9600 decisions=25 L2hold=0/25 L1hold=13/25 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20270041: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=C (teamId=2) outcome=LOST globalSeed=624820661 ticks=10350 decisions=22 L2hold=0/22 L1hold=13/22 failedOrders=0 errors=0 sweepers=3/125
+bench-kingmiddle-t2-observe-s20270041: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=B (teamId=1) outcome=LOST globalSeed=486263466 ticks=10640 decisions=25 L2hold=7/25 L1hold=8/25 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20270041: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=C (teamId=2) outcome=WON globalSeed=251503750 ticks=7200 decisions=15 L2hold=0/15 L1hold=0/15 failedOrders=0 errors=0 sweepers=8/85
+bench-kingmiddle-t1-observe-s20270042: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=C (teamId=2) outcome=LOST globalSeed=552039074 ticks=5850 decisions=13 L2hold=5/13 L1hold=6/13 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20270042: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=C (teamId=2) outcome=LOST globalSeed=700805319 ticks=10560 decisions=22 L2hold=3/22 L1hold=13/22 failedOrders=0 errors=0 sweepers=5/61
+bench-kingmiddle-t2-observe-s20270042: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=none/undetermined outcome=UNKNOWN globalSeed=169961155 ticks=36000 decisions=83 L2hold=4/83 L1hold=26/83 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20270042: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=C (teamId=2) outcome=WON globalSeed=353697147 ticks=7200 decisions=15 L2hold=0/15 L1hold=0/15 failedOrders=0 errors=0 sweepers=7/80
+bench-kingmiddle-t1-observe-s20270043: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=none/undetermined outcome=UNKNOWN globalSeed=607557502 ticks=36000 decisions=82 L2hold=0/82 L1hold=29/82 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20270043: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=B (teamId=1) outcome=WON globalSeed=527546826 ticks=4320 decisions=9 L2hold=0/9 L1hold=0/9 failedOrders=0 errors=0 sweepers=5/60
+bench-kingmiddle-t2-observe-s20270043: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=C (teamId=2) outcome=WON globalSeed=1119073 ticks=13920 decisions=29 L2hold=2/29 L1hold=3/29 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20270043: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=C (teamId=2) outcome=WON globalSeed=757989101 ticks=5760 decisions=12 L2hold=0/12 L1hold=0/12 failedOrders=0 errors=0 sweepers=6/81
+bench-kingmiddle-t1-observe-s20270044: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=none/undetermined outcome=UNKNOWN globalSeed=392118869 ticks=36000 decisions=77 L2hold=0/77 L1hold=19/77 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20270044: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=B (teamId=1) outcome=WON globalSeed=665838501 ticks=4320 decisions=9 L2hold=0/9 L1hold=0/9 failedOrders=0 errors=0 sweepers=4/59
+bench-kingmiddle-t2-observe-s20270044: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=C (teamId=2) outcome=WON globalSeed=726585100 ticks=12000 decisions=27 L2hold=0/27 L1hold=1/27 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20270044: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=C (teamId=2) outcome=WON globalSeed=493923942 ticks=7200 decisions=15 L2hold=0/15 L1hold=0/15 failedOrders=0 errors=0 sweepers=6/116
+bench-kingmiddle-t1-observe-s20270045: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=none/undetermined outcome=UNKNOWN globalSeed=679356444 ticks=36000 decisions=82 L2hold=1/82 L1hold=26/82 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20270045: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=B (teamId=1) outcome=WON globalSeed=433049609 ticks=4320 decisions=9 L2hold=0/9 L1hold=0/9 failedOrders=0 errors=0 sweepers=4/59
+bench-kingmiddle-t2-observe-s20270045: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=C (teamId=2) outcome=WON globalSeed=9688439 ticks=5280 decisions=11 L2hold=0/11 L1hold=0/11 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20270045: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=C (teamId=2) outcome=WON globalSeed=274939392 ticks=7200 decisions=15 L2hold=0/15 L1hold=0/15 failedOrders=0 errors=0 sweepers=5/198
+bench-kingmiddle-t1-observe-s20270046: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=C (teamId=2) outcome=LOST globalSeed=443736067 ticks=5630 decisions=12 L2hold=0/12 L1hold=1/12 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20270046: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=B (teamId=1) outcome=WON globalSeed=127629774 ticks=3840 decisions=8 L2hold=0/8 L1hold=0/8 failedOrders=0 errors=0 sweepers=2/113
+bench-kingmiddle-t2-observe-s20270046: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=none/undetermined outcome=UNKNOWN globalSeed=485388536 ticks=36000 decisions=82 L2hold=0/82 L1hold=4/82 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20270046: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=C (teamId=2) outcome=WON globalSeed=709199495 ticks=7200 decisions=15 L2hold=0/15 L1hold=0/15 failedOrders=0 errors=0 sweepers=7/65
+bench-kingmiddle-t1-observe-s20270047: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=C (teamId=2) outcome=LOST globalSeed=698262227 ticks=4870 decisions=11 L2hold=2/11 L1hold=3/11 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20270047: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=B (teamId=1) outcome=WON globalSeed=570968124 ticks=3840 decisions=8 L2hold=0/8 L1hold=0/8 failedOrders=0 errors=0 sweepers=2/123
+bench-kingmiddle-t2-observe-s20270047: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=C (teamId=2) outcome=WON globalSeed=909580264 ticks=5760 decisions=12 L2hold=0/12 L1hold=0/12 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20270047: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=B (teamId=1) outcome=LOST globalSeed=976549538 ticks=13900 decisions=29 L2hold=0/29 L1hold=20/29 failedOrders=0 errors=0 sweepers=4/140
+bench-kingmiddle-t1-observe-s20270048: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=none/undetermined outcome=UNKNOWN globalSeed=496680711 ticks=36000 decisions=81 L2hold=0/81 L1hold=24/81 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20270048: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=C (teamId=2) outcome=LOST globalSeed=115321644 ticks=6170 decisions=13 L2hold=0/13 L1hold=6/13 failedOrders=0 errors=0 sweepers=4/34
+bench-kingmiddle-t2-observe-s20270048: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=none/undetermined outcome=UNKNOWN globalSeed=533400135 ticks=36000 decisions=81 L2hold=2/81 L1hold=19/81 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20270048: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=C (teamId=2) outcome=WON globalSeed=208321039 ticks=35520 decisions=74 L2hold=2/74 L1hold=22/74 failedOrders=0 errors=0 sweepers=54/189
+bench-kingmiddle-t1-observe-s20270049: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=none/undetermined outcome=UNKNOWN globalSeed=362393911 ticks=36000 decisions=80 L2hold=0/80 L1hold=22/80 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20270049: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=B (teamId=1) outcome=WON globalSeed=53602356 ticks=3840 decisions=8 L2hold=0/8 L1hold=0/8 failedOrders=0 errors=0 sweepers=3/136
+bench-kingmiddle-t2-observe-s20270049: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=none/undetermined outcome=UNKNOWN globalSeed=881272776 ticks=36000 decisions=90 L2hold=9/90 L1hold=25/90 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20270049: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=B (teamId=1) outcome=LOST globalSeed=358829730 ticks=8960 decisions=19 L2hold=0/19 L1hold=7/19 failedOrders=0 errors=0 sweepers=11/137
+bench-kingmiddle-t1-observe-s20270050: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=C (teamId=2) outcome=LOST globalSeed=554704551 ticks=5290 decisions=12 L2hold=3/12 L1hold=4/12 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20270050: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=B (teamId=1) outcome=WON globalSeed=926614377 ticks=3840 decisions=8 L2hold=0/8 L1hold=0/8 failedOrders=0 errors=0 sweepers=2/125
+bench-kingmiddle-t2-observe-s20270050: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=none/undetermined outcome=UNKNOWN globalSeed=603616613 ticks=36000 decisions=84 L2hold=0/84 L1hold=28/84 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20270050: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=C (teamId=2) outcome=WON globalSeed=244854887 ticks=8640 decisions=18 L2hold=0/18 L1hold=0/18 failedOrders=0 errors=0 sweepers=7/180
+Report: PHASE36_ECONOMY_LARGE_BATCH3_BENCHMARK_REPORT.md
+JSON: PHASE36_ECONOMY_LARGE_BATCH3_RESULTS.json
+RUN_COUNT=64

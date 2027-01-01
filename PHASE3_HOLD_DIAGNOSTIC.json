@@ -1,0 +1,6364 @@
+{
+  "match": "bench-kingmiddle-t1-active-s20261229",
+  "seed": 20261229,
+  "targetTeam": 1,
+  "commanderTeam": "B",
+  "totalDecisions": 63,
+  "l1HoldCount": 46,
+  "firstHoldTick": 4320,
+  "lastHoldTick": 29280,
+  "categories": {
+    "no_combat_units": 40,
+    "below_attackPowerRatio": 3,
+    "engage_vetoed_feasibility_guard": 2,
+    "feasible_engage_unvetoed_but_hint_hold": 1
+  },
+  "layer2ChosenDuringHold": {
+    "produce": 19,
+    "expand": 21,
+    "retreat": 1,
+    "hold": 5
+  },
+  "triggers": {
+    "timer": 46
+  },
+  "visibleEnemyCounts": {
+    "3": 41,
+    "4": 2,
+    "2": 2,
+    "1": 1
+  },
+  "visibleEnemyTypes": {
+    "commandCenter": 2,
+    "scout": 134
+  },
+  "visibleEnemyDistancePx": {
+    "min": 52.8253429319678,
+    "max": 1870.9849165821327
+  },
+  "ownCombatUnitCountDistribution": {
+    "0": 40,
+    "2": 3,
+    "1": 1,
+    "4": 1,
+    "3": 1
+  },
+  "decisions": [
+    {
+      "seq": 10,
+      "tick": 4320,
+      "trigger": "timer",
+      "baseUnderAttack": true,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint L1_DEFEND overridden) rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture-emergency",
+        "architectureHint": "L1_DEFEND",
+        "authorityReason": "base under attack (hint L1_DEFEND overridden)",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no combat unit can hit scout",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 2
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 52,
+          "type": "commandCenter",
+          "pos": {
+            "x": 410.0,
+            "y": 1730.0
+          },
+          "hp": 41.1892,
+          "maxHp": 4000.0,
+          "building": true,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 575.3874,
+            "y": 1837.3751
+          },
+          "hp": 61.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 10.7 px/s"
+        },
+        {
+          "id": 534,
+          "type": "scout",
+          "pos": {
+            "x": 430.8554,
+            "y": 1823.7965
+          },
+          "hp": 350.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 650.0,
+        "y": 1910.0
+      },
+      "selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint defend overridden) rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture-emergency",
+        "architectureHint": "defend",
+        "authorityReason": "base under attack (hint defend overridden)",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 11,
+      "tick": 4800,
+      "trigger": "timer",
+      "baseUnderAttack": true,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint L1_DEFEND overridden) rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture-emergency",
+        "architectureHint": "L1_DEFEND",
+        "authorityReason": "base under attack (hint L1_DEFEND overridden)",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no combat unit can hit scout",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 52,
+          "type": "commandCenter",
+          "pos": {
+            "x": 410.0,
+            "y": 1730.0
+          },
+          "hp": 41.1892,
+          "maxHp": 4000.0,
+          "building": true,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 608.4867,
+            "y": 1834.0045
+          },
+          "hp": 61.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving east at 4.2 px/s"
+        },
+        {
+          "id": 534,
+          "type": "scout",
+          "pos": {
+            "x": 552.057,
+            "y": 1874.5986
+          },
+          "hp": 350.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 16.4 px/s"
+        }
+      ],
+      "base": {
+        "x": 650.0,
+        "y": 1910.0
+      },
+      "selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint defend overridden) rules=expand legal=2",
+        "rulesChoice": "expand",
+        "authority": "architecture-emergency",
+        "architectureHint": "defend",
+        "authorityReason": "base under attack (hint defend overridden)",
+        "legalOptions": 2
+      },
+      "vetoSummary": "produce: feasibility guard: target is inside a hazardous sector (recent mass loss)",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 14,
+      "tick": 6240,
+      "trigger": "timer",
+      "baseUnderAttack": true,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint L1_DEFEND overridden) rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture-emergency",
+        "architectureHint": "L1_DEFEND",
+        "authorityReason": "base under attack (hint L1_DEFEND overridden)",
+        "legalOptions": 1
+      },
+      "category": "below_attackPowerRatio",
+      "l1Defend": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": "feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "target": {
+          "x": 609.746,
+          "y": 1873.2218
+        },
+        "units": 2,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no local order meets attackPowerRatio 0.75 (best target=scout odds=0.364 ratio=0.57 own=1600 localEnemy=2800 localOwnUnits=2 localEnemyUnits=4)",
+        "vetoReason": null,
+        "localOrderOdds": 0.3636,
+        "localPowerRatio": 0.5714,
+        "localOwnPower": 1600.0,
+        "localEnemyPower": 2800.0,
+        "localOrderTargetTypeId": "scout",
+        "localOrderUnits": 2,
+        "target": null,
+        "units": 0,
+        "note": "local-order target=scout odds=0.364 ratio=0.57 own=1600 localEnemy=2800 localOwnUnits=2 localEnemyUnits=4"
+      },
+      "l1Scout": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": "feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "target": {
+          "x": 410.0,
+          "y": 1730.0
+        },
+        "units": 1,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "c_artillery",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "scout",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [
+        "c_artillery",
+        "scout"
+      ],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 610.6963,
+            "y": 1829.2139
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 534,
+          "type": "scout",
+          "pos": {
+            "x": 609.746,
+            "y": 1873.2218
+          },
+          "hp": 220.1438,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 634.9714,
+            "y": 1819.1711
+          },
+          "hp": 282.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 613.6663,
+            "y": 1851.095
+          },
+          "hp": 282.748,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving east at 15.2 px/s"
+        }
+      ],
+      "base": {
+        "x": 650.0,
+        "y": 1910.0
+      },
+      "selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint defend overridden) rules=expand legal=2",
+        "rulesChoice": "expand",
+        "authority": "architecture-emergency",
+        "architectureHint": "defend",
+        "authorityReason": "base under attack (hint defend overridden)",
+        "legalOptions": 2
+      },
+      "vetoSummary": "defend: feasibility guard: target is inside a hazardous sector (recent mass loss); produce: feasibility guard: target is inside a hazardous sector (recent mass loss); scout: feasibility guard: target is inside a hazardous sector (recent mass loss)",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 15,
+      "tick": 6720,
+      "trigger": "timer",
+      "baseUnderAttack": true,
+      "layer2Chosen": "retreat",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint L1_DEFEND overridden) rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture-emergency",
+        "architectureHint": "L1_DEFEND",
+        "authorityReason": "base under attack (hint L1_DEFEND overridden)",
+        "legalOptions": 1
+      },
+      "category": "below_attackPowerRatio",
+      "l1Defend": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": "feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "target": {
+          "x": 609.0348,
+          "y": 1876.6478
+        },
+        "units": 2,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no local order meets attackPowerRatio 0.75 (best target=scout odds=0.291 ratio=0.41 own=1150 localEnemy=2800 localOwnUnits=2 localEnemyUnits=4)",
+        "vetoReason": null,
+        "localOrderOdds": 0.2911,
+        "localPowerRatio": 0.4107,
+        "localOwnPower": 1150.0,
+        "localEnemyPower": 2800.0,
+        "localOrderTargetTypeId": "scout",
+        "localOrderUnits": 2,
+        "target": null,
+        "units": 0,
+        "note": "local-order target=scout odds=0.291 ratio=0.41 own=1150 localEnemy=2800 localOwnUnits=2 localEnemyUnits=4"
+      },
+      "l1Scout": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": "feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "target": {
+          "x": 410.0,
+          "y": 1730.0
+        },
+        "units": 1,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "scout",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "hoverTank",
+          "building": false,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [
+        "scout",
+        "hoverTank"
+      ],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 620.6689,
+            "y": 1834.3123
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 534,
+          "type": "scout",
+          "pos": {
+            "x": 609.0348,
+            "y": 1876.6478
+          },
+          "hp": 126.0004,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 635.7668,
+            "y": 1818.3102
+          },
+          "hp": 112.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 613.4521,
+            "y": 1855.095
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 650.0,
+        "y": 1910.0
+      },
+      "selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint defend overridden) rules=retreat legal=3",
+        "rulesChoice": "retreat",
+        "authority": "architecture-emergency",
+        "architectureHint": "defend",
+        "authorityReason": "base under attack (hint defend overridden)",
+        "legalOptions": 3
+      },
+      "vetoSummary": "defend: feasibility guard: target is inside a hazardous sector (recent mass loss); produce: feasibility guard: target is inside a hazardous sector (recent mass loss); scout: feasibility guard: target is inside a hazardous sector (recent mass loss)",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 16,
+      "tick": 7200,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "hold",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_DEFEND infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_DEFEND",
+        "authorityReason": "architecture focus hint L1_DEFEND infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "below_attackPowerRatio",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no local order meets attackPowerRatio 0.75 (best target=scout odds=0.176 ratio=0.21 own=450 localEnemy=2100 localOwnUnits=1 localEnemyUnits=3)",
+        "vetoReason": null,
+        "localOrderOdds": 0.1765,
+        "localPowerRatio": 0.2143,
+        "localOwnPower": 450.0,
+        "localEnemyPower": 2100.0,
+        "localOrderTargetTypeId": "scout",
+        "localOrderUnits": 1,
+        "target": null,
+        "units": 0,
+        "note": "local-order target=scout odds=0.176 ratio=0.21 own=450 localEnemy=2100 localOwnUnits=1 localEnemyUnits=3"
+      },
+      "l1Scout": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": "feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "target": {
+          "x": 609.0348,
+          "y": 1876.6478
+        },
+        "units": 1,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "hoverTank",
+          "building": false,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [
+        "hoverTank"
+      ],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 667.8033,
+            "y": 1883.8759
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 8.5 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 680.5974,
+            "y": 1901.1218
+          },
+          "hp": 95.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 11.8 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 647.9595,
+            "y": 1892.0781
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 6.3 px/s"
+        }
+      ],
+      "base": {
+        "x": 1800.0,
+        "y": 1800.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint defend infeasible; deterministic aligned fallback rules=expand legal=2",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "defend",
+        "authorityReason": "architecture focus hint defend infeasible; deterministic aligned fallback",
+        "legalOptions": 2
+      },
+      "vetoSummary": "scout: feasibility guard: target is inside a hazardous sector (recent mass loss)",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 17,
+      "tick": 7680,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "hold",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_DEFEND infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_DEFEND",
+        "authorityReason": "architecture focus hint L1_DEFEND infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 667.3812,
+            "y": 1885.1462
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 681.3788,
+            "y": 1902.1199
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 646.6759,
+            "y": 1892.5837
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 1800.0,
+        "y": 1800.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint defend infeasible; deterministic aligned fallback rules=expand legal=2",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "defend",
+        "authorityReason": "architecture focus hint defend infeasible; deterministic aligned fallback",
+        "legalOptions": 2
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 18,
+      "tick": 8160,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_DEFEND infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_DEFEND",
+        "authorityReason": "architecture focus hint L1_DEFEND infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 667.3812,
+            "y": 1885.1462
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 681.3788,
+            "y": 1902.1199
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 646.6759,
+            "y": 1892.5837
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 1890.0,
+        "y": 1930.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=2",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 2
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 19,
+      "tick": 8640,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_SCOUT",
+        "authorityReason": "architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 2
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 667.3812,
+            "y": 1885.1462
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 681.3788,
+            "y": 1902.1199
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 646.6759,
+            "y": 1892.5837
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 1890.0,
+        "y": 1930.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=2",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 2
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 20,
+      "tick": 9120,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "hold",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_SCOUT",
+        "authorityReason": "architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 667.3812,
+            "y": 1885.1462
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 681.3788,
+            "y": 1902.1199
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 646.6759,
+            "y": 1892.5837
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 1890.0,
+        "y": 1930.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint expand infeasible; deterministic aligned fallback rules=hold legal=1",
+        "rulesChoice": "hold",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint expand infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "vetoSummary": "expand: feasibility guard: target is inside a hazardous sector (recent mass loss)",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 21,
+      "tick": 9600,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "hold",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_SCOUT",
+        "authorityReason": "architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 667.3812,
+            "y": 1885.1462
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 681.3788,
+            "y": 1902.1199
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 646.6759,
+            "y": 1892.5837
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 1890.0,
+        "y": 1930.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint defend infeasible; deterministic aligned fallback rules=hold legal=1",
+        "rulesChoice": "hold",
+        "authority": "architecture",
+        "architectureHint": "defend",
+        "authorityReason": "architecture focus hint defend infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "vetoSummary": "expand: feasibility guard: target is inside a hazardous sector (recent mass loss)",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 22,
+      "tick": 10080,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_SCOUT",
+        "authorityReason": "architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 648.8407,
+            "y": 1657.8036
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north at 28.5 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 683.3029,
+            "y": 1649.9698
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north at 31.5 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 613.4265,
+            "y": 1654.4713
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-west at 30.1 px/s"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 23,
+      "tick": 10560,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_SCOUT",
+        "authorityReason": "architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 648.8407,
+            "y": 1657.8036
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 683.3029,
+            "y": 1649.9698
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 613.4265,
+            "y": 1654.4713
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 24,
+      "tick": 11040,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_SCOUT",
+        "authorityReason": "architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 648.8407,
+            "y": 1657.8036
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 683.3029,
+            "y": 1649.9698
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 613.4265,
+            "y": 1654.4713
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 25,
+      "tick": 11520,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_SCOUT",
+        "authorityReason": "architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 648.8407,
+            "y": 1657.8036
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 683.3029,
+            "y": 1649.9698
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 613.4265,
+            "y": 1654.4713
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint defend infeasible; deterministic aligned fallback rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "defend",
+        "authorityReason": "architecture focus hint defend infeasible; deterministic aligned fallback",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 26,
+      "tick": 12000,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_SCOUT",
+        "authorityReason": "architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 648.8407,
+            "y": 1657.8036
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 683.3029,
+            "y": 1649.9698
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 613.4265,
+            "y": 1654.4713
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 27,
+      "tick": 12480,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_SCOUT",
+        "authorityReason": "architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 648.8407,
+            "y": 1657.8036
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 683.3029,
+            "y": 1649.9698
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 613.4265,
+            "y": 1654.4713
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 28,
+      "tick": 12960,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_SCOUT",
+        "authorityReason": "architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 648.8407,
+            "y": 1657.8036
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 683.3029,
+            "y": 1649.9698
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 613.4265,
+            "y": 1654.4713
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 29,
+      "tick": 13440,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_SCOUT",
+        "authorityReason": "architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 648.8407,
+            "y": 1657.8036
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 683.3029,
+            "y": 1649.9698
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 613.4265,
+            "y": 1654.4713
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint defend infeasible; deterministic aligned fallback rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "defend",
+        "authorityReason": "architecture focus hint defend infeasible; deterministic aligned fallback",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 30,
+      "tick": 13920,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_SCOUT",
+        "authorityReason": "architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 477.3967,
+            "y": 1723.7001
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-west at 23.0 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 501.6219,
+            "y": 1750.3114
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-west at 25.9 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 444.6635,
+            "y": 1698.7979
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-west at 21.8 px/s"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint defend infeasible; deterministic aligned fallback rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "defend",
+        "authorityReason": "architecture focus hint defend infeasible; deterministic aligned fallback",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 31,
+      "tick": 14400,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_SCOUT",
+        "authorityReason": "architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 256.7513,
+            "y": 1808.5498
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-west at 29.5 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 264.6506,
+            "y": 1843.0226
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-west at 31.8 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 239.0544,
+            "y": 1777.8707
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-west at 27.5 px/s"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint defend infeasible; deterministic aligned fallback rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "defend",
+        "authorityReason": "architecture focus hint defend infeasible; deterministic aligned fallback",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 32,
+      "tick": 14880,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_SCOUT",
+        "authorityReason": "architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 256.7513,
+            "y": 1808.5498
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 264.6506,
+            "y": 1843.0226
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 239.0544,
+            "y": 1777.8707
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint defend infeasible; deterministic aligned fallback rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "defend",
+        "authorityReason": "architecture focus hint defend infeasible; deterministic aligned fallback",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 33,
+      "tick": 15360,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_SCOUT",
+        "authorityReason": "architecture focus hint L1_SCOUT infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 279.4756,
+            "y": 1801.9083
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 288.3097,
+            "y": 1836.0162
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving at 3.1 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 262.695,
+            "y": 1770.8019
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving at 3.1 px/s"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint defend infeasible; deterministic aligned fallback rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "defend",
+        "authorityReason": "architecture focus hint defend infeasible; deterministic aligned fallback",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 34,
+      "tick": 15840,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_ENGAGE",
+        "authorityReason": "architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 740.1232,
+            "y": 1666.9845
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-east at 60.0 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 766.1675,
+            "y": 1695.8226
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-east at 62.2 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 746.4429,
+            "y": 1628.6621
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-east at 63.0 px/s"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint defend infeasible; deterministic aligned fallback rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "defend",
+        "authorityReason": "architecture focus hint defend infeasible; deterministic aligned fallback",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 35,
+      "tick": 16320,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_ENGAGE",
+        "authorityReason": "architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 1031.2383,
+            "y": 1761.2061
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 38.2 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 1068.5957,
+            "y": 1781.4854
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 39.3 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 998.7076,
+            "y": 1741.0854
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 34.5 px/s"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint defend infeasible; deterministic aligned fallback rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "defend",
+        "authorityReason": "architecture focus hint defend infeasible; deterministic aligned fallback",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 36,
+      "tick": 16800,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "hold",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_ENGAGE",
+        "authorityReason": "architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 1082.134,
+            "y": 2238.5107
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 60.0 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 1119.4915,
+            "y": 2258.79
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 60.0 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 1048.9637,
+            "y": 2256.916
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 64.8 px/s"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint defend infeasible; deterministic aligned fallback rules=hold legal=1",
+        "rulesChoice": "hold",
+        "authority": "architecture",
+        "architectureHint": "defend",
+        "authorityReason": "architecture focus hint defend infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 37,
+      "tick": 17280,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_ENGAGE",
+        "authorityReason": "architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 1422.743,
+            "y": 2472.3582
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 51.6 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 1450.799,
+            "y": 2444.8914
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 47.5 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 1427.6731,
+            "y": 2510.9678
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 57.0 px/s"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint defend infeasible; deterministic aligned fallback rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "defend",
+        "authorityReason": "architecture focus hint defend infeasible; deterministic aligned fallback",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 38,
+      "tick": 17760,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_ENGAGE",
+        "authorityReason": "architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 1878.1973,
+            "y": 2623.0525
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 60.0 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 1904.0195,
+            "y": 2594.2102
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 59.6 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 1882.1191,
+            "y": 2660.7813
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 59.8 px/s"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint defend infeasible; deterministic aligned fallback rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "defend",
+        "authorityReason": "architecture focus hint defend infeasible; deterministic aligned fallback",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 39,
+      "tick": 18240,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_ENGAGE",
+        "authorityReason": "architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 2344.0359,
+            "y": 2738.7693
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 60.0 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 2368.5854,
+            "y": 2708.8071
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 59.8 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 2351.752,
+            "y": 2776.7522
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 60.5 px/s"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 40,
+      "tick": 18720,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_ENGAGE",
+        "authorityReason": "architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 2807.1968,
+            "y": 2853.0417
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 59.6 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 2837.5024,
+            "y": 2824.6357
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 60.4 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 2820.4307,
+            "y": 2892.5149
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-east at 60.3 px/s"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 41,
+      "tick": 19200,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_ENGAGE",
+        "authorityReason": "architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 2844.4136,
+            "y": 2862.5088
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving east at 4.8 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 2858.6982,
+            "y": 2830.0273
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 2841.6235,
+            "y": 2897.9158
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint defend infeasible; deterministic aligned fallback rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "defend",
+        "authorityReason": "architecture focus hint defend infeasible; deterministic aligned fallback",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 42,
+      "tick": 19680,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_ENGAGE",
+        "authorityReason": "architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 2844.4136,
+            "y": 2862.5088
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 2858.6982,
+            "y": 2830.0273
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 2841.6235,
+            "y": 2897.9158
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 43,
+      "tick": 20160,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_ENGAGE",
+        "authorityReason": "architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 3
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 2844.4136,
+            "y": 2862.5088
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 2858.6982,
+            "y": 2830.0273
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 2841.6235,
+            "y": 2897.9158
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 44,
+      "tick": 20640,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_ENGAGE",
+        "authorityReason": "architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 2844.4136,
+            "y": 2862.5088
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 2858.6982,
+            "y": 2830.0273
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 2841.6235,
+            "y": 2897.9158
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 45,
+      "tick": 21120,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_ENGAGE",
+        "authorityReason": "architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 2844.4136,
+            "y": 2862.5088
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 2858.6982,
+            "y": 2830.0273
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 2841.6235,
+            "y": 2897.9158
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint defend infeasible; deterministic aligned fallback rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "defend",
+        "authorityReason": "architecture focus hint defend infeasible; deterministic aligned fallback",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 46,
+      "tick": 21600,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_ENGAGE",
+        "authorityReason": "architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 2844.4136,
+            "y": 2862.5088
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 2858.6982,
+            "y": 2830.0273
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 2841.6235,
+            "y": 2897.9158
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 47,
+      "tick": 22080,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_ENGAGE",
+        "authorityReason": "architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 2729.0339,
+            "y": 2538.8054
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-west at 43.0 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 2753.98,
+            "y": 2514.8716
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-west at 41.5 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 2690.4292,
+            "y": 2534.7378
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-west at 49.2 px/s"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 48,
+      "tick": 22560,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_ENGAGE",
+        "authorityReason": "architecture focus hint L1_ENGAGE infeasible; deterministic aligned fallback",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 2567.0764,
+            "y": 2101.8362
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-west at 58.3 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 2590.1438,
+            "y": 2066.7532
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-west at 59.6 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 2528.7737,
+            "y": 2101.5859
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-west at 57.8 px/s"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 49,
+      "tick": 22680,
+      "trigger": "timer",
+      "baseUnderAttack": true,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint L1_DEFEND overridden) rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture-emergency",
+        "architectureHint": "L1_DEFEND",
+        "authorityReason": "base under attack (hint L1_DEFEND overridden)",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no combat unit can hit scout",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 2508.4272,
+            "y": 1997.1455
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-west at 60.0 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 2528.4312,
+            "y": 1963.1433
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-west at 60.3 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 2460.5967,
+            "y": 2012.4263
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-west at 56.1 px/s"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint expand overridden) rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture-emergency",
+        "architectureHint": "expand",
+        "authorityReason": "base under attack (hint expand overridden)",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 50,
+      "tick": 23040,
+      "trigger": "timer",
+      "baseUnderAttack": true,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint L1_DEFEND overridden) rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture-emergency",
+        "architectureHint": "L1_DEFEND",
+        "authorityReason": "base under attack (hint L1_DEFEND overridden)",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no combat unit can hit scout",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 2185.7422,
+            "y": 1969.9985
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-west at 54.0 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 2204.0007,
+            "y": 1830.0
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-west at 58.4 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 2192.468,
+            "y": 2009.9902
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving west at 44.7 px/s"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint defend overridden) rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture-emergency",
+        "architectureHint": "defend",
+        "authorityReason": "base under attack (hint defend overridden)",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 51,
+      "tick": 23520,
+      "trigger": "timer",
+      "baseUnderAttack": true,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint L1_DEFEND overridden) rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture-emergency",
+        "architectureHint": "L1_DEFEND",
+        "authorityReason": "base under attack (hint L1_DEFEND overridden)",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no combat unit can hit scout",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 2185.7422,
+            "y": 1969.9985
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 2204.0007,
+            "y": 1830.0
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 2192.468,
+            "y": 2009.9902
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint defend overridden) rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture-emergency",
+        "architectureHint": "defend",
+        "authorityReason": "base under attack (hint defend overridden)",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 52,
+      "tick": 24000,
+      "trigger": "timer",
+      "baseUnderAttack": true,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint L1_DEFEND overridden) rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture-emergency",
+        "architectureHint": "L1_DEFEND",
+        "authorityReason": "base under attack (hint L1_DEFEND overridden)",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no combat unit can hit scout",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "airFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 2185.7422,
+            "y": 1969.9985
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 2204.0007,
+            "y": 1830.0
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 2192.468,
+            "y": 2009.9902
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint defend overridden) rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture-emergency",
+        "architectureHint": "defend",
+        "authorityReason": "base under attack (hint defend overridden)",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 53,
+      "tick": 24480,
+      "trigger": "timer",
+      "baseUnderAttack": true,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint L1_DEFEND overridden) rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture-emergency",
+        "architectureHint": "L1_DEFEND",
+        "authorityReason": "base under attack (hint L1_DEFEND overridden)",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no combat unit can hit scout",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "airFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 2141.9751,
+            "y": 1962.5188
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving west at 5.6 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 2204.0007,
+            "y": 1830.0
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 2149.5703,
+            "y": 1997.9828
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving west at 5.6 px/s"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint defend overridden) rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture-emergency",
+        "architectureHint": "defend",
+        "authorityReason": "base under attack (hint defend overridden)",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 54,
+      "tick": 24960,
+      "trigger": "timer",
+      "baseUnderAttack": true,
+      "layer2Chosen": "produce",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint L1_DEFEND overridden) rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture-emergency",
+        "architectureHint": "L1_DEFEND",
+        "authorityReason": "base under attack (hint L1_DEFEND overridden)",
+        "legalOptions": 1
+      },
+      "category": "no_combat_units",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no combat unit can hit scout",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": false,
+        "infeasibleReason": "no combat units",
+        "vetoReason": null,
+        "localOrderOdds": null,
+        "localPowerRatio": null,
+        "localOwnPower": null,
+        "localEnemyPower": null,
+        "localOrderTargetTypeId": null,
+        "localOrderUnits": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Scout": {
+        "feasible": false,
+        "infeasibleReason": "no scout or combat unit",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT1",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 2
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "airFactory",
+          "building": true,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 2101.3291,
+            "y": 1916.3136
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-west at 7.7 px/s"
+        },
+        {
+          "id": 574,
+          "type": "scout",
+          "pos": {
+            "x": 2204.0007,
+            "y": 1830.0
+          },
+          "hp": 72.0,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "stationary"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 2081.8945,
+            "y": 1927.0167
+          },
+          "hp": 273.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-west at 12.3 px/s"
+        }
+      ],
+      "base": {
+        "x": 2110.0,
+        "y": 1790.0
+      },
+      "selection": {
+        "mode": "emergency",
+        "evidence": "authority=architecture-emergency reason=base under attack (hint defend overridden) rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture-emergency",
+        "architectureHint": "defend",
+        "authorityReason": "base under attack (hint defend overridden)",
+        "legalOptions": 3
+      },
+      "vetoSummary": "",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 61,
+      "tick": 28320,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_HOLD",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 1
+      },
+      "category": "engage_vetoed_feasibility_guard",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": "feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "localOrderOdds": 0.5,
+        "localPowerRatio": 1.0,
+        "localOwnPower": 1400.0,
+        "localEnemyPower": 1400.0,
+        "localOrderTargetTypeId": "scout",
+        "localOrderUnits": 2,
+        "target": {
+          "x": 2128.0374,
+          "y": 1536.2784
+        },
+        "units": 2,
+        "note": "local-order target=scout odds=0.500 ratio=1.00 own=1400 localEnemy=1400 localOwnUnits=2 localEnemyUnits=2"
+      },
+      "l1Scout": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": "feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "target": {
+          "x": 2188.76,
+          "y": 1514.563
+        },
+        "units": 1,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "airFactory",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "c_antiAirTurret",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "scout",
+          "building": false,
+          "count": 2
+        }
+      ],
+      "ownCombatUnitTypes": [
+        "scout"
+      ],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 2128.0374,
+            "y": 1536.2784
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving west at 3.7 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 2110.3945,
+            "y": 1523.9564
+          },
+          "hp": 171.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving west at 4.6 px/s"
+        }
+      ],
+      "base": {
+        "x": 2630.0,
+        "y": 890.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 3
+      },
+      "vetoSummary": "scout: feasibility guard: target is inside a hazardous sector (recent mass loss); attack: feasibility guard: target is inside a hazardous sector (recent mass loss)",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 62,
+      "tick": 28800,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=L1_REGROUP legal=3",
+        "rulesChoice": "L1_REGROUP",
+        "authority": "architecture",
+        "architectureHint": "L1_HOLD",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 3
+      },
+      "category": "feasible_engage_unvetoed_but_hint_hold",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "localOrderOdds": 0.6744,
+        "localPowerRatio": 2.0714,
+        "localOwnPower": 2900.0,
+        "localEnemyPower": 1400.0,
+        "localOrderTargetTypeId": "scout",
+        "localOrderUnits": 4,
+        "target": {
+          "x": 1883.9176,
+          "y": 1729.2679
+        },
+        "units": 4,
+        "note": "local-order target=scout odds=0.674 ratio=2.07 own=2900 localEnemy=1400 localOwnUnits=4 localEnemyUnits=2"
+      },
+      "l1Scout": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": "feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "target": {
+          "x": 2188.76,
+          "y": 1514.563
+        },
+        "units": 1,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 1
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "airFactory",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "c_antiAirTurret",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "scout",
+          "building": false,
+          "count": 3
+        },
+        {
+          "type": "dropship",
+          "building": false,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [
+        "scout",
+        "dropship"
+      ],
+      "visibleEnemies": [
+        {
+          "id": 478,
+          "type": "scout",
+          "pos": {
+            "x": 1883.9176,
+            "y": 1729.2679
+          },
+          "hp": 45.0072,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-west at 38.9 px/s"
+        },
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 1867.0795,
+            "y": 1743.4282
+          },
+          "hp": 120.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving south-west at 41.0 px/s"
+        }
+      ],
+      "base": {
+        "x": 2630.0,
+        "y": 890.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=retreat legal=5",
+        "rulesChoice": "retreat",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 5
+      },
+      "vetoSummary": "scout: feasibility guard: target is inside a hazardous sector (recent mass loss)",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    },
+    {
+      "seq": 63,
+      "tick": 29280,
+      "trigger": "timer",
+      "baseUnderAttack": false,
+      "layer2Chosen": "expand",
+      "layer1Chosen": "L1_HOLD",
+      "layer1Selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=L1_HOLD legal=1",
+        "rulesChoice": "L1_HOLD",
+        "authority": "architecture",
+        "architectureHint": "L1_HOLD",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 1
+      },
+      "category": "engage_vetoed_feasibility_guard",
+      "l1Defend": {
+        "feasible": false,
+        "infeasibleReason": "no visible enemy near base",
+        "vetoReason": null,
+        "target": null,
+        "units": 0,
+        "note": null
+      },
+      "l1Engage": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": "feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "localOrderOdds": 0.7586,
+        "localPowerRatio": 3.1429,
+        "localOwnPower": 2200.0,
+        "localEnemyPower": 700.0,
+        "localOrderTargetTypeId": "scout",
+        "localOrderUnits": 3,
+        "target": {
+          "x": 1939.6913,
+          "y": 1671.6744
+        },
+        "units": 1,
+        "note": "local-order target=scout odds=0.759 ratio=3.14 own=2200 localEnemy=700 localOwnUnits=3 localEnemyUnits=1; FeasibilityGuard dropped unreachable units [1042, 1066]"
+      },
+      "l1Scout": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": "feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "target": {
+          "x": 2188.76,
+          "y": 1514.563
+        },
+        "units": 1,
+        "note": null
+      },
+      "l1Hold": {
+        "feasible": true,
+        "infeasibleReason": null,
+        "vetoReason": null,
+        "units": 0,
+        "note": null
+      },
+      "ownUnits": [
+        {
+          "type": "builder",
+          "building": false,
+          "count": 2
+        },
+        {
+          "type": "extractorT2",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "airFactory",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "landFactory",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "c_antiAirTurret",
+          "building": true,
+          "count": 1
+        },
+        {
+          "type": "scout",
+          "building": false,
+          "count": 2
+        },
+        {
+          "type": "dropship",
+          "building": false,
+          "count": 1
+        }
+      ],
+      "ownCombatUnitTypes": [
+        "scout",
+        "dropship"
+      ],
+      "visibleEnemies": [
+        {
+          "id": 611,
+          "type": "scout",
+          "pos": {
+            "x": 1939.6913,
+            "y": 1671.6744
+          },
+          "hp": 52.3328,
+          "maxHp": 350.0,
+          "building": false,
+          "ageTicks": 0,
+          "confidence": 1.0,
+          "trend": "moving north-east at 12.8 px/s"
+        }
+      ],
+      "base": {
+        "x": 2630.0,
+        "y": 890.0
+      },
+      "selection": {
+        "mode": "architecture",
+        "evidence": "authority=architecture reason=architecture focus hint rules=expand legal=3",
+        "rulesChoice": "expand",
+        "authority": "architecture",
+        "architectureHint": "expand",
+        "authorityReason": "architecture focus hint",
+        "legalOptions": 3
+      },
+      "vetoSummary": "scout: feasibility guard: target is inside a hazardous sector (recent mass loss); attack: feasibility guard: target is inside a hazardous sector (recent mass loss)",
+      "orderResult": "hold: no command issued",
+      "ordersSubmitted": []
+    }
+  ],
+  "ownUnitTypes": {
+    "builder": 47,
+    "extractorT2": 39,
+    "landFactory": 41,
+    "c_artillery": 1,
+    "scout": 9,
+    "hoverTank": 2,
+    "extractorT1": 92,
+    "airFactory": 6,
+    "c_antiAirTurret": 3,
+    "dropship": 2
+  }
+}

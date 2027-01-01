@@ -1,13 +1,9 @@
 package rwcommander;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
-/** Headless probe: Utility-AI + CommanderArchitecture is the authoritative order source; emergency priority is hard. */
+/** Headless probe: local focus architecture is the authoritative order source; emergency priority is hard. */
 public final class CommandAuthorityProbe {
     private static int passed = 0;
     private static int failed = 0;
@@ -26,7 +22,6 @@ public final class CommandAuthorityProbe {
         DecisionOption o = new DecisionOption();
         o.id = id;
         o.kind = "HOLD".equals(id) ? "HOLD" : "CUSTOM_ACTION";
-        o.hypothesis = "The commander should choose " + id + ".";
         o.summary = id;
         o.feasible = true;
         return o;
@@ -47,11 +42,6 @@ public final class CommandAuthorityProbe {
     }
 
     public static void main(String[] args) throws Exception {
-        Path root = Paths.get(args.length > 0 ? args[0] : ".");
-        Path model = root.resolve("rw-commander-mod/models/mobilebert-mnli/model_quantized.onnx");
-        Path vocab = root.resolve("rw-commander-mod/models/mobilebert-mnli/vocab.txt");
-        byte[] modelBytes = Files.readAllBytes(model);
-
         System.out.println("== 1. Architecture authority resolution ==");
         {
             List<DecisionOption> l2 = options(OptionGenerator.ATTACK, OptionGenerator.PRODUCE,
@@ -63,7 +53,7 @@ public final class CommandAuthorityProbe {
                             && OptionGenerator.PRODUCE.equals(a.optionId));
             DecisionEngine.AuthorityChoice infeasible = DecisionEngine.resolveAuthority(l2, OptionGenerator.EXPAND,
                     false, DecisionJournal.LAYER_2);
-            check("infeasible architecture hint deterministically aligns to a legal option, never NLI",
+            check("infeasible architecture hint deterministically aligns to a legal option",
                     infeasible != null
                             && DecisionEngine.AUTHORITY_ARCHITECTURE.equals(infeasible.authority)
                             && OptionGenerator.PRODUCE.equals(infeasible.optionId)
@@ -99,95 +89,87 @@ public final class CommandAuthorityProbe {
                             && Layer1Controller.ENGAGE.equals(em4.optionId));
         }
 
-        System.out.println("== 2. ONNX execution path obeys architecture authority ==");
-        OnnxNliClassifier classifier = OnnxNliClassifier.load(modelBytes,
-                Files.newInputStream(vocab), 2);
-        try {
-            CommanderConfig cfg = new CommanderConfig();
-            cfg.useClassifier = true;
-            cfg.tickIntervalTicks = 480;
-            cfg.inferenceTimeoutMs = 5000;
-            DecisionEngine engine = new DecisionEngine(cfg);
-            engine.setClassifier(classifier, "probe", modelBytes.length);
-            try {
-                List<DecisionOption> l2 = options(OptionGenerator.ATTACK, OptionGenerator.PRODUCE,
-                        OptionGenerator.DEFEND, OptionGenerator.HOLD);
-                List<DecisionOption> l1 = options(Layer1Controller.HOLD, Layer1Controller.DEFEND,
-                        Layer1Controller.ENGAGE, Layer1Controller.SCOUT);
+        System.out.println("== 2. Local architecture execution path (synchronous, deterministic) ==");
+        {
+            DecisionEngine engine = new DecisionEngine();
+            List<DecisionOption> l2 = options(OptionGenerator.ATTACK, OptionGenerator.PRODUCE,
+                    OptionGenerator.DEFEND, OptionGenerator.HOLD);
+            List<DecisionOption> l1 = options(Layer1Controller.HOLD, Layer1Controller.DEFEND,
+                    Layer1Controller.ENGAGE, Layer1Controller.SCOUT);
 
-                DecisionEngine.Job job = engine.startLayered(snapshot(), l1, l2, false,
-                        OptionGenerator.PRODUCE, Layer1Controller.ENGAGE);
-                DecisionJournal.Outcome l2out = job.future.get();
-                DecisionJournal.Outcome l1out = job.layer1Outcome;
-                check("ONNX L2 chose the architecture hint",
-                        OptionGenerator.PRODUCE.equals(l2out.chosenId)
-                                && DecisionEngine.AUTHORITY_ARCHITECTURE.equals(l2out.authority));
-                check("ONNX L1 chose the architecture hint",
-                        l1out != null && Layer1Controller.ENGAGE.equals(l1out.chosenId)
-                                && DecisionEngine.AUTHORITY_ARCHITECTURE.equals(l1out.authority));
-                check("ONNX path still records NLI advisory",
-                        !l2out.nliChoice.isEmpty() && !l1out.nliChoice.isEmpty());
+            DecisionEngine.Job job = engine.startLayered(snapshot(), l1, l2, false,
+                    OptionGenerator.PRODUCE, Layer1Controller.ENGAGE);
+            DecisionJournal.Outcome l2out = job.outcome;
+            DecisionJournal.Outcome l1out = job.layer1Outcome;
+            check("L2 chose the architecture hint",
+                    OptionGenerator.PRODUCE.equals(l2out.chosenId)
+                            && DecisionEngine.AUTHORITY_ARCHITECTURE.equals(l2out.authority)
+                            && "architecture".equals(l2out.mode));
+            check("L1 chose the architecture hint",
+                    l1out != null && Layer1Controller.ENGAGE.equals(l1out.chosenId)
+                            && DecisionEngine.AUTHORITY_ARCHITECTURE.equals(l1out.authority)
+                            && "architecture".equals(l1out.mode));
 
-                DecisionEngine.Job emergency = engine.startLayered(snapshot(), l1, l2, true,
-                        OptionGenerator.PRODUCE, Layer1Controller.HOLD);
-                DecisionJournal.Outcome el2 = emergency.future.get();
-                DecisionJournal.Outcome el1 = emergency.layer1Outcome;
-                check("ONNX L2 emergency forces defend",
-                        OptionGenerator.DEFEND.equals(el2.chosenId)
-                                && DecisionEngine.AUTHORITY_EMERGENCY.equals(el2.authority));
-                check("ONNX L1 emergency forces L1_DEFEND",
-                        el1 != null && Layer1Controller.DEFEND.equals(el1.chosenId)
-                                && DecisionEngine.AUTHORITY_EMERGENCY.equals(el1.authority));
+            DecisionEngine.Job emergency = engine.startLayered(snapshot(), l1, l2, true,
+                    OptionGenerator.PRODUCE, Layer1Controller.HOLD);
+            DecisionJournal.Outcome el2 = emergency.outcome;
+            DecisionJournal.Outcome el1 = emergency.layer1Outcome;
+            check("L2 emergency forces defend",
+                    OptionGenerator.DEFEND.equals(el2.chosenId)
+                            && DecisionEngine.AUTHORITY_EMERGENCY.equals(el2.authority)
+                            && "emergency".equals(el2.mode));
+            check("L1 emergency forces L1_DEFEND",
+                    el1 != null && Layer1Controller.DEFEND.equals(el1.chosenId)
+                            && DecisionEngine.AUTHORITY_EMERGENCY.equals(el1.authority)
+                            && "emergency".equals(el1.mode));
 
-                DecisionJournal.Outcome timeout = engine.timeoutOutcome(
-                        engine.startLayered(snapshot(), l1, l2, true,
-                                OptionGenerator.HOLD, Layer1Controller.HOLD),
-                        OptionGenerator.HOLD);
-                check("timeout path still applies emergency priority",
-                        OptionGenerator.DEFEND.equals(timeout.chosenId)
-                                && DecisionEngine.AUTHORITY_EMERGENCY.equals(timeout.authority)
-                                && timeout.fallbackReason.contains("inference timeout"));
-            } finally {
-                engine.shutdown();
-            }
-        } finally {
-            classifier.close();
+            check("decision engine exposes no NLI/classifier API",
+                    DecisionEngine.class.getDeclaredMethod("startLayered",
+                            ObservationSnapshot.class, List.class, List.class, boolean.class,
+                            String.class, String.class) != null
+                            && hasNoMethod(DecisionEngine.class, "setClassifier")
+                            && hasNoMethod(DecisionEngine.class, "timeoutOutcome")
+                            && classMissing("rwcommander.OnnxNliClassifier")
+                            && classMissing("rwcommander.WordPieceTokenizer")
+                            && classMissing("rwcommander.ModelLoader"));
         }
 
-        System.out.println("== 3. Rules-only path (NLI disabled) still obeys architecture ==");
+        System.out.println("== 3. Missing architecture hint falls back to deterministic rules ==");
         {
-            CommanderConfig cfg = new CommanderConfig();
-            cfg.useClassifier = false;
-            cfg.tickIntervalTicks = 480;
-            DecisionEngine engine = new DecisionEngine(cfg);
-            try {
-                List<DecisionOption> l2 = options(OptionGenerator.ATTACK, OptionGenerator.PRODUCE,
-                        OptionGenerator.DEFEND, OptionGenerator.HOLD);
-                List<DecisionOption> l1 = options(Layer1Controller.HOLD, Layer1Controller.DEFEND,
-                        Layer1Controller.ENGAGE);
-                DecisionEngine.Job job = engine.startLayered(snapshot(), l1, l2, false,
-                        OptionGenerator.PRODUCE, Layer1Controller.ENGAGE);
-                DecisionJournal.Outcome l2out = job.future.get();
-                DecisionJournal.Outcome l1out = job.layer1Outcome;
-                check("rules-only L2 still chooses the architecture hint",
-                        "rules-only".equals(l2out.mode)
-                                && OptionGenerator.PRODUCE.equals(l2out.chosenId)
-                                && DecisionEngine.AUTHORITY_ARCHITECTURE.equals(l2out.authority));
-                check("rules-only L1 still chooses the architecture hint",
-                        l1out != null && Layer1Controller.ENGAGE.equals(l1out.chosenId)
-                                && DecisionEngine.AUTHORITY_ARCHITECTURE.equals(l1out.authority));
-
-                DecisionEngine.Job noHint = engine.startLayered(snapshot(), l1, l2, false, "", "");
-                DecisionJournal.Outcome fallback = noHint.future.get();
-                check("missing architecture hint falls back to rules and records it",
-                        DecisionEngine.AUTHORITY_RULES.equals(fallback.authority)
-                                && OptionGenerator.DEFEND.equals(fallback.chosenId));
-            } finally {
-                engine.shutdown();
-            }
+            DecisionEngine engine = new DecisionEngine();
+            List<DecisionOption> l2 = options(OptionGenerator.ATTACK, OptionGenerator.PRODUCE,
+                    OptionGenerator.DEFEND, OptionGenerator.HOLD);
+            List<DecisionOption> l1 = options(Layer1Controller.HOLD, Layer1Controller.DEFEND,
+                    Layer1Controller.ENGAGE);
+            DecisionEngine.Job noHint = engine.startLayered(snapshot(), l1, l2, false, "", "");
+            DecisionJournal.Outcome fallback = noHint.outcome;
+            check("missing architecture hint falls back to rules and records it",
+                    DecisionEngine.AUTHORITY_RULES.equals(fallback.authority)
+                            && "rules".equals(fallback.mode)
+                            && OptionGenerator.DEFEND.equals(fallback.chosenId));
+            check("Layer 1 without hint also falls back to rules",
+                    noHint.layer1Outcome != null
+                            && DecisionEngine.AUTHORITY_RULES.equals(noHint.layer1Outcome.authority)
+                            && Layer1Controller.DEFEND.equals(noHint.layer1Outcome.chosenId));
         }
 
         System.out.println("RESULT: " + passed + "/" + (passed + failed) + " checks passed");
         if (failed > 0) System.exit(1);
+    }
+
+    private static boolean hasNoMethod(Class<?> type, String name) {
+        for (java.lang.reflect.Method m : type.getDeclaredMethods()) {
+            if (m.getName().equals(name)) return false;
+        }
+        return true;
+    }
+
+    private static boolean classMissing(String name) {
+        try {
+            Class.forName(name);
+            return false;
+        } catch (ClassNotFoundException e) {
+            return true;
+        }
     }
 }

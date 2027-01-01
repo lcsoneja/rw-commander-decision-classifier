@@ -1,0 +1,33 @@
+== 1. Shipped default policy and regression guard ==
+  PASS library defaults keep Phase 3.5 adaptive behavior
+  PASS shipped scoring asset preserves Phase 3's fixed 0.20 switch gap
+  PASS shipped economy thresholds come from the scoring asset
+== 2. Reserve calculation and economy quality ===
+  PASS reference cost = cheapest legal build cost (500)
+  PASS construction reserve = base + build factor x reference = 750
+  PASS healthy economy quality = 1 and spendable = balance - reserve
+  PASS mid balance quality scales linearly with spendable / reference
+  PASS balance below reserve gives quality 0 and blocks requests
+  PASS quality below minQuality is classified low and blocks requests
+  PASS base-under-attack defense exception draws reserve to 0 and restores quality
+  PASS canAfford rejects spending that would cut into reserve
+  PASS defense exception allows production at 500 credits when under attack
+  PASS no legal action falls back to configured default reference cost
+== 3. Economy quality in utility scoring ===
+  PASS Economic_Boom carries explicit economy.quality factor
+  PASS higher economy quality raises Economic_Boom score
+  PASS Expand_Economy carries explicit expand.quality factor
+  PASS higher economy quality raises Expand_Economy score
+  PASS scoring floor prevents a zero multiplier from erasing economic options
+== 4. Low-quality deferral, defense exception, config overrides ==
+  PASS low economy defers Expand with explicit reason
+  PASS healthy economy allows Expand and stamps the reserve on the option
+  PASS defense exception allows Expand while base is under attack
+  PASS low economy defers Produce with explicit reason
+  PASS scoring properties file overrides economy thresholds
+  PASS overridden threshold changes reserve and deferral decision
+  PASS overridden default reference cost is used when no legal action exists
+== 5. Journal and performance report exposure ==
+  PASS journal carries economy assessment evidence
+  PASS performance report exposes economy mean/min/max and deferral counts
+RESULT: passed=27 failed=0

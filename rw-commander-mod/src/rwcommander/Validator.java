@@ -1,30 +1,45 @@
 package rwcommander;
 
 import io.github.rwx.mod.api.UnitRuntimeState;
+import rwcommander.engine.EconomyQuality;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Final legality vetoes, cooldowns, anti-flip-flop hysteresis and repeat caps. */
+/**
+ * Final legality vetoes only.
+ *
+ * <p>Posture stability (minimum lock time, switch margin and emergency override) is owned by
+ * {@code rwcommander.engine.HysteresisLock} inside {@code DecisionDecoder}. {@code Validator}
+ * deliberately does not implement dwell timers, cooldowns or repeat caps: those gates used to
+ * stack on top of the hysteresis lock and could veto a legal, useful order for a different reason.
+ */
 public final class Validator {
-    private final CommanderConfig cfg;
 
-    public Validator(CommanderConfig cfg) {
-        this.cfg = cfg;
+    public Validator() {
     }
 
-    public void validate(ObservationSnapshot snap, List<DecisionOption> options,
-                          Map<String, Long> cooldownUntil, long tick,
-                          String lastPosture, long lastPostureChangeTick,
-                          int consecutiveRepeats, boolean baseUnderAttack) {
+    public Validator(CommanderConfig cfg) {
+        // Kept for callers that still construct the validator with a config; legality no longer
+        // depends on anti-flip-flop tuning values.
+    }
+
+    /**
+     * Stamps {@code vetoReason} on options that are no longer legal.
+     * HOLD and already infeasible options are left untouched.
+     */
+    public void validate(ObservationSnapshot snap, List<DecisionOption> options) {
+        if (snap == null || options == null) return;
         Set<Long> ownIds = new HashSet<>();
         for (UnitRuntimeState u : snap.own) {
-            if (u.getRef() != null) ownIds.add(u.getRef().getInstanceId());
+            if (u != null && u.getRef() != null) ownIds.add(u.getRef().getInstanceId());
         }
         for (DecisionOption o : options) {
-            o.vetoReason = null;
+            if (o == null) continue;
+            // Preserve an upstream veto (e.g. FeasibilityGuard ran before Validator).
+            if (o.vetoReason != null) continue;
             if (!o.feasible) continue;
             if (OptionGenerator.HOLD.equals(o.id)) continue;
 
@@ -45,34 +60,39 @@ public final class Validator {
                     o.vetoReason = "not enough resources (" + snap.shortfall(o.resourceCost) + ")";
                     continue;
                 }
-            } else if ((OptionGenerator.EXPAND.equals(o.id) || OptionGenerator.PRODUCE.equals(o.id)) && snap.credits < o.cost) {
+            } else if ((OptionGenerator.EXPAND.equals(o.id) || OptionGenerator.PRODUCE.equals(o.id))
+                    && snap.credits < o.cost) {
                 o.vetoReason = "not enough credits";
                 continue;
             }
+            if (o.reserveCost != null && !o.reserveCost.isEmpty()) {
+                java.util.Map<String, Double> reserveCost = EconomyQuality.effectiveCost(
+                        o.resourceCost, o.reserveCost, o.cost);
+                if (!EconomyQuality.canAffordWithReserve(snap, reserveCost, o.reserveCost)) {
+                    o.vetoReason = "reserved by economy policy ("
+                            + EconomyQuality.reserveShortfall(snap, reserveCost, o.reserveCost) + ")";
+                    continue;
+                }
+            }
             if (o.targetX != null && o.targetY != null) {
-                if (o.targetX < 0 || o.targetY < 0 || o.targetX > snap.worldWidth() || o.targetY > snap.worldHeight()) {
+                if (o.targetX < 0 || o.targetY < 0
+                        || o.targetX > snap.worldWidth() || o.targetY > snap.worldHeight()) {
                     o.vetoReason = "target outside map";
                     continue;
                 }
             }
-            Long until = cooldownUntil.get(o.id);
-            if (until != null && until > tick) {
-                o.vetoReason = "cooldown (" + (until - tick) + " ticks left)";
-                continue;
-            }
-            if (lastPosture != null && !lastPosture.equals(o.id)
-                    && !OptionGenerator.HOLD.equals(lastPosture)
-                    && tick - lastPostureChangeTick < cfg.dwellMinTicks) {
-                boolean emergency = OptionGenerator.DEFEND.equals(o.id) && baseUnderAttack;
-                if (!emergency) {
-                    o.vetoReason = "dwell (" + (cfg.dwellMinTicks - (tick - lastPostureChangeTick)) + " ticks left)";
-                    continue;
-                }
-            }
-            if (lastPosture != null && lastPosture.equals(o.id) && consecutiveRepeats >= cfg.maxConsecutiveRepeats) {
-                o.vetoReason = "repeat cap (" + consecutiveRepeats + ")";
-                continue;
-            }
         }
+    }
+
+    /**
+     * Backward-compatible signature for older probes/callers. The anti-flip-flop arguments are
+     * ignored because {@code HysteresisLock} now owns posture stability.
+     */
+    @Deprecated
+    public void validate(ObservationSnapshot snap, List<DecisionOption> options,
+                          Map<String, Long> ignoredCooldownUntil, long ignoredTick,
+                          String ignoredLastPosture, long ignoredLastPostureChangeTick,
+                          int ignoredConsecutiveRepeats, boolean ignoredBaseUnderAttack) {
+        validate(snap, options);
     }
 }

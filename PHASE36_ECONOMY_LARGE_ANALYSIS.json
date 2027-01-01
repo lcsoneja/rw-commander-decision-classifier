@@ -1,0 +1,473 @@
+{
+ "totalMatches": 200,
+ "summary": {
+  "active": {
+   "n": 100,
+   "outcomes": {
+    "win": 73,
+    "loss": 26,
+    "unknown": 1
+   },
+   "decided": 73,
+   "decidedDen": 99,
+   "decidedPct": 73.73737373737374,
+   "decidedCi": [
+    64.29956284754338,
+    81.40185031691331
+   ],
+   "winsharePct": 73.0,
+   "winshareCi": [
+    63.56788323205499,
+    80.73041585042365
+   ],
+   "decisions": 2005,
+   "deferEvents": 427,
+   "deferEventsLaterSameFamilyAccepted": 41,
+   "deferEventsWithLaterDecision": 400,
+   "deferEventsWithLaterDecisionAndLaterAccepted": 41,
+   "byFamily": {
+    "expand": {
+     "deferredEvents": 243,
+     "qualityBlocked": 152,
+     "reserveBlocked": 91,
+     "withLaterDecision": 227,
+     "laterSameFamilyAcceptedEvents": 23,
+     "laterSameFamilyAcceptedEventsAmongWithLaterDecision": 23,
+     "noLaterSameFamilyAcceptedEvents": 220,
+     "matchesWithAnyDeferral": 31,
+     "matchesWithLaterSameFamilyAccepted": 8,
+     "matchesWithDeferralAndNoLaterSameFamilyAccepted": 23
+    },
+    "produce": {
+     "deferredEvents": 184,
+     "qualityBlocked": 115,
+     "reserveBlocked": 69,
+     "withLaterDecision": 173,
+     "laterSameFamilyAcceptedEvents": 18,
+     "laterSameFamilyAcceptedEventsAmongWithLaterDecision": 18,
+     "noLaterSameFamilyAcceptedEvents": 166,
+     "matchesWithAnyDeferral": 29,
+     "matchesWithLaterSameFamilyAccepted": 7,
+     "matchesWithDeferralAndNoLaterSameFamilyAccepted": 22
+    }
+   },
+   "groupStats": {
+    "win": {
+     "n": 73,
+     "deferEvents": 136,
+     "deferEventsMean": 1.8630136986301369,
+     "deferEventsMedian": 0,
+     "deferEventsMin": 0,
+     "deferEventsMax": 16,
+     "deferDecisions": 75,
+     "qualityMean": 0.9713956515871414,
+     "qualityMin": 0.0,
+     "matchesWithAnyDeferral": 15,
+     "matchesWithDeferralAndLoss": null
+    },
+    "loss": {
+     "n": 26,
+     "deferEvents": 276,
+     "deferEventsMean": 10.615384615384615,
+     "deferEventsMedian": 3,
+     "deferEventsMin": 0,
+     "deferEventsMax": 84,
+     "deferDecisions": 160,
+     "qualityMean": 0.8838110061601069,
+     "qualityMin": 0.0,
+     "matchesWithAnyDeferral": 15,
+     "matchesWithDeferralAndLoss": 15
+    },
+    "unknown": {
+     "n": 1,
+     "deferEvents": 15,
+     "deferEventsMean": 15.0,
+     "deferEventsMedian": 15,
+     "deferEventsMin": 15,
+     "deferEventsMax": 15,
+     "deferDecisions": 8,
+     "qualityMean": 0.9452784810126583,
+     "qualityMin": 0.0,
+     "matchesWithAnyDeferral": 1,
+     "matchesWithDeferralAndLoss": null
+    }
+   }
+  },
+  "observer": {
+   "n": 100,
+   "outcomes": {
+    "win": 28,
+    "loss": 30,
+    "unknown": 42
+   },
+   "decided": 28,
+   "decidedDen": 58,
+   "decidedPct": 48.275862068965516,
+   "decidedCi": [
+    35.92818542405501,
+    60.837738216590544
+   ],
+   "winsharePct": 28.0,
+   "winshareCi": [
+    20.13968521118621,
+    37.48802870992116
+   ],
+   "decisions": 4871,
+   "deferEvents": 634,
+   "deferEventsLaterSameFamilyAccepted": 0,
+   "deferEventsWithLaterDecision": 612,
+   "deferEventsWithLaterDecisionAndLaterAccepted": 0,
+   "byFamily": {
+    "expand": {
+     "deferredEvents": 371,
+     "qualityBlocked": 113,
+     "reserveBlocked": 258,
+     "withLaterDecision": 357,
+     "laterSameFamilyAcceptedEvents": 0,
+     "laterSameFamilyAcceptedEventsAmongWithLaterDecision": 0,
+     "noLaterSameFamilyAcceptedEvents": 371,
+     "matchesWithAnyDeferral": 54,
+     "matchesWithLaterSameFamilyAccepted": 0,
+     "matchesWithDeferralAndNoLaterSameFamilyAccepted": 54
+    },
+    "produce": {
+     "deferredEvents": 263,
+     "qualityBlocked": 93,
+     "reserveBlocked": 170,
+     "withLaterDecision": 255,
+     "laterSameFamilyAcceptedEvents": 0,
+     "laterSameFamilyAcceptedEventsAmongWithLaterDecision": 0,
+     "noLaterSameFamilyAcceptedEvents": 263,
+     "matchesWithAnyDeferral": 43,
+     "matchesWithLaterSameFamilyAccepted": 0,
+     "matchesWithDeferralAndNoLaterSameFamilyAccepted": 43
+    }
+   },
+   "groupStats": {
+    "win": {
+     "n": 28,
+     "deferEvents": 122,
+     "deferEventsMean": 4.357142857142857,
+     "deferEventsMedian": 0,
+     "deferEventsMin": 0,
+     "deferEventsMax": 22,
+     "deferDecisions": 71,
+     "qualityMean": 0.9716934197765045,
+     "qualityMin": 0.0,
+     "matchesWithAnyDeferral": 12,
+     "matchesWithDeferralAndLoss": null
+    },
+    "loss": {
+     "n": 30,
+     "deferEvents": 137,
+     "deferEventsMean": 4.566666666666666,
+     "deferEventsMedian": 0,
+     "deferEventsMin": 0,
+     "deferEventsMax": 42,
+     "deferDecisions": 89,
+     "qualityMean": 0.9422714074673864,
+     "qualityMin": 0.0,
+     "matchesWithAnyDeferral": 12,
+     "matchesWithDeferralAndLoss": 12
+    },
+    "unknown": {
+     "n": 42,
+     "deferEvents": 375,
+     "deferEventsMean": 8.928571428571429,
+     "deferEventsMedian": 4,
+     "deferEventsMin": 0,
+     "deferEventsMax": 55,
+     "deferDecisions": 251,
+     "qualityMean": 0.9705111901947503,
+     "qualityMin": 0.0,
+     "matchesWithAnyDeferral": 32,
+     "matchesWithDeferralAndLoss": null
+    }
+   }
+  }
+ },
+ "baseline24": {
+  "active": {
+   "n": 12,
+   "outcomes": {
+    "win": 8,
+    "loss": 3,
+    "unknown": 1
+   },
+   "decided": 8,
+   "decidedDen": 11,
+   "decidedPct": 72.72727272727273,
+   "decidedCi": [
+    43.43546988238708,
+    90.2539407099751
+   ],
+   "winsharePct": 66.66666666666667,
+   "winshareCi": [
+    39.06220888727995,
+    86.18799089087868
+   ],
+   "decisions": 228,
+   "deferEvents": 139,
+   "deferEventsLaterSameFamilyAccepted": 0,
+   "deferEventsWithLaterDecision": 133,
+   "deferEventsWithLaterDecisionAndLaterAccepted": 0,
+   "byFamily": {
+    "expand": {
+     "deferredEvents": 70,
+     "qualityBlocked": 62,
+     "reserveBlocked": 8,
+     "withLaterDecision": 67,
+     "laterSameFamilyAcceptedEvents": 0,
+     "laterSameFamilyAcceptedEventsAmongWithLaterDecision": 0,
+     "noLaterSameFamilyAcceptedEvents": 70,
+     "matchesWithAnyDeferral": 3,
+     "matchesWithLaterSameFamilyAccepted": 0,
+     "matchesWithDeferralAndNoLaterSameFamilyAccepted": 3
+    },
+    "produce": {
+     "deferredEvents": 69,
+     "qualityBlocked": 62,
+     "reserveBlocked": 7,
+     "withLaterDecision": 66,
+     "laterSameFamilyAcceptedEvents": 0,
+     "laterSameFamilyAcceptedEventsAmongWithLaterDecision": 0,
+     "noLaterSameFamilyAcceptedEvents": 69,
+     "matchesWithAnyDeferral": 3,
+     "matchesWithLaterSameFamilyAccepted": 0,
+     "matchesWithDeferralAndNoLaterSameFamilyAccepted": 3
+    }
+   },
+   "groupStats": {
+    "win": {
+     "n": 8,
+     "deferEvents": 12,
+     "deferEventsMean": 1.5,
+     "deferEventsMedian": 0,
+     "deferEventsMin": 0,
+     "deferEventsMax": 8,
+     "deferDecisions": 6,
+     "qualityMean": 0.9917821176470588,
+     "qualityMin": 0.6044,
+     "matchesWithAnyDeferral": 2,
+     "matchesWithDeferralAndLoss": null
+    },
+    "loss": {
+     "n": 3,
+     "deferEvents": 0,
+     "deferEventsMean": 0.0,
+     "deferEventsMedian": 0,
+     "deferEventsMin": 0,
+     "deferEventsMax": 0,
+     "deferDecisions": 0,
+     "qualityMean": 1.0,
+     "qualityMin": 1.0,
+     "matchesWithAnyDeferral": 0,
+     "matchesWithDeferralAndLoss": 0
+    },
+    "unknown": {
+     "n": 1,
+     "deferEvents": 127,
+     "deferEventsMean": 127.0,
+     "deferEventsMedian": 127,
+     "deferEventsMin": 127,
+     "deferEventsMax": 127,
+     "deferDecisions": 64,
+     "qualityMean": 0.2286493670886076,
+     "qualityMin": 0.0,
+     "matchesWithAnyDeferral": 1,
+     "matchesWithDeferralAndLoss": null
+    }
+   }
+  },
+  "observer": {
+   "n": 12,
+   "outcomes": {
+    "win": 2,
+    "loss": 7,
+    "unknown": 3
+   },
+   "decided": 2,
+   "decidedDen": 9,
+   "decidedPct": 22.22222222222222,
+   "decidedCi": [
+    6.322510711784671,
+    54.74110308930111
+   ],
+   "winsharePct": 16.666666666666668,
+   "winshareCi": [
+    4.696514218385378,
+    44.80308622529734
+   ],
+   "decisions": 471,
+   "deferEvents": 210,
+   "deferEventsLaterSameFamilyAccepted": 0,
+   "deferEventsWithLaterDecision": 202,
+   "deferEventsWithLaterDecisionAndLaterAccepted": 0,
+   "byFamily": {
+    "expand": {
+     "deferredEvents": 104,
+     "qualityBlocked": 88,
+     "reserveBlocked": 16,
+     "withLaterDecision": 99,
+     "laterSameFamilyAcceptedEvents": 0,
+     "laterSameFamilyAcceptedEventsAmongWithLaterDecision": 0,
+     "noLaterSameFamilyAcceptedEvents": 104,
+     "matchesWithAnyDeferral": 7,
+     "matchesWithLaterSameFamilyAccepted": 0,
+     "matchesWithDeferralAndNoLaterSameFamilyAccepted": 7
+    },
+    "produce": {
+     "deferredEvents": 106,
+     "qualityBlocked": 88,
+     "reserveBlocked": 18,
+     "withLaterDecision": 103,
+     "laterSameFamilyAcceptedEvents": 0,
+     "laterSameFamilyAcceptedEventsAmongWithLaterDecision": 0,
+     "noLaterSameFamilyAcceptedEvents": 106,
+     "matchesWithAnyDeferral": 5,
+     "matchesWithLaterSameFamilyAccepted": 0,
+     "matchesWithDeferralAndNoLaterSameFamilyAccepted": 5
+    }
+   },
+   "groupStats": {
+    "win": {
+     "n": 2,
+     "deferEvents": 4,
+     "deferEventsMean": 2.0,
+     "deferEventsMedian": 4,
+     "deferEventsMin": 0,
+     "deferEventsMax": 4,
+     "deferDecisions": 2,
+     "qualityMean": 0.9413,
+     "qualityMin": 0.0,
+     "matchesWithAnyDeferral": 1,
+     "matchesWithDeferralAndLoss": null
+    },
+    "loss": {
+     "n": 7,
+     "deferEvents": 164,
+     "deferEventsMean": 23.428571428571427,
+     "deferEventsMedian": 2,
+     "deferEventsMin": 0,
+     "deferEventsMax": 82,
+     "deferDecisions": 84,
+     "qualityMean": 0.8085532106782107,
+     "qualityMin": 0.0,
+     "matchesWithAnyDeferral": 4,
+     "matchesWithDeferralAndLoss": 4
+    },
+    "unknown": {
+     "n": 3,
+     "deferEvents": 42,
+     "deferEventsMean": 14.0,
+     "deferEventsMedian": 5,
+     "deferEventsMin": 0,
+     "deferEventsMax": 37,
+     "deferDecisions": 27,
+     "qualityMean": 0.948341735687868,
+     "qualityMin": 0.0,
+     "matchesWithAnyDeferral": 2,
+     "matchesWithDeferralAndLoss": null
+    }
+   }
+  }
+ },
+ "correlations": {
+  "active": {
+   "anyDeferralVsLoss": {
+    "winAnyDeferral": 15,
+    "winNoDeferral": 58,
+    "lossAnyDeferral": 15,
+    "lossNoDeferral": 11,
+    "fisherP": 0.0009106952604526562
+   },
+   "medianSplit": {
+    "median": 0,
+    "winHigh": 73,
+    "winLow": 0,
+    "lossHigh": 26,
+    "lossLow": 0,
+    "fisherP": 1.0
+   },
+   "deferralsWinsVsLosses": {
+    "winsMean": 1.8630136986301369,
+    "winsMedian": 0,
+    "lossesMean": 10.615384615384615,
+    "lossesMedian": 3,
+    "mannWhitneyP": 0.0011885983194423978
+   },
+   "qualityWinsVsLosses": {
+    "winsMean": 0.9713956515871414,
+    "winsMedian": 1.0,
+    "lossesMean": 0.8838110061601069,
+    "lossesMedian": 0.9874971428571427,
+    "mannWhitneyP": 0.00042435318372154127
+   },
+   "deferralsVsWin": {
+    "spearmanRho": -0.32794515841771954,
+    "spearmanP": 0.0009206537452054556,
+    "pointBiserialR": -0.3041924348105066,
+    "pointBiserialP": 0.0022050693356223455
+   },
+   "qualityVsWin": {
+    "spearmanRho": 0.35651761771526486,
+    "spearmanP": 0.00029229487390185763,
+    "pointBiserialR": 0.28125194206439935,
+    "pointBiserialP": 0.004801735880638329
+   }
+  },
+  "observer": {
+   "anyDeferralVsLoss": {
+    "winAnyDeferral": 12,
+    "winNoDeferral": 16,
+    "lossAnyDeferral": 12,
+    "lossNoDeferral": 18,
+    "fisherP": 1.0
+   },
+   "medianSplit": {
+    "median": 0,
+    "winHigh": 28,
+    "winLow": 0,
+    "lossHigh": 30,
+    "lossLow": 0,
+    "fisherP": 1.0
+   },
+   "deferralsWinsVsLosses": {
+    "winsMean": 4.357142857142857,
+    "winsMedian": 0,
+    "lossesMean": 4.566666666666666,
+    "lossesMedian": 0,
+    "mannWhitneyP": 0.6694289267070228
+   },
+   "qualityWinsVsLosses": {
+    "winsMean": 0.9716934197765045,
+    "winsMedian": 1.0,
+    "lossesMean": 0.9422714074673864,
+    "lossesMedian": 1.0,
+    "mannWhitneyP": 0.9375475657139596
+   },
+   "deferralsVsWin": {
+    "spearmanRho": 0.05770256343593676,
+    "spearmanP": 0.66701950015234,
+    "pointBiserialR": -0.01147508765481502,
+    "pointBiserialP": 0.9318702309435919
+   },
+   "qualityVsWin": {
+    "spearmanRho": 0.011531174801888098,
+    "spearmanP": 0.9315380253002423,
+    "pointBiserialR": 0.14557224158523274,
+    "pointBiserialP": 0.2755669289977409
+   }
+  }
+ },
+ "reportDeferredTotals": {
+  "active": {
+   "expansion": 243,
+   "production": 184
+  },
+  "observer": {
+   "expansion": 371,
+   "production": 263
+  }
+ }
+}

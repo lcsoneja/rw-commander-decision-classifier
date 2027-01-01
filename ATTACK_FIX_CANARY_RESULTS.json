@@ -1,0 +1,1332 @@
+{
+  "generatedAt": "2027-01-01T02:38:33Z",
+  "protocol": "six-cell orthogonal smoke (not a win-rate test)",
+  "seed": 20270001,
+  "ticks": 36000,
+  "tickInterval": 480,
+  "difficulty": 3,
+  "observeOnly": false,
+  "areaControlEnabled": true,
+  "recordReplay": true,
+  "workers": 1,
+  "workerModelNote": "The six cells were launched by run_orthogonal_smoke.py with --workers 1; no separate model worker was invoked because the smoke is a deterministic harness run, not a model-generation task.",
+  "totalElapsedSec": 221.65,
+  "allPassed": true,
+  "passed": 6,
+  "failed": 0,
+  "results": [
+    {
+      "cell": "cell1-baseline-0.1.0",
+      "purpose": "0.1.0 baseline reference; no adaptive layer exists",
+      "passed": true,
+      "failureReasons": [],
+      "jarLabel": "0.1.0",
+      "jarPath": "dist/rw-commander-0.1.0-fixed.jar",
+      "jarSha256": "d2b727d99ded5fdb2e013ee48c5f1e290bdbda08ea27b3ffa2937c825d280a14",
+      "modName": "no-mod",
+      "modId": null,
+      "modTitle": null,
+      "installedModTitle": null,
+      "expectedActiveMods": [
+        "Area Control",
+        "RW Commander Decision Classifier"
+      ],
+      "observedActiveMods": [
+        "Area Control",
+        "RW Commander Decision Classifier"
+      ],
+      "observedDisabledMods": [
+        "Mega Builders"
+      ],
+      "map": "[p2]Lake (2p).tmx",
+      "mapPath": "test-assets/bench-maps/[p2]Lake (2p).tmx",
+      "mapSha256": "79569dafcedc279b55c1e2c7076918569d83bde0746e6c5e93a4de87c5a2f63f",
+      "formation": "1v1",
+      "playerTeamCount": 2,
+      "targetTeam": 1,
+      "commandedTeams": [
+        1
+      ],
+      "opponentTeams": [
+        2
+      ],
+      "expectedAiTeams": [
+        1,
+        2
+      ],
+      "seed": 20270001,
+      "ticks": 36000,
+      "tickInterval": 480,
+      "difficulty": 3,
+      "observeOnly": false,
+      "areaControlEnabled": true,
+      "adaptiveProps": {},
+      "recordReplay": true,
+      "replay": {
+        "name": "cell1-baseline-0.1.0.replay",
+        "path": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell1-baseline-0.1.0/replays/cell1-baseline-0.1.0.replay",
+        "exists": true,
+        "bytes": 126815,
+        "startedLog": "cell1-baseline-0.1.0.replay",
+        "stoppedLog": "cell1-baseline-0.1.0.replay"
+      },
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/smoke-orthogonal-36k-attackfix-runs/cell1-baseline-0.1.0",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-Drwcommander.observeOnly=false",
+        "-Drwcommander.rng_seed=20270001",
+        "-Drwcommander.team1.rng_seed=20270001",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p2]Lake (2p).tmx",
+        "--ticks=36000",
+        "--record-replay=cell1-baseline-0.1.0.replay"
+      ],
+      "outputDir": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell1-baseline-0.1.0",
+      "stdoutPath": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell1-baseline-0.1.0/stdout.txt",
+      "stdoutBytes": 752326,
+      "startedAt": "2027-01-01T02:32:29Z",
+      "finishedAt": "2027-01-01T02:32:51Z",
+      "elapsedSec": 21.945,
+      "exitCode": 0,
+      "timedOut": false,
+      "outcome": "U",
+      "outcomeLabel": "undefined (not all opponent teams defeated / no terminal winner)",
+      "terminalTick": null,
+      "stoppedTick": 35998,
+      "defeatedTeams": [],
+      "noStartingUnitsTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "keptOnBuiltInAiTeams": [
+        1
+      ],
+      "multiTeamControllerTeams": null,
+      "decisions": 76,
+      "decisionsByJournal": {
+        "commander-t1-20270101-103230.jsonl": 76
+      },
+      "reportDecisions": 76,
+      "reportErrors": 0,
+      "reportFailedOrders": 0,
+      "reportsByFile": {
+        "report-t1-20270101-103230.txt": {
+          "decisions": 76,
+          "ordersSubmitted": 155,
+          "ordersFailed": 0,
+          "ordersVetoedSubmit": 0,
+          "layer1OrdersSubmitted": 44,
+          "layer1OrdersFailed": 0,
+          "errorCount": 0
+        }
+      },
+      "logErrorCount": 0,
+      "logErrorLines": [],
+      "classifierInitLines": [
+        "2027-01-01 10:32:30.567 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] init v0.1.0 targetTeam=1 uiOwner=true commandedTeams=1 teamStrategyShare=true tickInterval=480 observeOnly=false launchDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/smoke-orthogonal-36k-attackfix-runs/cell1-baseline-0.1.0"
+      ],
+      "classifierModelLines": [
+        "2027-01-01 10:32:31.736 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] architecture models: ready source=bundled-asset:assets/models/team_strategy.onnx,assets/models/individual_tactic.onnx teamIn=64 teamOut=5 individualIn=69 individualOut=7"
+      ],
+      "architectureModelStatuses": [
+        "ready source=bundled-asset:assets/models/team_strategy.onnx,assets/models/individual_tactic.onnx teamIn=64 teamOut=5 individualIn=69 individualOut=7"
+      ],
+      "adaptive": {
+        "records": 0,
+        "fallbackRecords": 0,
+        "summaries": 0,
+        "freeReasonCounts": {},
+        "byTeam": {},
+        "summaryByTeam": {}
+      },
+      "attack": {
+        "journals": 1,
+        "decisions": 76,
+        "attackFeasibleDecisions": 22,
+        "attackChosen": 1,
+        "zeroEnemyMobileDecisions": 10,
+        "minOwnToEnemyMobilePowerRatio": 0.3922,
+        "maxOwnToEnemyMobilePowerRatio": 1.9186,
+        "maxOwnCombatPower": 8250.0,
+        "maxVisibleEnemyMobilePower": 8200.0,
+        "maxVisibleEnemyStaticPower": 13900.0
+      }
+    },
+    {
+      "cell": "cell2-adaptive-disabled-rollback",
+      "purpose": "candidate jar with adaptiveEnabled=false is a strict no-op",
+      "passed": true,
+      "failureReasons": [],
+      "jarLabel": "adaptive",
+      "jarPath": "dist/rw-commander-adaptive.jar",
+      "jarSha256": "609652b6ffc4a9e0b88df00d0f3d3e8d0dc8bb5f474006821853ccb94bfd30c7",
+      "modName": "no-mod",
+      "modId": null,
+      "modTitle": null,
+      "installedModTitle": null,
+      "expectedActiveMods": [
+        "Area Control",
+        "RW Commander Decision Classifier"
+      ],
+      "observedActiveMods": [
+        "Area Control",
+        "RW Commander Decision Classifier"
+      ],
+      "observedDisabledMods": [
+        "Mega Builders"
+      ],
+      "map": "[p2]Lake (2p).tmx",
+      "mapPath": "test-assets/bench-maps/[p2]Lake (2p).tmx",
+      "mapSha256": "79569dafcedc279b55c1e2c7076918569d83bde0746e6c5e93a4de87c5a2f63f",
+      "formation": "1v1",
+      "playerTeamCount": 2,
+      "targetTeam": 1,
+      "commandedTeams": [
+        1
+      ],
+      "opponentTeams": [
+        2
+      ],
+      "expectedAiTeams": [
+        1,
+        2
+      ],
+      "seed": 20270001,
+      "ticks": 36000,
+      "tickInterval": 480,
+      "difficulty": 3,
+      "observeOnly": false,
+      "areaControlEnabled": true,
+      "adaptiveProps": {
+        "rwcommander.adaptiveEnabled": "false"
+      },
+      "recordReplay": true,
+      "replay": {
+        "name": "cell2-adaptive-disabled-rollback.replay",
+        "path": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell2-adaptive-disabled-rollback/replays/cell2-adaptive-disabled-rollback.replay",
+        "exists": true,
+        "bytes": 121460,
+        "startedLog": "cell2-adaptive-disabled-rollback.replay",
+        "stoppedLog": "cell2-adaptive-disabled-rollback.replay"
+      },
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/smoke-orthogonal-36k-attackfix-runs/cell2-adaptive-disabled-rollback",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-Drwcommander.observeOnly=false",
+        "-Drwcommander.rng_seed=20270001",
+        "-Drwcommander.team1.rng_seed=20270001",
+        "-Drwcommander.adaptiveEnabled=false",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p2]Lake (2p).tmx",
+        "--ticks=36000",
+        "--record-replay=cell2-adaptive-disabled-rollback.replay"
+      ],
+      "outputDir": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell2-adaptive-disabled-rollback",
+      "stdoutPath": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell2-adaptive-disabled-rollback/stdout.txt",
+      "stdoutBytes": 753897,
+      "startedAt": "2027-01-01T02:32:51Z",
+      "finishedAt": "2027-01-01T02:33:23Z",
+      "elapsedSec": 31.544,
+      "exitCode": 0,
+      "timedOut": false,
+      "outcome": "U",
+      "outcomeLabel": "undefined (not all opponent teams defeated / no terminal winner)",
+      "terminalTick": null,
+      "stoppedTick": 35999,
+      "defeatedTeams": [],
+      "noStartingUnitsTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "keptOnBuiltInAiTeams": [
+        1
+      ],
+      "multiTeamControllerTeams": null,
+      "decisions": 79,
+      "decisionsByJournal": {
+        "commander-t1-20270101-103253.jsonl": 79
+      },
+      "reportDecisions": 79,
+      "reportErrors": 0,
+      "reportFailedOrders": 0,
+      "reportsByFile": {
+        "report-t1-20270101-103253.txt": {
+          "decisions": 79,
+          "ordersSubmitted": 168,
+          "ordersFailed": 0,
+          "ordersVetoedSubmit": 0,
+          "layer1OrdersSubmitted": 50,
+          "layer1OrdersFailed": 0,
+          "errorCount": 0
+        }
+      },
+      "logErrorCount": 0,
+      "logErrorLines": [],
+      "classifierInitLines": [
+        "2027-01-01 10:32:53.155 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] init v0.1.0 targetTeam=1 uiOwner=true commandedTeams=1 teamStrategyShare=true tickInterval=480 observeOnly=false launchDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/smoke-orthogonal-36k-attackfix-runs/cell2-adaptive-disabled-rollback"
+      ],
+      "classifierModelLines": [
+        "2027-01-01 10:32:54.387 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] architecture models: ready source=bundled-asset:assets/models/team_strategy.onnx,assets/models/individual_tactic.onnx teamIn=64 teamOut=5 individualIn=69 individualOut=7"
+      ],
+      "architectureModelStatuses": [
+        "ready source=bundled-asset:assets/models/team_strategy.onnx,assets/models/individual_tactic.onnx teamIn=64 teamOut=5 individualIn=69 individualOut=7"
+      ],
+      "adaptive": {
+        "records": 0,
+        "fallbackRecords": 0,
+        "summaries": 0,
+        "freeReasonCounts": {},
+        "byTeam": {},
+        "summaryByTeam": {}
+      },
+      "attack": {
+        "journals": 1,
+        "decisions": 79,
+        "attackFeasibleDecisions": 31,
+        "attackChosen": 1,
+        "zeroEnemyMobileDecisions": 8,
+        "minOwnToEnemyMobilePowerRatio": 0.1759,
+        "maxOwnToEnemyMobilePowerRatio": 1.2422,
+        "maxOwnCombatPower": 8200.0,
+        "maxVisibleEnemyMobilePower": 7800.0,
+        "maxVisibleEnemyStaticPower": 19300.0
+      }
+    },
+    {
+      "cell": "cell3-adaptive-enabled-1v1",
+      "purpose": "adaptive enabled single commander: free decisions, reward, updates, summary",
+      "passed": true,
+      "failureReasons": [],
+      "jarLabel": "adaptive",
+      "jarPath": "dist/rw-commander-adaptive.jar",
+      "jarSha256": "609652b6ffc4a9e0b88df00d0f3d3e8d0dc8bb5f474006821853ccb94bfd30c7",
+      "modName": "no-mod",
+      "modId": null,
+      "modTitle": null,
+      "installedModTitle": null,
+      "expectedActiveMods": [
+        "Area Control",
+        "RW Commander Decision Classifier"
+      ],
+      "observedActiveMods": [
+        "Area Control",
+        "RW Commander Decision Classifier"
+      ],
+      "observedDisabledMods": [
+        "Mega Builders"
+      ],
+      "map": "[p2]Lake (2p).tmx",
+      "mapPath": "test-assets/bench-maps/[p2]Lake (2p).tmx",
+      "mapSha256": "79569dafcedc279b55c1e2c7076918569d83bde0746e6c5e93a4de87c5a2f63f",
+      "formation": "1v1",
+      "playerTeamCount": 2,
+      "targetTeam": 1,
+      "commandedTeams": [
+        1
+      ],
+      "opponentTeams": [
+        2
+      ],
+      "expectedAiTeams": [
+        1,
+        2
+      ],
+      "seed": 20270001,
+      "ticks": 36000,
+      "tickInterval": 480,
+      "difficulty": 3,
+      "observeOnly": false,
+      "areaControlEnabled": true,
+      "adaptiveProps": {},
+      "recordReplay": true,
+      "replay": {
+        "name": "cell3-adaptive-enabled-1v1.replay",
+        "path": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell3-adaptive-enabled-1v1/replays/cell3-adaptive-enabled-1v1.replay",
+        "exists": true,
+        "bytes": 118457,
+        "startedLog": "cell3-adaptive-enabled-1v1.replay",
+        "stoppedLog": "cell3-adaptive-enabled-1v1.replay"
+      },
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/smoke-orthogonal-36k-attackfix-runs/cell3-adaptive-enabled-1v1",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-Drwcommander.observeOnly=false",
+        "-Drwcommander.rng_seed=20270001",
+        "-Drwcommander.team1.rng_seed=20270001",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p2]Lake (2p).tmx",
+        "--ticks=36000",
+        "--record-replay=cell3-adaptive-enabled-1v1.replay"
+      ],
+      "outputDir": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell3-adaptive-enabled-1v1",
+      "stdoutPath": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell3-adaptive-enabled-1v1/stdout.txt",
+      "stdoutBytes": 723597,
+      "startedAt": "2027-01-01T02:33:23Z",
+      "finishedAt": "2027-01-01T02:33:54Z",
+      "elapsedSec": 30.961,
+      "exitCode": 0,
+      "timedOut": false,
+      "outcome": "U",
+      "outcomeLabel": "undefined (not all opponent teams defeated / no terminal winner)",
+      "terminalTick": null,
+      "stoppedTick": 35999,
+      "defeatedTeams": [],
+      "noStartingUnitsTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "keptOnBuiltInAiTeams": [
+        1
+      ],
+      "multiTeamControllerTeams": null,
+      "decisions": 81,
+      "decisionsByJournal": {
+        "commander-t1-20270101-103325.jsonl": 81
+      },
+      "reportDecisions": 81,
+      "reportErrors": 0,
+      "reportFailedOrders": 0,
+      "reportsByFile": {
+        "report-t1-20270101-103325.txt": {
+          "decisions": 81,
+          "ordersSubmitted": 151,
+          "ordersFailed": 0,
+          "ordersVetoedSubmit": 0,
+          "layer1OrdersSubmitted": 40,
+          "layer1OrdersFailed": 0,
+          "errorCount": 0
+        }
+      },
+      "logErrorCount": 0,
+      "logErrorLines": [],
+      "classifierInitLines": [
+        "2027-01-01 10:33:25.063 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] init v0.1.0 targetTeam=1 uiOwner=true commandedTeams=1 teamStrategyShare=true tickInterval=480 observeOnly=false launchDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/smoke-orthogonal-36k-attackfix-runs/cell3-adaptive-enabled-1v1"
+      ],
+      "classifierModelLines": [
+        "2027-01-01 10:33:26.028 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] architecture models: ready source=bundled-asset:assets/models/team_strategy.onnx,assets/models/individual_tactic.onnx teamIn=64 teamOut=5 individualIn=69 individualOut=7"
+      ],
+      "architectureModelStatuses": [
+        "ready source=bundled-asset:assets/models/team_strategy.onnx,assets/models/individual_tactic.onnx teamIn=64 teamOut=5 individualIn=69 individualOut=7"
+      ],
+      "adaptive": {
+        "records": 75,
+        "fallbackRecords": 0,
+        "summaries": 1,
+        "freeReasonCounts": {
+          "free": 75
+        },
+        "byTeam": {
+          "1": {
+            "records": 75,
+            "free": 75,
+            "forced": 0,
+            "rewardApplied": 74,
+            "maxUpdates": 74,
+            "fallbacks": 0,
+            "freeReasons": {
+              "free": 75
+            },
+            "sharedFollowerWithUpdates": 0,
+            "sharedFollowerWithRewardApplied": 0
+          }
+        },
+        "summaryByTeam": {
+          "1": {
+            "team": 1,
+            "outcome": "unknown",
+            "algorithm": "thompson",
+            "decideCalls": 75,
+            "freeDecisions": 75,
+            "forcedDecisions": 0,
+            "updates": 75,
+            "fallbacks": 0,
+            "skipEmergency": 0,
+            "skipPivot": 0,
+            "skipFollower": 0,
+            "skipDisabled": 0,
+            "disabledForMatch": false,
+            "disabledReason": "",
+            "cumulativeReward": 0.54,
+            "meanReward": 0.0072,
+            "terminalRewardApplied": true,
+            "terminalBonus": 0.0,
+            "n": [
+              40,
+              16,
+              0,
+              0,
+              19
+            ],
+            "mean": [
+              0.001,
+              0.0,
+              0.0,
+              0.0,
+              0.0237
+            ]
+          }
+        }
+      },
+      "attack": {
+        "journals": 1,
+        "decisions": 81,
+        "attackFeasibleDecisions": 23,
+        "attackChosen": 9,
+        "zeroEnemyMobileDecisions": 9,
+        "minOwnToEnemyMobilePowerRatio": 0.3303,
+        "maxOwnToEnemyMobilePowerRatio": 0.9783,
+        "maxOwnCombatPower": 8150.0,
+        "maxVisibleEnemyMobilePower": 12000.0,
+        "maxVisibleEnemyStaticPower": 19200.0
+      }
+    },
+    {
+      "cell": "cell4-adaptive-2v2-follower",
+      "purpose": "2v2 team share: leader adapts, follower logs shared_follower without updates",
+      "passed": true,
+      "failureReasons": [],
+      "jarLabel": "adaptive",
+      "jarPath": "dist/rw-commander-adaptive.jar",
+      "jarSha256": "609652b6ffc4a9e0b88df00d0f3d3e8d0dc8bb5f474006821853ccb94bfd30c7",
+      "modName": "no-mod",
+      "modId": null,
+      "modTitle": null,
+      "installedModTitle": null,
+      "expectedActiveMods": [
+        "Area Control",
+        "RW Commander Decision Classifier"
+      ],
+      "observedActiveMods": [
+        "Area Control",
+        "RW Commander Decision Classifier"
+      ],
+      "observedDisabledMods": [
+        "Mega Builders"
+      ],
+      "map": "[p4]Islands (4p).tmx",
+      "mapPath": "test-assets/bench-maps/[p4]Islands (4p).tmx",
+      "mapSha256": "596cec11ec5a30f5816dacf326eaa1190b3be19a75f9885a6de74181c84cf765",
+      "formation": "2v2",
+      "playerTeamCount": 4,
+      "targetTeam": 1,
+      "commandedTeams": [
+        1,
+        3
+      ],
+      "opponentTeams": [
+        2,
+        4
+      ],
+      "expectedAiTeams": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "seed": 20270001,
+      "ticks": 36000,
+      "tickInterval": 480,
+      "difficulty": 3,
+      "observeOnly": false,
+      "areaControlEnabled": true,
+      "adaptiveProps": {},
+      "recordReplay": true,
+      "replay": {
+        "name": "cell4-adaptive-2v2-follower.replay",
+        "path": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell4-adaptive-2v2-follower/replays/cell4-adaptive-2v2-follower.replay",
+        "exists": true,
+        "bytes": 180501,
+        "startedLog": "cell4-adaptive-2v2-follower.replay",
+        "stoppedLog": "cell4-adaptive-2v2-follower.replay"
+      },
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/smoke-orthogonal-36k-attackfix-runs/cell4-adaptive-2v2-follower",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1,3",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-Drwcommander.observeOnly=false",
+        "-Drwcommander.rng_seed=20270001",
+        "-Drwcommander.team1.rng_seed=20270001",
+        "-Drwcommander.team3.rng_seed=20270001",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p4]Islands (4p).tmx",
+        "--ticks=36000",
+        "--record-replay=cell4-adaptive-2v2-follower.replay"
+      ],
+      "outputDir": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell4-adaptive-2v2-follower",
+      "stdoutPath": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell4-adaptive-2v2-follower/stdout.txt",
+      "stdoutBytes": 931679,
+      "startedAt": "2027-01-01T02:33:54Z",
+      "finishedAt": "2027-01-01T02:34:29Z",
+      "elapsedSec": 34.304,
+      "exitCode": 0,
+      "timedOut": false,
+      "outcome": "U",
+      "outcomeLabel": "undefined (not all opponent teams defeated / no terminal winner)",
+      "terminalTick": null,
+      "stoppedTick": 35999,
+      "defeatedTeams": [],
+      "noStartingUnitsTeams": [
+        "A",
+        "F",
+        "G",
+        "H"
+      ],
+      "keptOnBuiltInAiTeams": [
+        1,
+        3
+      ],
+      "multiTeamControllerTeams": [
+        1,
+        3
+      ],
+      "decisions": 153,
+      "decisionsByJournal": {
+        "commander-t1-20270101-103356.jsonl": 77,
+        "commander-t3-20270101-103357.jsonl": 76
+      },
+      "reportDecisions": 153,
+      "reportErrors": 0,
+      "reportFailedOrders": 0,
+      "reportsByFile": {
+        "report-t1-20270101-103356.txt": {
+          "decisions": 77,
+          "ordersSubmitted": 153,
+          "ordersFailed": 0,
+          "ordersVetoedSubmit": 0,
+          "layer1OrdersSubmitted": 33,
+          "layer1OrdersFailed": 0,
+          "errorCount": 0
+        },
+        "report-t3-20270101-103357.txt": {
+          "decisions": 76,
+          "ordersSubmitted": 165,
+          "ordersFailed": 0,
+          "ordersVetoedSubmit": 0,
+          "layer1OrdersSubmitted": 40,
+          "layer1OrdersFailed": 0,
+          "errorCount": 0
+        }
+      },
+      "logErrorCount": 0,
+      "logErrorLines": [],
+      "classifierInitLines": [
+        "2027-01-01 10:33:56.221 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] init v0.1.0 targetTeam=1 uiOwner=true commandedTeams=1,3 teamStrategyShare=true tickInterval=480 observeOnly=false launchDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/smoke-orthogonal-36k-attackfix-runs/cell4-adaptive-2v2-follower",
+        "2027-01-01 10:33:57.305 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] init v0.1.0 targetTeam=3 uiOwner=false commandedTeams=1,3 teamStrategyShare=true tickInterval=480 observeOnly=false launchDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/smoke-orthogonal-36k-attackfix-runs/cell4-adaptive-2v2-follower"
+      ],
+      "classifierModelLines": [
+        "2027-01-01 10:33:57.283 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] architecture models: ready source=bundled-asset:assets/models/team_strategy.onnx,assets/models/individual_tactic.onnx teamIn=64 teamOut=5 individualIn=69 individualOut=7",
+        "2027-01-01 10:33:57.312 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] architecture models: ready source=bundled-asset:assets/models/team_strategy.onnx,assets/models/individual_tactic.onnx teamIn=64 teamOut=5 individualIn=69 individualOut=7"
+      ],
+      "architectureModelStatuses": [
+        "ready source=bundled-asset:assets/models/team_strategy.onnx,assets/models/individual_tactic.onnx teamIn=64 teamOut=5 individualIn=69 individualOut=7"
+      ],
+      "adaptive": {
+        "records": 150,
+        "fallbackRecords": 0,
+        "summaries": 2,
+        "freeReasonCounts": {
+          "free": 74,
+          "catastrophic_pivot_override": 1,
+          "shared_follower": 75
+        },
+        "byTeam": {
+          "1": {
+            "records": 75,
+            "free": 74,
+            "forced": 1,
+            "rewardApplied": 73,
+            "maxUpdates": 73,
+            "fallbacks": 0,
+            "freeReasons": {
+              "free": 74,
+              "catastrophic_pivot_override": 1
+            },
+            "sharedFollowerWithUpdates": 0,
+            "sharedFollowerWithRewardApplied": 0
+          },
+          "3": {
+            "records": 75,
+            "free": 0,
+            "forced": 75,
+            "rewardApplied": 0,
+            "maxUpdates": 0,
+            "fallbacks": 0,
+            "freeReasons": {
+              "shared_follower": 75
+            },
+            "sharedFollowerWithUpdates": 0,
+            "sharedFollowerWithRewardApplied": 0
+          }
+        },
+        "summaryByTeam": {
+          "1": {
+            "team": 1,
+            "outcome": "unknown",
+            "algorithm": "thompson",
+            "decideCalls": 75,
+            "freeDecisions": 74,
+            "forcedDecisions": 1,
+            "updates": 74,
+            "fallbacks": 0,
+            "skipEmergency": 0,
+            "skipPivot": 1,
+            "skipFollower": 0,
+            "skipDisabled": 0,
+            "disabledForMatch": false,
+            "disabledReason": "",
+            "cumulativeReward": 0.5,
+            "meanReward": 0.0068,
+            "terminalRewardApplied": true,
+            "terminalBonus": 0.0,
+            "n": [
+              26,
+              2,
+              0,
+              0,
+              46
+            ],
+            "mean": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0079
+            ]
+          },
+          "3": {
+            "team": 3,
+            "outcome": "unknown",
+            "algorithm": "thompson",
+            "decideCalls": 75,
+            "freeDecisions": 0,
+            "forcedDecisions": 75,
+            "updates": 0,
+            "fallbacks": 0,
+            "skipEmergency": 0,
+            "skipPivot": 0,
+            "skipFollower": 75,
+            "skipDisabled": 0,
+            "disabledForMatch": false,
+            "disabledReason": "",
+            "cumulativeReward": 0.0,
+            "meanReward": 0.0,
+            "terminalRewardApplied": false,
+            "terminalBonus": 0.0,
+            "n": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "attack": {
+        "journals": 2,
+        "decisions": 153,
+        "attackFeasibleDecisions": 0,
+        "attackChosen": 0,
+        "zeroEnemyMobileDecisions": 14,
+        "minOwnToEnemyMobilePowerRatio": 0.0,
+        "maxOwnToEnemyMobilePowerRatio": 0.6905,
+        "maxOwnCombatPower": 9100.0,
+        "maxVisibleEnemyMobilePower": 18450.0,
+        "maxVisibleEnemyStaticPower": 24200.0
+      }
+    },
+    {
+      "cell": "cell5-adaptive-ek-1v1",
+      "purpose": "external mod EK compatibility with adaptive layer",
+      "passed": true,
+      "failureReasons": [],
+      "jarLabel": "adaptive",
+      "jarPath": "dist/rw-commander-adaptive.jar",
+      "jarSha256": "609652b6ffc4a9e0b88df00d0f3d3e8d0dc8bb5f474006821853ccb94bfd30c7",
+      "modName": "EK",
+      "modId": "2749712324",
+      "modTitle": "EK_Definitive_Edition_2026h59",
+      "installedModTitle": "EK_Definitive_Edition_2026h59",
+      "expectedActiveMods": [
+        "Area Control",
+        "RW Commander Decision Classifier",
+        "EK_Definitive_Edition_2026h59"
+      ],
+      "observedActiveMods": [
+        "Area Control",
+        "EK_Definitive_Edition_2026h59",
+        "RW Commander Decision Classifier"
+      ],
+      "observedDisabledMods": [
+        "Mega Builders"
+      ],
+      "map": "[p2]Volcano Duel (2p).tmx",
+      "mapPath": "test-assets/bench-maps/[p2]Volcano Duel (2p).tmx",
+      "mapSha256": "225ba263fe1cdaea381d26797c93535f185f6437db8aad921486ba2a46448526",
+      "formation": "1v1",
+      "playerTeamCount": 2,
+      "targetTeam": 1,
+      "commandedTeams": [
+        1
+      ],
+      "opponentTeams": [
+        2
+      ],
+      "expectedAiTeams": [
+        1,
+        2
+      ],
+      "seed": 20270001,
+      "ticks": 36000,
+      "tickInterval": 480,
+      "difficulty": 3,
+      "observeOnly": false,
+      "areaControlEnabled": true,
+      "adaptiveProps": {},
+      "recordReplay": true,
+      "replay": {
+        "name": "cell5-adaptive-ek-1v1.replay",
+        "path": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell5-adaptive-ek-1v1/replays/cell5-adaptive-ek-1v1.replay",
+        "exists": true,
+        "bytes": 118357,
+        "startedLog": "cell5-adaptive-ek-1v1.replay",
+        "stoppedLog": "cell5-adaptive-ek-1v1.replay"
+      },
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/smoke-orthogonal-36k-attackfix-runs/cell5-adaptive-ek-1v1",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-Drwcommander.observeOnly=false",
+        "-Drwcommander.rng_seed=20270001",
+        "-Drwcommander.team1.rng_seed=20270001",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p2]Volcano Duel (2p).tmx",
+        "--ticks=36000",
+        "--record-replay=cell5-adaptive-ek-1v1.replay"
+      ],
+      "outputDir": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell5-adaptive-ek-1v1",
+      "stdoutPath": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell5-adaptive-ek-1v1/stdout.txt",
+      "stdoutBytes": 696794,
+      "startedAt": "2027-01-01T02:34:32Z",
+      "finishedAt": "2027-01-01T02:35:10Z",
+      "elapsedSec": 37.961,
+      "exitCode": 0,
+      "timedOut": false,
+      "outcome": "U",
+      "outcomeLabel": "undefined (not all opponent teams defeated / no terminal winner)",
+      "terminalTick": null,
+      "stoppedTick": 35999,
+      "defeatedTeams": [],
+      "noStartingUnitsTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "keptOnBuiltInAiTeams": [
+        1
+      ],
+      "multiTeamControllerTeams": null,
+      "decisions": 83,
+      "decisionsByJournal": {
+        "commander-t1-20270101-103433.jsonl": 83
+      },
+      "reportDecisions": 83,
+      "reportErrors": 0,
+      "reportFailedOrders": 0,
+      "reportsByFile": {
+        "report-t1-20270101-103433.txt": {
+          "decisions": 83,
+          "ordersSubmitted": 154,
+          "ordersFailed": 0,
+          "ordersVetoedSubmit": 0,
+          "layer1OrdersSubmitted": 42,
+          "layer1OrdersFailed": 0,
+          "errorCount": 0
+        }
+      },
+      "logErrorCount": 0,
+      "logErrorLines": [],
+      "classifierInitLines": [
+        "2027-01-01 10:34:33.808 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] init v0.1.0 targetTeam=1 uiOwner=true commandedTeams=1 teamStrategyShare=true tickInterval=480 observeOnly=false launchDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/smoke-orthogonal-36k-attackfix-runs/cell5-adaptive-ek-1v1"
+      ],
+      "classifierModelLines": [
+        "2027-01-01 10:34:35.284 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] architecture models: ready source=bundled-asset:assets/models/team_strategy.onnx,assets/models/individual_tactic.onnx teamIn=64 teamOut=5 individualIn=69 individualOut=7"
+      ],
+      "architectureModelStatuses": [
+        "ready source=bundled-asset:assets/models/team_strategy.onnx,assets/models/individual_tactic.onnx teamIn=64 teamOut=5 individualIn=69 individualOut=7"
+      ],
+      "adaptive": {
+        "records": 75,
+        "fallbackRecords": 0,
+        "summaries": 1,
+        "freeReasonCounts": {
+          "free": 75
+        },
+        "byTeam": {
+          "1": {
+            "records": 75,
+            "free": 75,
+            "forced": 0,
+            "rewardApplied": 74,
+            "maxUpdates": 74,
+            "fallbacks": 0,
+            "freeReasons": {
+              "free": 75
+            },
+            "sharedFollowerWithUpdates": 0,
+            "sharedFollowerWithRewardApplied": 0
+          }
+        },
+        "summaryByTeam": {
+          "1": {
+            "team": 1,
+            "outcome": "unknown",
+            "algorithm": "thompson",
+            "decideCalls": 75,
+            "freeDecisions": 75,
+            "forcedDecisions": 0,
+            "updates": 75,
+            "fallbacks": 0,
+            "skipEmergency": 0,
+            "skipPivot": 0,
+            "skipFollower": 0,
+            "skipDisabled": 0,
+            "disabledForMatch": false,
+            "disabledReason": "",
+            "cumulativeReward": 0.54,
+            "meanReward": 0.0072,
+            "terminalRewardApplied": true,
+            "terminalBonus": 0.0,
+            "n": [
+              8,
+              18,
+              30,
+              0,
+              19
+            ],
+            "mean": [
+              0.0024,
+              0.024,
+              -0.0129,
+              0.0,
+              0.0243
+            ]
+          }
+        }
+      },
+      "attack": {
+        "journals": 1,
+        "decisions": 83,
+        "attackFeasibleDecisions": 21,
+        "attackChosen": 1,
+        "zeroEnemyMobileDecisions": 7,
+        "minOwnToEnemyMobilePowerRatio": 0.0,
+        "maxOwnToEnemyMobilePowerRatio": 1.3478,
+        "maxOwnCombatPower": 8250.0,
+        "maxVisibleEnemyMobilePower": 10200.0,
+        "maxVisibleEnemyStaticPower": 22500.0
+      }
+    },
+    {
+      "cell": "cell6-adaptive-ron2-3v3",
+      "purpose": "RoN2 mod and 3v3 team share: three commanded teams, leader/followers",
+      "passed": true,
+      "failureReasons": [],
+      "jarLabel": "adaptive",
+      "jarPath": "dist/rw-commander-adaptive.jar",
+      "jarSha256": "609652b6ffc4a9e0b88df00d0f3d3e8d0dc8bb5f474006821853ccb94bfd30c7",
+      "modName": "RoN2",
+      "modId": "3752653849",
+      "modTitle": "Pride of Nations 2",
+      "installedModTitle": "Pride of Nations 2",
+      "expectedActiveMods": [
+        "Area Control",
+        "RW Commander Decision Classifier",
+        "Pride of Nations 2"
+      ],
+      "observedActiveMods": [
+        "Area Control",
+        "Pride of Nations 2",
+        "RW Commander Decision Classifier"
+      ],
+      "observedDisabledMods": [
+        "Mega Builders"
+      ],
+      "map": "[p6]Crossing (6p).tmx",
+      "mapPath": "test-assets/bench-maps/[p6]Crossing (6p).tmx",
+      "mapSha256": "a6976792212531fa3e8237e56e377a2996cda486c42e6a938c0bd0c923464d83",
+      "formation": "3v3",
+      "playerTeamCount": 6,
+      "targetTeam": 1,
+      "commandedTeams": [
+        1,
+        3,
+        5
+      ],
+      "opponentTeams": [
+        2,
+        4,
+        6
+      ],
+      "expectedAiTeams": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "seed": 20270001,
+      "ticks": 36000,
+      "tickInterval": 480,
+      "difficulty": 3,
+      "observeOnly": false,
+      "areaControlEnabled": true,
+      "adaptiveProps": {},
+      "recordReplay": true,
+      "replay": {
+        "name": "cell6-adaptive-ron2-3v3.replay",
+        "path": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell6-adaptive-ron2-3v3/replays/cell6-adaptive-ron2-3v3.replay",
+        "exists": true,
+        "bytes": 568144,
+        "startedLog": "cell6-adaptive-ron2-3v3.replay",
+        "stoppedLog": "cell6-adaptive-ron2-3v3.replay"
+      },
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/smoke-orthogonal-36k-attackfix-runs/cell6-adaptive-ron2-3v3",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.commandedTeams=1,3,5",
+        "-Drwcommander.teamStrategyShare=true",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-Drwcommander.observeOnly=false",
+        "-Drwcommander.rng_seed=20270001",
+        "-Drwcommander.team1.rng_seed=20270001",
+        "-Drwcommander.team3.rng_seed=20270001",
+        "-Drwcommander.team5.rng_seed=20270001",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=bench-maps/[p6]Crossing (6p).tmx",
+        "--ticks=36000",
+        "--record-replay=cell6-adaptive-ron2-3v3.replay"
+      ],
+      "outputDir": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell6-adaptive-ron2-3v3",
+      "stdoutPath": "dev-tests/smoke-orthogonal-36k-attackfix-runs/cell6-adaptive-ron2-3v3/stdout.txt",
+      "stdoutBytes": 1433856,
+      "startedAt": "2027-01-01T02:35:11Z",
+      "finishedAt": "2027-01-01T02:36:10Z",
+      "elapsedSec": 59.418,
+      "exitCode": 0,
+      "timedOut": false,
+      "outcome": "U",
+      "outcomeLabel": "undefined (not all opponent teams defeated / no terminal winner)",
+      "terminalTick": null,
+      "stoppedTick": 35979,
+      "defeatedTeams": [],
+      "noStartingUnitsTeams": [
+        "A",
+        "H"
+      ],
+      "keptOnBuiltInAiTeams": [
+        1,
+        3,
+        5
+      ],
+      "multiTeamControllerTeams": [
+        1,
+        3,
+        5
+      ],
+      "decisions": 226,
+      "decisionsByJournal": {
+        "commander-t1-20270101-103512.jsonl": 75,
+        "commander-t3-20270101-103512.jsonl": 76,
+        "commander-t5-20270101-103512.jsonl": 75
+      },
+      "reportDecisions": 226,
+      "reportErrors": 0,
+      "reportFailedOrders": 0,
+      "reportsByFile": {
+        "report-t1-20270101-103512.txt": {
+          "decisions": 75,
+          "ordersSubmitted": 204,
+          "ordersFailed": 0,
+          "ordersVetoedSubmit": 0,
+          "layer1OrdersSubmitted": 70,
+          "layer1OrdersFailed": 0,
+          "errorCount": 0
+        },
+        "report-t3-20270101-103512.txt": {
+          "decisions": 76,
+          "ordersSubmitted": 194,
+          "ordersFailed": 0,
+          "ordersVetoedSubmit": 0,
+          "layer1OrdersSubmitted": 75,
+          "layer1OrdersFailed": 0,
+          "errorCount": 0
+        },
+        "report-t5-20270101-103512.txt": {
+          "decisions": 75,
+          "ordersSubmitted": 183,
+          "ordersFailed": 0,
+          "ordersVetoedSubmit": 0,
+          "layer1OrdersSubmitted": 75,
+          "layer1OrdersFailed": 0,
+          "errorCount": 0
+        }
+      },
+      "logErrorCount": 0,
+      "logErrorLines": [],
+      "classifierInitLines": [
+        "2027-01-01 10:35:12.449 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] init v0.1.0 targetTeam=1 uiOwner=true commandedTeams=1,3,5 teamStrategyShare=true tickInterval=480 observeOnly=false launchDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/smoke-orthogonal-36k-attackfix-runs/cell6-adaptive-ron2-3v3",
+        "2027-01-01 10:35:12.835 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] init v0.1.0 targetTeam=3 uiOwner=false commandedTeams=1,3,5 teamStrategyShare=true tickInterval=480 observeOnly=false launchDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/smoke-orthogonal-36k-attackfix-runs/cell6-adaptive-ron2-3v3",
+        "2027-01-01 10:35:12.844 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] init v0.1.0 targetTeam=5 uiOwner=false commandedTeams=1,3,5 teamStrategyShare=true tickInterval=480 observeOnly=false launchDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/smoke-orthogonal-36k-attackfix-runs/cell6-adaptive-ron2-3v3"
+      ],
+      "classifierModelLines": [
+        "2027-01-01 10:35:12.819 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] architecture models: ready source=bundled-asset:assets/models/team_strategy.onnx,assets/models/individual_tactic.onnx teamIn=64 teamOut=5 individualIn=69 individualOut=7",
+        "2027-01-01 10:35:12.842 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] architecture models: ready source=bundled-asset:assets/models/team_strategy.onnx,assets/models/individual_tactic.onnx teamIn=64 teamOut=5 individualIn=69 individualOut=7",
+        "2027-01-01 10:35:12.850 [main] INFO  JVM_MOD:RW Commander Decision Classifier - [RWCommander] architecture models: ready source=bundled-asset:assets/models/team_strategy.onnx,assets/models/individual_tactic.onnx teamIn=64 teamOut=5 individualIn=69 individualOut=7"
+      ],
+      "architectureModelStatuses": [
+        "ready source=bundled-asset:assets/models/team_strategy.onnx,assets/models/individual_tactic.onnx teamIn=64 teamOut=5 individualIn=69 individualOut=7"
+      ],
+      "adaptive": {
+        "records": 225,
+        "fallbackRecords": 0,
+        "summaries": 3,
+        "freeReasonCounts": {
+          "free": 75,
+          "shared_follower": 141,
+          "catastrophic_pivot_override": 9
+        },
+        "byTeam": {
+          "1": {
+            "records": 75,
+            "free": 75,
+            "forced": 0,
+            "rewardApplied": 74,
+            "maxUpdates": 74,
+            "fallbacks": 0,
+            "freeReasons": {
+              "free": 75
+            },
+            "sharedFollowerWithUpdates": 0,
+            "sharedFollowerWithRewardApplied": 0
+          },
+          "3": {
+            "records": 75,
+            "free": 0,
+            "forced": 75,
+            "rewardApplied": 0,
+            "maxUpdates": 0,
+            "fallbacks": 0,
+            "freeReasons": {
+              "shared_follower": 66,
+              "catastrophic_pivot_override": 9
+            },
+            "sharedFollowerWithUpdates": 0,
+            "sharedFollowerWithRewardApplied": 0
+          },
+          "5": {
+            "records": 75,
+            "free": 0,
+            "forced": 75,
+            "rewardApplied": 0,
+            "maxUpdates": 0,
+            "fallbacks": 0,
+            "freeReasons": {
+              "shared_follower": 75
+            },
+            "sharedFollowerWithUpdates": 0,
+            "sharedFollowerWithRewardApplied": 0
+          }
+        },
+        "summaryByTeam": {
+          "1": {
+            "team": 1,
+            "outcome": "unknown",
+            "algorithm": "thompson",
+            "decideCalls": 75,
+            "freeDecisions": 75,
+            "forcedDecisions": 0,
+            "updates": 75,
+            "fallbacks": 0,
+            "skipEmergency": 0,
+            "skipPivot": 0,
+            "skipFollower": 0,
+            "skipDisabled": 0,
+            "disabledForMatch": false,
+            "disabledReason": "",
+            "cumulativeReward": 0.09,
+            "meanReward": 0.0012,
+            "terminalRewardApplied": true,
+            "terminalBonus": 0.0,
+            "n": [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": [
+              0.0008,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "3": {
+            "team": 3,
+            "outcome": "unknown",
+            "algorithm": "thompson",
+            "decideCalls": 75,
+            "freeDecisions": 0,
+            "forcedDecisions": 75,
+            "updates": 0,
+            "fallbacks": 0,
+            "skipEmergency": 0,
+            "skipPivot": 9,
+            "skipFollower": 66,
+            "skipDisabled": 0,
+            "disabledForMatch": false,
+            "disabledReason": "",
+            "cumulativeReward": 0.0,
+            "meanReward": 0.0,
+            "terminalRewardApplied": false,
+            "terminalBonus": 0.0,
+            "n": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "5": {
+            "team": 5,
+            "outcome": "unknown",
+            "algorithm": "thompson",
+            "decideCalls": 75,
+            "freeDecisions": 0,
+            "forcedDecisions": 75,
+            "updates": 0,
+            "fallbacks": 0,
+            "skipEmergency": 0,
+            "skipPivot": 0,
+            "skipFollower": 75,
+            "skipDisabled": 0,
+            "disabledForMatch": false,
+            "disabledReason": "",
+            "cumulativeReward": 0.0,
+            "meanReward": 0.0,
+            "terminalRewardApplied": false,
+            "terminalBonus": 0.0,
+            "n": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mean": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "attack": {
+        "journals": 3,
+        "decisions": 226,
+        "attackFeasibleDecisions": 98,
+        "attackChosen": 47,
+        "zeroEnemyMobileDecisions": 0,
+        "minOwnToEnemyMobilePowerRatio": 0.0833,
+        "maxOwnToEnemyMobilePowerRatio": 3.4667,
+        "maxOwnCombatPower": 2600.0,
+        "maxVisibleEnemyMobilePower": 2800.0,
+        "maxVisibleEnemyStaticPower": 4450.0
+      }
+    }
+  ]
+}

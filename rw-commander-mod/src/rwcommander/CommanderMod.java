@@ -25,6 +25,9 @@ import io.github.rwx.mod.api.UnitRuntimeState;
 import io.github.rwx.mod.api.WorldPosition;
 import kotlin.Unit;
 import rwcommander.engine.CommanderArchitecture;
+import rwcommander.engine.EconomyQuality;
+import rwcommander.engine.TacticalFocus;
+import rwcommander.engine.TeamDirective;
 import rwcommander.engine.TeamStrategyBoard;
 import rwcommander.engine.UnitAssignmentTracker;
 
@@ -46,10 +49,10 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Fog-legal local decision-classifier commander layer.
+ * Fog-legal local commander layer.
  * The built-in AI keeps per-tick execution; this mod observes only what the team can see,
- * ranks legal commander options with a small local ONNX NLI model (abstaining to rules),
- * executes one engine command, and journals every decision.
+ * selects legal commander options with the local focus ONNX architecture and deterministic
+ * rules fallback, executes one engine command, and journals every decision.
  */
 public class CommanderMod extends JvmMod {
     public static final String AGENT_ID = "rw-commander-classifier";
@@ -66,6 +69,7 @@ public class CommanderMod extends JvmMod {
     private OptionGenerator optionGenerator;
     private Layer1Controller layer1Controller;
     private UnitAssignmentTracker assignmentTracker;
+    private OrderPersistenceTracker orderPersistence;
     private int controlSeq = 0;
     private Validator validator;
     private rwcommander.engine.FeasibilityGuard feasibilityGuard;
@@ -77,7 +81,7 @@ public class CommanderMod extends JvmMod {
     private EnemyMovementLogger enemyLogger;
     private DecisionEngine.Job pendingJob;
     private boolean configured = false;
-    private boolean classifierLogged = false;
+    private boolean engineLogged = false;
     private Integer historyMenuId = null;
     private Integer teamMenuId = null;
     private Integer resetMenuId = null;
@@ -100,9 +104,6 @@ public class CommanderMod extends JvmMod {
 
     private String lastPosture;
     private String lastCommandPosture;
-    private long lastPostureChangeTick = 0;
-    private int consecutiveRepeats = 0;
-    private final Map<String, Long> cooldownUntil = new HashMap<>();
     private final Map<Long, Float> lastBuildingHp = new HashMap<>();
     private final Set<Long> knownBuildings = new HashSet<>();
     private final Set<Long> knownUnits = new HashSet<>();
@@ -139,7 +140,7 @@ public class CommanderMod extends JvmMod {
         if (multi && cfg.teamStrategyShare) {
             sharedBoard = new TeamStrategyBoard(
                     Math.max(TeamStrategyBoard.DEFAULT_TTL_TICKS, cfg.archTeamTicks * 3),
-                    Math.max(TeamStrategyBoard.DEFAULT_CLAIM_TTL_TICKS, cfg.expandCooldownTicks),
+                    TeamStrategyBoard.DEFAULT_CLAIM_TTL_TICKS,
                     TeamStrategyBoard.DEFAULT_CLAIM_RADIUS, true);
         }
         root = this;
@@ -174,7 +175,7 @@ public class CommanderMod extends JvmMod {
         api.getGame().info("[RWCommander] init v" + VERSION + " targetTeam=" + cfg.targetTeam
                 + " uiOwner=" + uiOwner + " commandedTeams=" + cfg.commandedTeams
                 + " teamStrategyShare=" + cfg.teamStrategyShare
-                + " tickInterval=" + cfg.tickIntervalTicks + " useClassifier=" + cfg.useClassifier
+                + " tickInterval=" + cfg.tickIntervalTicks
                 + " observeOnly=" + cfg.observeOnly + " launchDir=" + launchDir);
 
         if (cfg.useLegacyTsv) {
@@ -194,30 +195,16 @@ public class CommanderMod extends JvmMod {
         optionGenerator = new OptionGenerator(cfg);
         layer1Controller = new Layer1Controller(cfg);
         assignmentTracker = new UnitAssignmentTracker(cfg);
+        orderPersistence = new OrderPersistenceTracker(!cfg.observeOnly);
         validator = new Validator(cfg);
         feasibilityGuard = new rwcommander.engine.FeasibilityGuard(cfg);
-        engine = new DecisionEngine(cfg);
+        engine = new DecisionEngine();
         architecture = new CommanderArchitecture(cfg, statsTable, engine);
         if (teamBoard != null) {
             architecture.setTeamBoard(teamBoard, cfg.targetTeam, currentAllyGroup(api), cfg.teamStrategyShare);
         }
         architecture.load(api, launchDir);
         api.getGame().info("[RWCommander] architecture models: " + architecture.modelStatus());
-
-        // Load the small local NLI model (bundled asset or external modelDir).
-        if (!cfg.useClassifier) {
-            engine.setUnavailable("disabled in configuration (useClassifier=false)");
-            api.getGame().info("[RWCommander] NLI classifier disabled (useClassifier=false) -> focus ONNX + Utility AI only; NLI rules-only");
-        } else {
-            try {
-                ModelLoader.Loaded loaded = ModelLoader.load(api, cfg, launchDir);
-                engine.setClassifier(loaded.classifier, loaded.source, loaded.modelBytes);
-                api.getGame().info("[RWCommander] local classifier ready: " + loaded.source + " (" + loaded.modelBytes + " bytes)");
-            } catch (Throwable t) {
-                engine.setUnavailable(String.valueOf(t));
-                api.getGame().warning("[RWCommander] local classifier unavailable -> rules-only mode: " + t, t);
-            }
-        }
 
         try {
             Map<String, Object> props = new HashMap<>();
@@ -264,8 +251,7 @@ public class CommanderMod extends JvmMod {
         hudAvailable = uiOwner && HudBridge.register(api);
         api.getGame().info("[RWCommander] two-layer commander ready for team " + cfg.targetTeam
                 + " (L1 single-AI control, L2 team commander; focus ONNX="
-                + (architecture.modelsReady() ? "ready" : "fallback") + ", NLI="
-                + (cfg.useClassifier ? "enabled" : "disabled") + "); in-game log HUD "
+                + (architecture.modelsReady() ? "ready" : "fallback") + "); in-game log HUD "
                 + (hudAvailable ? "registered (spectator/own team/ally by default; hudShowAllTeams=true shows it to every local team; toggle in the pause menu, drag header, Reset / +/- zoom)" : "unavailable; pause-menu log falls back to war-log history"));
         // Start every game with an empty overlay: the Compose HUD object keeps static lines across games.
         if (uiOwner) clearHudLines();
@@ -488,7 +474,9 @@ public class CommanderMod extends JvmMod {
             if (terminalReported || lastSnap == null) return;
             long tick = api.getGame().getTick();
             ObservationSnapshot snap = observe(api, false);
-            if (snap == null || snap.terminal || snap.defeated) return;
+            if (snap == null) return;
+            sampleOrderPersistence(api, snap, tick);
+            if (snap.terminal || snap.defeated) return;
             // Track base damage every emergency cadence without perturbing income/contact EMA.
             refreshBaseDamage(snap, tick);
             boolean baseUnderAttack = isBaseUnderAttack(snap, tick);
@@ -537,16 +525,16 @@ public class CommanderMod extends JvmMod {
             ObservationSnapshot snap = observe(api, true);
             if (snap == null) return;
             lastSnap = snap;
+            sampleOrderPersistence(api, snap, tick);
             if (snap.terminal || snap.defeated) {
                 handleTerminal(api);
                 return;
             }
-            if (!classifierLogged) {
-                classifierLogged = true;
-                api.getGame().info("[RWCommander] classifier ready=" + engine.classifierReady()
-                        + " rulesOnlyForever=" + engine.rulesOnlyForever()
-                        + " model=" + (engine.modelSource().isEmpty() ? "none" : engine.modelSource())
-                        + " bytes=" + engine.modelBytes());
+            if (!engineLogged) {
+                engineLogged = true;
+                api.getGame().info("[RWCommander] decision engine ready: local focus ONNX="
+                        + (architecture.modelsReady() ? "ready" : "rules fallback")
+                        + ", NLI=removed");
             }
             updateOutcomeTracking(snap);
             summarizer.summarize(snap);
@@ -567,17 +555,28 @@ public class CommanderMod extends JvmMod {
                     ? layer1Controller.generate(snap, baseUnderAttack)
                     : new ArrayList<>();
             List<DecisionOption> options = optionGenerator.generate(snap, baseUnderAttack);
-            validator.validate(snap, options, cooldownUntil, tick, lastPosture, lastPostureChangeTick,
-                    consecutiveRepeats, baseUnderAttack);
             if (feasibilityGuard != null && architecture != null) {
                 feasibilityGuard.update(architecture.profile(), architecture.tacticalMap(),
                         architecture.outcomeMemory());
                 applyFeasibilityGuard(snap, options);
                 applyFeasibilityGuard(snap, layer1Options);
             }
+            // Legality last: the guard may narrow unitIds; Validator checks only legal resource,
+            // unit and target bounds. Posture stability lives in HysteresisLock.
+            validator.validate(snap, options);
+            validator.validate(snap, layer1Options);
+            attachArchitectureScoring(options, architecture.lastTeamDirective());
+            attachArchitectureScoring(layer1Options, architecture.lastIndividualFocus());
             emergencyDecisionActive = baseUnderAttack;
+            EconomyQuality.Assessment econ = optionGenerator == null ? null : optionGenerator.lastEconomyAssessment();
             pendingJob = engine.startLayered(snap, layer1Options, options, baseUnderAttack,
-                    architecture.focusHintOption(), architecture.layer1FocusHintOption());
+                    architecture.focusHintOption(), architecture.layer1FocusHintOption(), econ);
+            if (pendingJob != null && optionGenerator != null) {
+                pendingJob.economyAssessment = econ;
+                if (pendingJob.outcome != null && pendingJob.economyAssessment != null) {
+                    pendingJob.outcome.economyJson = pendingJob.economyAssessment.toJson();
+                }
+            }
         } catch (Throwable t) {
             try {
                 stats.recordError("decision timer: " + t);
@@ -604,6 +603,26 @@ public class CommanderMod extends JvmMod {
         }
         if (assignmentTracker != null) {
             stats.idleCombatUnitRatio = assignmentTracker.idleCombatRatio();
+            stats.sweeperFireCount = assignmentTracker.sweeperFireCount();
+            stats.leaseSkippedCount = assignmentTracker.leaseSkippedCount();
+        }
+    }
+
+    private void sampleOrderPersistence(Api api, ObservationSnapshot snap, long tick) {
+        if (orderPersistence == null || !orderPersistence.isEnabled() || snap == null) return;
+        for (String line : orderPersistence.update(snap, tick)) {
+            api.getGame().info(line);
+        }
+    }
+
+    private void registerAcceptedOrder(DecisionOption option, ObservationSnapshot fresh, long tick) {
+        if (option == null || fresh == null) return;
+        if ("HOLD".equalsIgnoreCase(option.kind)) return;
+        UnitAssignmentTracker.registerLeaseIfAccepted(assignmentTracker, option, true, tick);
+        if (orderPersistence != null && orderPersistence.isEnabled()) {
+            for (String line : orderPersistence.recordAccepted(option, fresh, tick)) {
+                api.getGame().info(line);
+            }
         }
     }
 
@@ -617,7 +636,15 @@ public class CommanderMod extends JvmMod {
         assignmentTracker.update(snap, tick);
         if (stats != null) stats.idleCombatUnitRatio = assignmentTracker.idleCombatRatio();
         if (cfg.observeOnly) return;
+        int leaseSkippedBefore = assignmentTracker.leaseSkippedCount();
         DecisionOption ctrl = assignmentTracker.planControl(snap, tick, baseUnderAttack);
+        if (assignmentTracker.leaseSkippedCount() > leaseSkippedBefore) {
+            api.getGame().info("[RWCommander] idle sweeper lease-skipped "
+                    + (assignmentTracker.leaseSkippedCount() - leaseSkippedBefore)
+                    + " unit eval(s) (total=" + assignmentTracker.leaseSkippedCount()
+                    + ", activeLeases=" + assignmentTracker.activeLeaseCount(tick)
+                    + ", sweeperFires=" + assignmentTracker.sweeperFireCount() + ")");
+        }
         if (ctrl == null) return;
         String veto = executor.revalidate(snap, ctrl);
         if (veto != null) {
@@ -632,7 +659,10 @@ public class CommanderMod extends JvmMod {
                 stats.controlOrdersSubmitted++;
                 stats.ordersSubmitted++;
             }
-            api.getGame().info("[RWCommander] control order accepted: " + r.order);
+            registerAcceptedOrder(ctrl, snap, tick);
+            api.getGame().info("[RWCommander] control order accepted: " + r.order
+                    + " (sweeperFires=" + assignmentTracker.sweeperFireCount()
+                    + ", leaseSkipped=" + assignmentTracker.leaseSkippedCount() + ")");
             appendHudLine("[CTRL] " + ctrl.summary);
         } else {
             if (stats != null) {
@@ -641,6 +671,37 @@ public class CommanderMod extends JvmMod {
                 stats.recordError("control order rejected: " + r.message);
             }
             api.getGame().warning("[RWCommander] control order rejected: " + r.order + " (" + r.message + ")", null);
+        }
+    }
+
+    private static void attachArchitectureScoring(List<DecisionOption> options, TeamDirective directive) {
+        if (options == null || directive == null) return;
+        attachArchitectureScoring(options, directive.suggestedOptionId, directive.priority,
+                directive.factorBreakdown, directive.momentumMultiplier, directive.momentumBonus,
+                directive.switchMargin);
+    }
+
+    private static void attachArchitectureScoring(List<DecisionOption> options, TacticalFocus focus) {
+        if (options == null || focus == null) return;
+        attachArchitectureScoring(options, focus.suggestedOptionId, focus.priority,
+                focus.factorBreakdown, focus.momentumMultiplier, focus.momentumBonus,
+                focus.switchMargin);
+    }
+
+    private static void attachArchitectureScoring(List<DecisionOption> options, String optionId,
+                                                   double utilityScore, String factorBreakdown,
+                                                   double momentumMultiplier, double momentumBonus,
+                                                   double switchMargin) {
+        if (options == null || optionId == null || optionId.isEmpty()) return;
+        for (DecisionOption o : options) {
+            if (o != null && optionId.equals(o.id)) {
+                o.utilityScore = Math.max(0.0, Math.min(1.0, utilityScore));
+                o.factorBreakdown = factorBreakdown == null ? "" : factorBreakdown;
+                o.momentumMultiplier = momentumMultiplier;
+                o.momentumBonus = momentumBonus;
+                o.switchMargin = switchMargin;
+                return;
+            }
         }
     }
 
@@ -656,19 +717,7 @@ public class CommanderMod extends JvmMod {
     private void applyPending(Api api) {
         DecisionEngine.Job job = pendingJob;
         if (job == null) return;
-        DecisionJournal.Outcome out = null;
-        if (job.future.isDone()) {
-            try {
-                out = job.future.get();
-            } catch (Throwable t) {
-                out = engine.timeoutOutcome(job, lastPosture);
-                out.fallbackReason = "inference error: " + t;
-                out.classifierNote = out.fallbackReason;
-            }
-        } else if (System.nanoTime() > job.deadlineNanos) {
-            job.future.cancel(true);
-            out = engine.timeoutOutcome(job, lastPosture);
-        }
+        DecisionJournal.Outcome out = job.outcome;
         if (out == null) return;
         pendingJob = null;
         try {
@@ -697,19 +746,8 @@ public class CommanderMod extends JvmMod {
         DecisionOption layer1Chosen = null;
         if (layer1Out != null) {
             layer1Chosen = findCanBeChosen(job.layer1Options, layer1Out.chosenId);
-            String l1Rules = DecisionEngine.chooseByRules(job.layer1Options);
-            int l1Legal = 0;
-            for (DecisionOption o : job.layer1Options) {
-                if (o.canBeChosen()) l1Legal++;
-            }
-            boolean l1ClassifierDecided = "onnx".equals(layer1Out.mode) && !layer1Out.abstained && l1Legal >= 2
-                    && layer1Out.chosenId != null && layer1Chosen != null
-                    && layer1Out.chosenId.equals(layer1Chosen.id);
-            layer1Out.rulesChoice = l1Rules;
-            layer1Out.legalOptions = l1Legal;
-            layer1Out.classifierDecided = l1ClassifierDecided;
-            layer1Out.classifierChangedRules = l1ClassifierDecided && !layer1Out.chosenId.equals(l1Rules);
             if (layer1Chosen == null) {
+                String l1Rules = DecisionEngine.chooseByRules(job.layer1Options);
                 DecisionOption rules = findById(job.layer1Options, l1Rules);
                 layer1Out.fallbackReason = appendReason(layer1Out.fallbackReason,
                         "layer 1 chosen option " + layer1Out.chosenId + " not legal at decision close; rules fallback to "
@@ -735,18 +773,31 @@ public class CommanderMod extends JvmMod {
             layer1Out.executedId = layer1Chosen == null ? Layer1Controller.HOLD : layer1Chosen.id;
             if (layer1Chosen == null) layer1Chosen = findById(job.layer1Options, Layer1Controller.HOLD);
             if (layer1Chosen != null) {
+                layer1Out.localOrderStatus = layer1Chosen.localOrderStatus == null
+                        ? "" : layer1Chosen.localOrderStatus;
+                if ("HOLD".equals(layer1Chosen.kind)) {
+                    layer1Out.holdReason = HoldReason.classify(snap, job.layer1Options, true,
+                            layer1Out.fallbackReason);
+                    layer1Chosen.holdReason = layer1Out.holdReason;
+                    stats.recordHoldReason(true, layer1Out.holdReason);
+                }
                 if ("HOLD".equals(layer1Chosen.kind)) {
                     layer1Out.orderResult = "hold: no command issued";
                 } else if (cfg.observeOnly) {
                     layer1Out.orderResult = "observeOnly: command not submitted (" + layer1Chosen.kind + ")";
                     layer1Out.ordersSubmitted.add("OBSERVE_ONLY " + layer1Chosen.summary);
                 } else {
-                    ActionExecutor.Result l1r = executor.execute(api, fresh, layer1Chosen, matchId, seq, cfg.targetTeam);
-                    layer1Out.ordersSubmitted.add(l1r.order);
+                    ExecutionResult l1x = executeWithImmediateFallback(api, fresh, job.layer1Options,
+                            layer1Chosen, matchId, seq, cfg.targetTeam, layer1Out, true);
+                    layer1Chosen = l1x.option;
+                    layer1Out.chosenId = layer1Chosen.id;
+                    layer1Out.executedId = layer1Chosen.id;
+                    ActionExecutor.Result l1r = l1x.result;
                     layer1Out.orderResult = l1r.accepted ? "accepted" : ("rejected: " + l1r.message);
                     if (l1r.accepted) {
                         stats.layer1OrdersSubmitted++;
                         stats.ordersSubmitted++;
+                        registerAcceptedOrder(layer1Chosen, fresh, tick);
                     } else {
                         stats.layer1OrdersFailed++;
                         stats.ordersFailed++;
@@ -762,20 +813,12 @@ public class CommanderMod extends JvmMod {
                 }
             }
             layer1Out.vetoSummary = l1VetoSummary.toString();
+            stats.recordLocalOrderStatuses(job.layer1Options);
         }
 
         DecisionOption chosen = findCanBeChosen(job.options, out.chosenId);
-        String rulesChoice = DecisionEngine.chooseByRules(job.options);
-        int legalOptions = 0;
-        for (DecisionOption o : job.options) {
-            if (o.canBeChosen()) legalOptions++;
-        }
-        boolean classifierDecided = "onnx".equals(out.mode) && !out.abstained && legalOptions >= 2
-                && out.chosenId != null && chosen != null && out.chosenId.equals(chosen.id);
-        out.rulesChoice = rulesChoice;
-        out.legalOptions = legalOptions;
-        out.classifierDecided = classifierDecided;
-        out.classifierChangedRules = classifierDecided && !out.chosenId.equals(rulesChoice);
+        String rulesChoice = out.rulesChoice == null || out.rulesChoice.isEmpty()
+                ? DecisionEngine.chooseByRules(job.options) : out.rulesChoice;
         if (chosen == null) {
             DecisionOption rules = findById(job.options, rulesChoice);
             out.fallbackReason = appendReason(out.fallbackReason,
@@ -802,6 +845,12 @@ public class CommanderMod extends JvmMod {
             }
         }
         out.executedId = chosen.id;
+        out.localOrderStatus = chosen.localOrderStatus == null ? "" : chosen.localOrderStatus;
+        if ("HOLD".equals(chosen.kind)) {
+            out.holdReason = HoldReason.classify(snap, job.options, false, out.fallbackReason);
+            chosen.holdReason = out.holdReason;
+            stats.recordHoldReason(false, out.holdReason);
+        }
 
         if ("HOLD".equals(chosen.kind)) {
             out.orderResult = "hold: no command issued";
@@ -809,11 +858,16 @@ public class CommanderMod extends JvmMod {
             out.orderResult = "observeOnly: command not submitted (" + chosen.kind + ")";
             out.ordersSubmitted.add("OBSERVE_ONLY " + chosen.summary);
         } else {
-            ActionExecutor.Result r = executor.execute(api, fresh, chosen, matchId, seq, cfg.targetTeam);
-            out.ordersSubmitted.add(r.order);
+            ExecutionResult x = executeWithImmediateFallback(api, fresh, job.options, chosen,
+                    matchId, seq, cfg.targetTeam, out, false);
+            chosen = x.option;
+            out.chosenId = chosen.id;
+            out.executedId = chosen.id;
+            ActionExecutor.Result r = x.result;
             out.orderResult = r.accepted ? "accepted" : ("rejected: " + r.message);
             if (r.accepted) {
                 stats.ordersSubmitted++;
+                registerAcceptedOrder(chosen, fresh, tick);
             } else {
                 stats.ordersFailed++;
                 stats.recordError("order rejected: " + r.message);
@@ -829,49 +883,27 @@ public class CommanderMod extends JvmMod {
         StringBuilder layer1Line = new StringBuilder();
         if (layer1Out != null && layer1Chosen != null) {
             stats.layer1Decisions++;
-            if ("onnx".equals(layer1Out.mode)) stats.layer1OnnxDecisions++;
-            else if ("rules-only".equals(layer1Out.mode)) stats.layer1RulesOnlyDecisions++;
-            else stats.layer1FallbackErrorDecisions++;
-            if (layer1Out.abstained) stats.layer1AbstainedDecisions++;
-            if (layer1Out.classifierDecided) {
-                stats.layer1ClassifierDecidedDecisions++;
-                if (layer1Out.classifierChangedRules) {
-                    stats.layer1ClassifierChangedRules++;
-                    stats.layer1ClassifierChangeLog.add(tick + ": rules=" + layer1Out.rulesChoice + " -> classifier=" + layer1Out.chosenId);
-                } else {
-                    stats.layer1ClassifierMatchedRules++;
-                }
-            }
-            stats.layer1LatenciesMs.add(layer1Out.classifierLatencyMs);
-            if (layer1Out.classifierLatencyMs > 0) stats.layer1ClassifierLatenciesMs.add(layer1Out.classifierLatencyMs);
+            countAuthority(stats, layer1Out.authority, true);
+            stats.layer1LatenciesMs.add(layer1Out.totalLatencyMs);
             stats.recordLayer1Bundle(layer1Chosen.id);
             stats.lastLayer1Chosen = layer1Chosen.id;
 
-            StringBuilder l1Mode = new StringBuilder();
-            if ("onnx".equals(layer1Out.mode)) {
-                l1Mode.append(layer1Out.abstained ? "onnx abstained" : "onnx");
-                if (layer1Out.entailProb >= 0) l1Mode.append(" p=").append(String.format(Locale.ROOT, "%.3f", layer1Out.entailProb));
-                if (layer1Out.abstained && layer1Out.abstainReason != null && !layer1Out.abstainReason.isEmpty()) {
-                    l1Mode.append(" (").append(shorten(layer1Out.abstainReason, 60)).append(")");
-                }
-                if (layer1Out.cacheHit) l1Mode.append(" cache");
-                if (layer1Out.classifierDecided) {
-                    l1Mode.append(layer1Out.classifierChangedRules ? " CHANGED-from-rules=" : " same-as-rules=").append(layer1Out.rulesChoice);
-                } else {
-                    l1Mode.append(" rules=").append(layer1Out.rulesChoice);
-                }
-            } else {
-                l1Mode.append(layer1Out.mode);
-                if (layer1Out.fallbackReason != null && !layer1Out.fallbackReason.isEmpty()) {
-                    l1Mode.append(" (").append(shorten(layer1Out.fallbackReason, 60)).append(")");
-                }
+            StringBuilder l1Mode = new StringBuilder(layer1Out.mode);
+            if (layer1Out.rulesChoice != null && !layer1Out.rulesChoice.isEmpty()) {
+                l1Mode.append(" rules=").append(layer1Out.rulesChoice);
             }
             if (layer1Out.authority != null && !layer1Out.authority.isEmpty()) {
                 l1Mode.append(" authority=").append(layer1Out.authority);
             }
+            if (layer1Out.architectureHint != null && !layer1Out.architectureHint.isEmpty()) {
+                l1Mode.append(" hint=").append(layer1Out.architectureHint);
+            }
+            if (layer1Out.fallbackReason != null && !layer1Out.fallbackReason.isEmpty()) {
+                l1Mode.append(" (").append(shorten(layer1Out.fallbackReason, 60)).append(")");
+            }
             layer1Line.append("tick ").append(tick).append(": ").append(layer1Chosen.id).append(" [").append(l1Mode)
-                    .append(", ").append(String.format(Locale.ROOT, "%.0f", layer1Out.classifierLatencyMs)).append(" ms] -> ")
-                    .append(layer1Out.orderResult);
+                    .append(", ").append(String.format(Locale.ROOT, "%.0f", layer1Out.totalLatencyMs)).append(" ms] -> ")
+                    .append(layer1Out.orderResult).append(localOrderLog(layer1Chosen));
             stats.recordLayer1Recent(layer1Line.toString(), cfg.maxRecentDecisions);
             api.getGame().info("[RWCommander] layer1 #" + (stats.decisions + 1) + " " + layer1Line
                     + (layer1Out.fallbackReason == null || layer1Out.fallbackReason.isEmpty() ? "" : " | fallback: " + layer1Out.fallbackReason));
@@ -882,34 +914,16 @@ public class CommanderMod extends JvmMod {
         // ---- statistics ----
         stats.decisions++;
         stats.lastTick = tick;
-        if ("onnx".equals(out.mode)) stats.onnxDecisions++;
-        else if ("rules-only".equals(out.mode)) stats.rulesOnlyDecisions++;
-        else stats.fallbackErrorDecisions++;
-        if (out.abstained) stats.abstainedDecisions++;
-        if (out.classifierDecided) {
-            stats.classifierDecidedDecisions++;
-            if (out.classifierChangedRules) {
-                stats.classifierChangedRules++;
-                stats.classifierChangeLog.add(tick + ": rules=" + out.rulesChoice + " -> classifier=" + out.chosenId);
-            } else {
-                stats.classifierMatchedRules++;
-            }
-        }
+        stats.recordIncomeFirst(out);
+        countAuthority(stats, out.authority, false);
         stats.latenciesMs.add(out.totalLatencyMs);
-        if (out.classifierLatencyMs > 0) stats.classifierLatenciesMs.add(out.classifierLatencyMs);
         for (DecisionOption o : job.options) {
             if (o.vetoReason != null) stats.recordVeto(o.vetoReason);
         }
+        stats.recordLocalOrderStatuses(job.options);
         stats.recordBundle(chosen.id);
 
-        boolean changed = lastPosture == null || !lastPosture.equals(chosen.id);
-        if (changed) {
-            lastPosture = chosen.id;
-            lastPostureChangeTick = tick;
-            consecutiveRepeats = 1;
-        } else {
-            consecutiveRepeats++;
-        }
+        lastPosture = chosen.id;
         // HOLD is not a posture: count only switches between real command bundles.
         if (!OptionGenerator.HOLD.equals(chosen.id)) {
             if (lastCommandPosture != null && !lastCommandPosture.equals(chosen.id)) {
@@ -948,33 +962,29 @@ public class CommanderMod extends JvmMod {
         }
         out.vetoSummary = vetoSummary.toString();
         out.architectureSummary = architecture == null ? "" : architecture.architectureSummary();
+        if (job.economyAssessment != null) {
+            out.economyJson = job.economyAssessment.toJson();
+            stats.recordEconomy(job.economyAssessment, job.options);
+        }
 
         journal.append(snap, job.options, out, job.layer1Options, layer1Out, cfg);
 
-        StringBuilder modeText = new StringBuilder();
-        if ("onnx".equals(out.mode)) {
-            modeText.append(out.abstained ? "onnx abstained" : "onnx");
-            if (out.entailProb >= 0) modeText.append(" p=").append(String.format(Locale.ROOT, "%.3f", out.entailProb));
-            if (out.abstained && out.abstainReason != null && !out.abstainReason.isEmpty()) {
-                modeText.append(" (").append(shorten(out.abstainReason, 70)).append(")");
-            }
-            if (out.cacheHit) modeText.append(" cache");
-            if (out.classifierDecided) {
-                modeText.append(out.classifierChangedRules ? " CHANGED-from-rules=" : " same-as-rules=").append(rulesChoice);
-            } else {
-                modeText.append(" rules=").append(rulesChoice);
-            }
-        } else {
-            modeText.append(out.mode);
-            if (out.fallbackReason != null && !out.fallbackReason.isEmpty()) {
-                modeText.append(" (").append(shorten(out.fallbackReason, 70)).append(")");
-            }
+        StringBuilder modeText = new StringBuilder(out.mode);
+        if (out.rulesChoice != null && !out.rulesChoice.isEmpty()) {
+            modeText.append(" rules=").append(out.rulesChoice);
         }
         if (out.authority != null && !out.authority.isEmpty()) {
             modeText.append(" authority=").append(out.authority);
         }
+        if (out.architectureHint != null && !out.architectureHint.isEmpty()) {
+            modeText.append(" hint=").append(out.architectureHint);
+        }
+        if (out.fallbackReason != null && !out.fallbackReason.isEmpty()) {
+            modeText.append(" (").append(shorten(out.fallbackReason, 70)).append(")");
+        }
         String line = "tick " + tick + ": " + chosen.id + " [" + modeText
-                + ", " + String.format(Locale.ROOT, "%.0f", out.totalLatencyMs) + " ms] -> " + out.orderResult;
+                + ", " + String.format(Locale.ROOT, "%.0f", out.totalLatencyMs) + " ms] -> " + out.orderResult
+                + localOrderLog(chosen);
         stats.recordRecent(line, cfg.maxRecentDecisions);
 
         api.getGame().info("[RWCommander] decision #" + stats.decisions + " " + line
@@ -985,9 +995,30 @@ public class CommanderMod extends JvmMod {
         announceInGame(line);
 
         if (stats.decisions % cfg.reportCheckpointDecisions == 0) {
-            PerformanceReport.write(cfg.logDir, matchId, stats, snap, cfg, journal, engine, true);
+            PerformanceReport.write(cfg.logDir, matchId, stats, snap, cfg, journal, orderPersistence, true);
         }
-        trackOrderCooldown(chosen, tick, out.orderResult);
+    }
+
+    private static String localOrderLog(DecisionOption o) {
+        if (o == null) return "";
+        StringBuilder sb = new StringBuilder();
+        if (o.localOrderStatus != null && !o.localOrderStatus.isEmpty()) {
+            sb.append(" | local-order status=").append(o.localOrderStatus);
+        }
+        if (o.localOrderOdds != null) {
+            sb.append(" target=").append(o.localOrderTargetTypeId == null ? "?" : o.localOrderTargetTypeId)
+                    .append(" odds=").append(String.format(Locale.ROOT, "%.3f", o.localOrderOdds))
+                    .append(" ratio=").append(String.format(Locale.ROOT, "%.2f",
+                            o.localPowerRatio == null ? 0.0 : o.localPowerRatio))
+                    .append(" own=").append(String.format(Locale.ROOT, "%.0f",
+                            o.localOwnPower == null ? 0.0 : o.localOwnPower))
+                    .append(" localEnemy=").append(String.format(Locale.ROOT, "%.0f",
+                            o.localEnemyPower == null ? 0.0 : o.localEnemyPower));
+        }
+        if (o.holdReason != null && !o.holdReason.isEmpty()) {
+            sb.append(" | holdReason=").append(o.holdReason);
+        }
+        return sb.toString();
     }
 
     /**
@@ -1084,9 +1115,10 @@ public class CommanderMod extends JvmMod {
         if (!canViewTargetTeam()) return;
         if (!firstAnnounceDone) {
             firstAnnounceDone = true;
-            String status = engine.classifierReady()
-                    ? "LOCAL AI ACTIVE on team " + cfg.targetTeam + ": ONNX classifier ready (" + engine.modelBytes() + " byte model)"
-                    : "LOCAL AI ACTIVE on team " + cfg.targetTeam + ": rules-only (" + engine.unavailableReason() + ")";
+            boolean focusReady = architecture != null && architecture.modelsReady();
+            String status = focusReady
+                    ? "LOCAL AI ACTIVE on team " + cfg.targetTeam + ": local focus ONNX ready (Team Strategy + Individual Tactic)"
+                    : "LOCAL AI ACTIVE on team " + cfg.targetTeam + ": rules fallback (focus ONNX unavailable)";
             appendHudLine(status + " | every "
                     + String.format(Locale.ROOT, "%.0f", cfg.tickIntervalTicks / 60.0) + "s");
             if (cfg.inGameAnnounce) {
@@ -1122,12 +1154,11 @@ public class CommanderMod extends JvmMod {
             synchronized (s) {
                 lines = new ArrayList<>(s.recentDecisions);
             }
-            boolean ready = engine != null && engine.classifierReady();
+            boolean ready = architecture != null && architecture.modelsReady();
             String header = "[Commander] team " + cfg.targetTeam + " history: " + s.decisions + " decisions | L1="
-                    + s.layer1Decisions + " (onnx " + s.layer1OnnxDecisions + ") | L2 onnx=" + s.onnxDecisions
-                    + " | " + (ready ? "ONNX ready" : "rules-only/unavailable") + " | model="
-                    + (engine == null ? 0 : engine.modelBytes()) + " bytes | changed-from-rules L1/L2="
-                    + s.layer1ClassifierChangedRules + "/" + s.classifierChangedRules;
+                    + s.layer1Decisions + " | L2 architecture=" + s.architectureDecisions
+                    + " emergency=" + s.emergencyDecisions + " rules=" + s.rulesFallbackDecisions
+                    + " | " + (ready ? "focus ONNX ready" : "rules fallback");
             api.getUi().showGameMessage(LocalizedText.Companion.literal(header), false, 1200);
             if (lines.isEmpty()) {
                 api.getUi().showGameMessage(LocalizedText.Companion.literal(
@@ -1188,24 +1219,6 @@ public class CommanderMod extends JvmMod {
         }
     }
 
-    private void trackOrderCooldown(DecisionOption chosen, long tick, String orderResult) {
-        if (chosen == null) return;
-        if (OptionGenerator.HOLD.equals(chosen.id)) return;
-        if (orderResult != null && orderResult.startsWith("accepted")) {
-            cooldownUntil.put(chosen.id, tick + cooldownTicks(chosen.id));
-        }
-    }
-
-    private long cooldownTicks(String id) {
-        if (OptionGenerator.EXPAND.equals(id)) return cfg.expandCooldownTicks;
-        if (OptionGenerator.DEFEND.equals(id)) return cfg.defendCooldownTicks;
-        if (OptionGenerator.ATTACK.equals(id)) return cfg.attackCooldownTicks;
-        if (OptionGenerator.SCOUT.equals(id)) return cfg.scoutCooldownTicks;
-        if (OptionGenerator.PRODUCE.equals(id)) return cfg.produceCooldownTicks;
-        if (OptionGenerator.RETREAT.equals(id)) return cfg.retreatCooldownTicks;
-        return cfg.dwellMinTicks;
-    }
-
     private static DecisionOption findById(List<DecisionOption> options, String id) {
         if (id == null) return null;
         for (DecisionOption o : options) if (id.equals(o.id)) return o;
@@ -1217,14 +1230,99 @@ public class CommanderMod extends JvmMod {
         return o != null && o.canBeChosen() ? o : null;
     }
 
+    private static final class ExecutionResult {
+        final DecisionOption option;
+        final ActionExecutor.Result result;
+
+        ExecutionResult(DecisionOption option, ActionExecutor.Result result) {
+            this.option = option;
+            this.result = result;
+        }
+    }
+
+    /**
+     * Deterministic Top-K candidate order for same-tick fallback after an immediate engine rejection.
+     * Excludes HOLD, the failed option, and any option already tried in this decision.
+     */
+    static java.util.List<DecisionOption> fallbackCandidates(List<DecisionOption> options,
+                                                              java.util.Set<String> triedIds) {
+        List<DecisionOption> remaining = new ArrayList<>();
+        if (options == null || !rwcommander.engine.FeatureFlags.deterministicFallback()) return remaining;
+        for (DecisionOption o : options) {
+            if (o == null || o.id == null) continue;
+            if (!o.canBeChosen()) continue;
+            if (OptionGenerator.HOLD.equals(o.id) || OptionGenerator.HOLD.equals(o.kind)) continue;
+            if (triedIds != null && triedIds.contains(o.id)) continue;
+            remaining.add(o);
+        }
+        List<DecisionOption> ordered = new ArrayList<>();
+        while (!remaining.isEmpty()) {
+            String nextId = DecisionEngine.chooseByRules(remaining);
+            DecisionOption next = findById(remaining, nextId);
+            if (next == null) next = remaining.get(0);
+            ordered.add(next);
+            remaining.remove(next);
+        }
+        return ordered;
+    }
+
+    /**
+     * Submits the selected option and, only after the engine's immediate rejection, tries the next
+     * legal deterministic alternatives in the same tick. An accepted submission is never retried;
+     * asynchronous failure after acceptance is outside this fallback.
+     */
+    private ExecutionResult executeWithImmediateFallback(Api api, ObservationSnapshot fresh,
+                                                           List<DecisionOption> options, DecisionOption chosen,
+                                                           String matchId, int seq, int targetTeam,
+                                                           DecisionJournal.Outcome out, boolean layer1) {
+        ActionExecutor.Result result = executor.execute(api, fresh, chosen, matchId, seq, targetTeam);
+        out.ordersSubmitted.add(result.order);
+        if (result.accepted) return new ExecutionResult(chosen, result);
+
+        java.util.Set<String> tried = new java.util.LinkedHashSet<>();
+        tried.add(chosen.id);
+        String firstMessage = result.message;
+        for (DecisionOption alt : fallbackCandidates(options, tried)) {
+            tried.add(alt.id);
+            String veto = executor.revalidate(fresh, alt);
+            if (veto == null && !layer1) veto = allyClaimVeto(fresh, alt);
+            if (veto != null) continue;
+            ActionExecutor.Result altResult = executor.execute(api, fresh, alt, matchId, seq, targetTeam);
+            out.ordersSubmitted.add(altResult.order);
+            if (altResult.accepted) {
+                String label = layer1 ? "layer 1 " : "";
+                out.fallbackReason = appendReason(out.fallbackReason,
+                        label + "chosen " + chosen.id + " rejected immediately (" + firstMessage
+                                + "); same-tick fallback to " + alt.id);
+                return new ExecutionResult(alt, altResult);
+            }
+            result = altResult;
+        }
+        return new ExecutionResult(chosen, result);
+    }
+
     private static DecisionOption bestAlternative(List<DecisionOption> options, String excludeId) {
-        DecisionOption best = null;
+        List<DecisionOption> candidates = new ArrayList<>();
         for (DecisionOption o : options) {
             if (!o.canBeChosen() || o.id.equals(excludeId) || OptionGenerator.HOLD.equals(o.id)) continue;
-            if (best == null) { best = o; continue; }
-            if (o.entailment >= 0 && (best.entailment < 0 || o.entailment > best.entailment)) best = o;
+            candidates.add(o);
         }
-        return best;
+        if (candidates.isEmpty()) return null;
+        return findById(candidates, DecisionEngine.chooseByRules(candidates));
+    }
+
+    private static void countAuthority(MatchStats s, String authority, boolean layer1) {
+        boolean emergency = DecisionEngine.AUTHORITY_EMERGENCY.equals(authority);
+        boolean architecture = DecisionEngine.AUTHORITY_ARCHITECTURE.equals(authority);
+        if (layer1) {
+            if (emergency) s.layer1EmergencyDecisions++;
+            else if (architecture) s.layer1ArchitectureDecisions++;
+            else s.layer1RulesFallbackDecisions++;
+        } else {
+            if (emergency) s.emergencyDecisions++;
+            else if (architecture) s.architectureDecisions++;
+            else s.rulesFallbackDecisions++;
+        }
     }
 
     private static String appendReason(String a, String b) {
@@ -1734,7 +1832,7 @@ public class CommanderMod extends JvmMod {
             }
             int oldTeam = cfg.targetTeam;
             if (stats != null && stats.decisions > 0 && !terminalReported) {
-                PerformanceReport.write(cfg.logDir, matchId, stats, lastSnap, cfg, journal, engine, false);
+                PerformanceReport.write(cfg.logDir, matchId, stats, lastSnap, cfg, journal, orderPersistence, false);
             }
             if (journal != null) journal.close();
             cfg.targetTeam = newTeam;
@@ -1773,13 +1871,11 @@ public class CommanderMod extends JvmMod {
         tracker.reset();
         if (optionGenerator != null) optionGenerator.resetMatchCounters();
         if (assignmentTracker != null) assignmentTracker.reset();
+        if (orderPersistence != null) orderPersistence.reset();
         controlSeq = 0;
         if (architecture != null) architecture.reset();
-        cooldownUntil.clear();
         lastPosture = null;
         lastCommandPosture = null;
-        lastPostureChangeTick = 0;
-        consecutiveRepeats = 0;
         knownBuildings.clear();
         knownUnits.clear();
         baselineCaptured = false;
@@ -1810,7 +1906,7 @@ public class CommanderMod extends JvmMod {
         try {
             if (stats != null && stats.decisions > 0 && !terminalReported) {
                 // Match was abandoned/restarted without a terminal event: still leave a final report.
-                PerformanceReport.write(cfg.logDir, matchId, stats, lastSnap, cfg, journal, engine, false);
+                PerformanceReport.write(cfg.logDir, matchId, stats, lastSnap, cfg, journal, orderPersistence, false);
             }
             if (journal != null) journal.close();
             matchId = newMatchId(cfg.targetTeam);
@@ -1835,7 +1931,7 @@ public class CommanderMod extends JvmMod {
         terminalReported = true;
         try {
             ObservationSnapshot snap = lastSnap != null ? lastSnap : observe(api, true);
-            File f = PerformanceReport.write(cfg.logDir, matchId, stats, snap, cfg, journal, engine, false);
+            File f = PerformanceReport.write(cfg.logDir, matchId, stats, snap, cfg, journal, orderPersistence, false);
             api.getGame().info("[RWCommander] match terminal (tick " + api.getGame().getTick()
                     + "); final report: " + (f == null ? "write failed" : f.getAbsolutePath()));
         } catch (Throwable t) {
@@ -1860,7 +1956,7 @@ public class CommanderMod extends JvmMod {
         reportWrittenOnExit = true;
         try {
             if (stats.decisions <= 0) return;
-            PerformanceReport.write(cfg.logDir, matchId, stats, lastSnap, cfg, journal, engine, false);
+            PerformanceReport.write(cfg.logDir, matchId, stats, lastSnap, cfg, journal, orderPersistence, false);
         } catch (Throwable ignored) {
         }
     }
@@ -1890,10 +1986,6 @@ public class CommanderMod extends JvmMod {
         }
         try {
             writeExitReport("dispose");
-        } catch (Throwable ignored) {
-        }
-        try {
-            if (engine != null) engine.shutdown();
         } catch (Throwable ignored) {
         }
         try {

@@ -33,39 +33,18 @@ public final class CommanderConfig {
     public int eventMonitorTicks = 30;       // lightweight event check cadence
     public double defenseRadiusPx = 420.0;   // enemies inside this radius of base trigger base defense
     public double retreatHpFraction = 0.35;
-    public double attackPowerRatio = 0.75;   // own combat power must be >= this * visible enemy power to attack
+    public double attackPowerRatio = 0.75;   // local own power must be >= this * local enemy power
+    public double savingsGoalCost = 0.0;     // explicit savings goal; 0 = disabled
+    public double localOrderRadiusPx = 1500.0;       // own units within this radius of a contact are local attackers
+    public double localEnemyClusterRadiusPx = 600.0; // enemy units within this radius defend the same contact
 
-    // Classifier (MobileBERT NLI advisory; diagnostic/legacy opt-in only)
-    // Default OFF: architecture focus ONNX models + Utility AI are the production path, and
-    // resolveAuthority() ignores the NLI opinion whenever an architecture hint exists.
-    public boolean useClassifier = false;
-    // MobileBERT-MNLI int8 is conservative on long domain premises (observed entailment 0.05-0.10 on clear cases);
-    // options are ranked by score = entailment - contradiction, and the classifier abstains if the best
-    // entailment is below abstainMinProb or the top-2 score margin is below abstainMargin.
-    public float abstainMinProb = 0.05f;
-    public float abstainMargin = 0.08f;
-    public int inferenceTimeoutMs = 1000;
-    public int maxConsecutiveInferErrors = 3;
-    public int classifierThreads = 2;
     public int maxSummaryWords = 240;
-    public String modelDir = "";             // external diagnostic NLI dir; production jar bundles no NLI model
-
-    // Anti flip-flop / cooldowns
-    public int dwellMinTicks = 480;
-    public int maxConsecutiveRepeats = 3;
-    public int expandCooldownTicks = 900;
-    public int defendCooldownTicks = 240;
-    public int attackCooldownTicks = 600;
-    public int scoutCooldownTicks = 900;
-    public int produceCooldownTicks = 480;
-    public int retreatCooldownTicks = 300;
 
     // Logging / reports
     public String logDir = "";               // empty = <launch.dir>/commander-logs
     public int reportCheckpointDecisions = 5;
     public boolean observeOnly = false;      // log decisions but issue no orders
     public boolean verboseLog = true;
-    public String forceInferenceError = "";  // test hook: "" | "once" | "always"
     public int testSwitchTeam = -1;          // test hook: switch to this team at testSwitchTick (-1 = off)
     public long testSwitchTick = 600;        // test hook tick for testSwitchTeam
     public int testNewMatchTick = -1;        // test hook: simulate a new match at this tick (-1 = off)
@@ -162,12 +141,10 @@ public final class CommanderConfig {
         if (cfg.logDir.isEmpty()) cfg.logDir = logDir.getAbsolutePath();
         if (cfg.tickIntervalTicks < 30) cfg.tickIntervalTicks = 30;
         if (cfg.eventMonitorTicks < 5) cfg.eventMonitorTicks = 5;
-        if (cfg.dwellMinTicks < 0) cfg.dwellMinTicks = 0;
+        if (cfg.localOrderRadiusPx <= 0) cfg.localOrderRadiusPx = 1500.0;
+        if (cfg.localEnemyClusterRadiusPx <= 0) cfg.localEnemyClusterRadiusPx = 600.0;
         if (cfg.maxSummaryWords < 40) cfg.maxSummaryWords = 40;
         if (cfg.maxSummaryWords > 380) cfg.maxSummaryWords = 380;
-        if (cfg.inferenceTimeoutMs < 50) cfg.inferenceTimeoutMs = 50;
-        if (cfg.maxConsecutiveInferErrors < 1) cfg.maxConsecutiveInferErrors = 1;
-        if (cfg.classifierThreads < 1) cfg.classifierThreads = 1;
         if (cfg.reportCheckpointDecisions < 1) cfg.reportCheckpointDecisions = 1;
         if (cfg.maxRecentDecisions < 1) cfg.maxRecentDecisions = 1;
         if (cfg.inGameAnnounceTicks < 60) cfg.inGameAnnounceTicks = 60;
@@ -198,6 +175,7 @@ public final class CommanderConfig {
         if (!(cfg.archOutcomeSectorPx >= 64.0f) || Float.isInfinite(cfg.archOutcomeSectorPx)) cfg.archOutcomeSectorPx = 500.0f;
         cfg.archOutcomeHazardPenalty = clamp(cfg.archOutcomeHazardPenalty, 0.0, 1.0);
         cfg.archOutcomeSuperweaponBias = clamp(cfg.archOutcomeSuperweaponBias, 0.0, 1.0);
+        if (cfg.savingsGoalCost < 0.0 || Double.isNaN(cfg.savingsGoalCost)) cfg.savingsGoalCost = 0.0;
         return cfg;
     }
 
@@ -216,30 +194,15 @@ public final class CommanderConfig {
         defenseRadiusPx = getDouble(p, "defenseRadiusPx", defenseRadiusPx);
         retreatHpFraction = getDouble(p, "retreatHpFraction", retreatHpFraction);
         attackPowerRatio = getDouble(p, "attackPowerRatio", attackPowerRatio);
-        useClassifier = getBool(p, "useClassifier", useClassifier);
-        abstainMinProb = (float) getDouble(p, "abstainMinProb", abstainMinProb);
-        abstainMargin = (float) getDouble(p, "abstainMargin", abstainMargin);
-        inferenceTimeoutMs = getInt(p, "inferenceTimeoutMs", inferenceTimeoutMs);
-        maxConsecutiveInferErrors = getInt(p, "maxConsecutiveInferErrors", maxConsecutiveInferErrors);
-        classifierThreads = getInt(p, "classifierThreads", classifierThreads);
+        savingsGoalCost = getDouble(p, "savingsGoalCost", savingsGoalCost);
+        localOrderRadiusPx = getDouble(p, "localOrderRadiusPx", localOrderRadiusPx);
+        localEnemyClusterRadiusPx = getDouble(p, "localEnemyClusterRadiusPx", localEnemyClusterRadiusPx);
         maxSummaryWords = getInt(p, "maxSummaryWords", maxSummaryWords);
-        String md = p.getProperty("modelDir");
-        if (md != null) modelDir = md.trim();
-        dwellMinTicks = getInt(p, "dwellMinTicks", dwellMinTicks);
-        maxConsecutiveRepeats = getInt(p, "maxConsecutiveRepeats", maxConsecutiveRepeats);
-        expandCooldownTicks = getInt(p, "expandCooldownTicks", expandCooldownTicks);
-        defendCooldownTicks = getInt(p, "defendCooldownTicks", defendCooldownTicks);
-        attackCooldownTicks = getInt(p, "attackCooldownTicks", attackCooldownTicks);
-        scoutCooldownTicks = getInt(p, "scoutCooldownTicks", scoutCooldownTicks);
-        produceCooldownTicks = getInt(p, "produceCooldownTicks", produceCooldownTicks);
-        retreatCooldownTicks = getInt(p, "retreatCooldownTicks", retreatCooldownTicks);
         String ld = p.getProperty("logDir");
         if (ld != null) logDir = ld.trim();
         reportCheckpointDecisions = getInt(p, "reportCheckpointDecisions", reportCheckpointDecisions);
         observeOnly = getBool(p, "observeOnly", observeOnly);
         verboseLog = getBool(p, "verboseLog", verboseLog);
-        String fe = p.getProperty("forceInferenceError");
-        if (fe != null) forceInferenceError = fe.trim();
         maxRecentDecisions = getInt(p, "maxRecentDecisions", maxRecentDecisions);
         layer1Enabled = getBool(p, "layer1Enabled", layer1Enabled);
         enemyMovementLog = getBool(p, "enemyMovementLog", enemyMovementLog);
@@ -292,21 +255,13 @@ public final class CommanderConfig {
             tickIntervalTicks = intSys("rwcommander.tickInterval", tickIntervalTicks);
         }
         defenseRadiusPx = doubleSys("rwcommander.defenseRadiusPx", defenseRadiusPx);
-        useClassifier = boolSys("rwcommander.useClassifier", useClassifier);
-        abstainMinProb = (float) doubleSys("rwcommander.abstainMinProb", abstainMinProb);
-        abstainMargin = (float) doubleSys("rwcommander.abstainMargin", abstainMargin);
-        inferenceTimeoutMs = intSys("rwcommander.inferenceTimeoutMs", inferenceTimeoutMs);
+        savingsGoalCost = doubleSys("rwcommander.savingsGoalCost", savingsGoalCost);
         observeOnly = boolSys("rwcommander.observeOnly", observeOnly);
-        forceInferenceError = System.getProperty("rwcommander.forceInferenceError", forceInferenceError);
         testSwitchTeam = intSys("rwcommander.testSwitchTeam", testSwitchTeam);
         testSwitchTick = intSys("rwcommander.testSwitchTick", (int) testSwitchTick);
         testNewMatchTick = intSys("rwcommander.testNewMatchTick", testNewMatchTick);
         String ld = System.getProperty("rwcommander.logDir");
         if (ld != null && !ld.isEmpty()) logDir = ld;
-        String md = System.getProperty("rwcommander.modelDir");
-        if (md != null) modelDir = md;
-        int maxErrs = intSys("rwcommander.maxConsecutiveInferErrors", maxConsecutiveInferErrors);
-        maxConsecutiveInferErrors = maxErrs;
         inGameAnnounce = boolSys("rwcommander.inGameAnnounce", inGameAnnounce);
         inGameAnnounceTicks = intSys("rwcommander.inGameAnnounceTicks", inGameAnnounceTicks);
         inGameHistory = boolSys("rwcommander.inGameHistory", inGameHistory);
@@ -368,27 +323,14 @@ public final class CommanderConfig {
                 + "defenseRadiusPx=" + d.defenseRadiusPx + "\n"
                 + "retreatHpFraction=" + d.retreatHpFraction + "\n"
                 + "attackPowerRatio=" + d.attackPowerRatio + "\n"
-                + "useClassifier=" + d.useClassifier + "\n"
-                + "abstainMinProb=" + d.abstainMinProb + "\n"
-                + "abstainMargin=" + d.abstainMargin + "\n"
-                + "inferenceTimeoutMs=" + d.inferenceTimeoutMs + "\n"
-                + "maxConsecutiveInferErrors=" + d.maxConsecutiveInferErrors + "\n"
-                + "classifierThreads=" + d.classifierThreads + "\n"
+                + "savingsGoalCost=" + d.savingsGoalCost + "\n"
+                + "localOrderRadiusPx=" + d.localOrderRadiusPx + "\n"
+                + "localEnemyClusterRadiusPx=" + d.localEnemyClusterRadiusPx + "\n"
                 + "maxSummaryWords=" + d.maxSummaryWords + "\n"
-                + "modelDir=" + d.modelDir + "\n"
-                + "dwellMinTicks=" + d.dwellMinTicks + "\n"
-                + "maxConsecutiveRepeats=" + d.maxConsecutiveRepeats + "\n"
-                + "expandCooldownTicks=" + d.expandCooldownTicks + "\n"
-                + "defendCooldownTicks=" + d.defendCooldownTicks + "\n"
-                + "attackCooldownTicks=" + d.attackCooldownTicks + "\n"
-                + "scoutCooldownTicks=" + d.scoutCooldownTicks + "\n"
-                + "produceCooldownTicks=" + d.produceCooldownTicks + "\n"
-                + "retreatCooldownTicks=" + d.retreatCooldownTicks + "\n"
                 + "logDir=" + d.logDir + "\n"
                 + "reportCheckpointDecisions=" + d.reportCheckpointDecisions + "\n"
                 + "observeOnly=" + d.observeOnly + "\n"
                 + "verboseLog=" + d.verboseLog + "\n"
-                + "forceInferenceError=" + d.forceInferenceError + "\n"
                 + "maxRecentDecisions=" + d.maxRecentDecisions + "\n"
                 + "layer1Enabled=" + d.layer1Enabled + "\n"
                 + "enemyMovementLog=" + d.enemyMovementLog + "\n"

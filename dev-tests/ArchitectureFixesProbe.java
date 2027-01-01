@@ -24,7 +24,7 @@ import java.util.List;
 
 /**
  * Focused probe for the architecture fixes:
- *  - NLI default OFF (useClassifier=false)
+ *  - MobileBERT NLI removed (no useClassifier switch or NLI model classes)
  *  - real stalemate_pressure and target features 20-25 in Layer 2 / Layer 1 encoders
  *  - missing-HQ baseHpFraction == 0.0 so Layer 2 emergency still fires
  *  - removal of archMaxOnnxCandidates
@@ -73,11 +73,13 @@ public final class ArchitectureFixesProbe {
         Path root = Paths.get(args.length > 0 ? args[0] : ".");
         System.out.println("== 1. Config defaults and dead field ===");
         CommanderConfig cfg = new CommanderConfig();
-        check("useClassifier defaults to false (NLI off)", !cfg.useClassifier);
-        check("cadences default 30 / 120 / 480 ticks",
-                cfg.archEmergencyTicks == 30 && cfg.archIndividualTicks == 120 && cfg.archTeamTicks == 480);
         String configSrc = new String(Files.readAllBytes(root.resolve(
                 "rw-commander-mod/src/rwcommander/CommanderConfig.java")), StandardCharsets.UTF_8);
+        check("MobileBERT NLI config removed (no useClassifier/abstain/modelDir)",
+                !configSrc.contains("useClassifier") && !configSrc.contains("abstainMinProb")
+                        && !configSrc.contains("modelDir"));
+        check("cadences default 30 / 120 / 480 ticks",
+                cfg.archEmergencyTicks == 30 && cfg.archIndividualTicks == 120 && cfg.archTeamTicks == 480);
         check("archMaxOnnxCandidates removed from CommanderConfig.java",
                 !configSrc.contains("archMaxOnnxCandidates"));
 

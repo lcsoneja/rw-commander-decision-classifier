@@ -223,7 +223,7 @@ public final class FeasibilityGuard {
         if (!dropped.isEmpty()) {
             o.unitIds.clear();
             o.unitIds.addAll(reachable);
-            o.classifierNote = (o.classifierNote == null ? "" : o.classifierNote + "; ")
+            o.note = (o.note == null ? "" : o.note + "; ")
                     + "FeasibilityGuard dropped unreachable units " + dropped;
         }
         return Result.ok();

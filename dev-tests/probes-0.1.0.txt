@@ -1,0 +1,278 @@
+=== CommandAuthorityProbe
+== 1. Architecture authority resolution ==
+  PASS legal architecture hint is authoritative
+  PASS infeasible architecture hint deterministically aligns to a legal option
+  PASS base-under-attack emergency overrides a legal non-defend hint
+  PASS emergency falls to produce when defend is infeasible, never hold while a command is legal
+  PASS Layer-1 emergency forces L1_DEFEND over L1_HOLD
+  PASS Layer-1 emergency falls to a non-HOLD action when defend is infeasible
+== 2. Local architecture execution path (synchronous, deterministic) ==
+  PASS L2 chose the architecture hint
+  PASS L1 chose the architecture hint
+  PASS L2 emergency forces defend
+  PASS L1 emergency forces L1_DEFEND
+  PASS decision engine exposes no NLI/classifier API
+== 3. Missing architecture hint falls back to deterministic rules ==
+  PASS missing architecture hint falls back to rules and records it
+  PASS Layer 1 without hint also falls back to rules
+RESULT: 13/13 checks passed
+RC=0
+=== CommanderLogicProbe
+  PASS tick drop 1440 -> 60 restarts match
+  PASS small backwards jitter does not restart
+  PASS same tick does not restart
+  PASS advancing tick does not restart
+  PASS map change restarts
+  PASS no first observation -> no restart
+  PASS empty map paths do not trigger map change
+  PASS compass east
+  PASS compass south
+  PASS compass south-east
+  PASS compass zero -> none
+  PASS east movement classified moving
+  PASS same heading classified continues
+  PASS same heading not stopped
+  PASS same heading not changed direction
+  PASS new heading classified changedDirection
+  PASS new heading not continues
+  PASS no displacement after moving classified stopped
+  PASS stopped not moving
+  PASS stopped not continues
+  PASS below threshold is not moving
+  PASS zero dt returns default motion
+  PASS HUD overlay lines are cleared between games
+  PASS spectator can view commander log
+  PASS commander's own team can view its log
+  PASS enemy team 0 cannot view team 1 commander log
+  PASS enemy team 2 cannot view team 1 commander log
+  PASS allied team 3 (same ally group 0) can view team 0 commander log
+  PASS unknown local team cannot view team 1 commander log
+  PASS role spectator
+  PASS role own team
+  PASS role ally AI
+  PASS role enemy AI
+RESULT: 33/33 checks passed
+RC=0
+=== TargetTeam2ScopeProbe
+  PASS targetTeam=2 loads from commander.properties
+  PASS default commandedTeams is blank
+  PASS commandedTeamList is [2] -> multi-team controller inactive (single team)
+  PASS team 2 is the only controlled team; team 1 is not listed
+RESULT: 4/4 checks passed
+RC=0
+=== TeamShareProbe
+== 1. commandedTeams and per-team personality/seed ==
+  PASS commandedTeamList parses 2, 1, 2, invalid -> [1, 2]
+  PASS primary team uses team1 personality/seed
+  PASS selectTeam(2) applies team2 personality/seed
+  PASS blank commandedTeams -> only targetTeam
+== 2. Team-Layer directive sharing ==
+  PASS lowest team id (1) is leader
+  PASS leader follows its own Coordinate_Push
+  PASS ally team 2 adopts leader Coordinate_Push
+  PASS ally team 2 adopts leader Team_Defend
+  PASS different ally group does not leak directives
+  PASS stale leader directive expires to local fallback
+  PASS teamStrategyShare=false disables directive sharing
+== 3. Shared expansion claims ==
+  PASS team 1 claim at (1000,1000) is recorded
+  PASS team 1 does not see its own claim as blocking
+  PASS team 2 sees team 1's claim in the same pool
+  PASS claim radius covers a nearby resource-pool coordinate
+  PASS claim outside radius does not block
+  PASS other ally group does not see claim
+  PASS first claim wins; team 2 cannot steal the pool
+  PASS team 2 can claim a different pool
+  PASS claim expires after claim TTL
+  PASS board summary exposes leader, teams and claim count
+== 4. Claimed pool filtering ==
+  PASS ally-claimed pool is excluded from knownUnclaimedPools
+  PASS ally claim metadata is preserved
+== 5. Architecture integration ==
+  PASS team 2 architecture follows leader Coordinate_Push
+  PASS team 2 Layer 2 adopts leader directive on evaluate
+  PASS architecture evidence includes teamShare summary
+  PASS board with no teams reports leader=none
+
+RESULT: 27/27 checks passed
+RC=0
+=== Milestone1Probe
+== 1. Mod-agnostic profiler & crash-proof math ==
+  PASS broken unit gets a finite profile
+  PASS capability vector is finite in 0..1
+  PASS payback/lanchester metrics never NaN; non-negative finite or +Infinity with zero denominators
+  PASS profile contains all 6 distinct types
+  PASS hybrid/multi-label capabilities: tank scores combat_ground and mobility
+  PASS fighter scores anti_air separately from ground-only tank
+  PASS critical infrastructure ranking populated
+  PASS attack priority is normalized 0..1
+  PASS profile summary non-empty
+== 2. Tactical map topology ==
+  PASS map available
+  PASS map domain derived from terrain
+  PASS map detects resource nodes
+  PASS map summary mentions domain and chokepoints
+  PASS closest resource and choke return finite values
+  PASS retreat anchor and rally point are finite 2D points
+== 3. Feature encoder ==
+  PASS null snapshot -> 64 safe zero features
+  PASS encodes exactly 64 features
+  PASS all feature values finite and clamped 0..1
+  PASS map/resource features populated
+  PASS stalemate feature populated
+== 4. Utility AI ==
+  PASS 5 team utilities normalized 0..1
+  PASS baseUnderAttack strongly favours Team_Defend
+  PASS 7 individual utilities normalized 0..1
+  PASS stalemate pressure increases push/flank vs no stalemate
+  PASS null snapshot utilities do not throw
+  PASS blend finite at boundaries
+  PASS personality resolves: Balanced
+  PASS personality resolves: Rusher
+  PASS personality resolves: Boomer
+  PASS personality resolves: Turtle
+  PASS personality resolves: Tech_Focused
+  PASS personality resolves: Random
+  PASS Random personality resolves deterministically from rng_seed
+  PASS DecisionDecoder resolves Random personality with rng_seed
+  PASS per-AI match-start settings applied for targetTeam
+  PASS per-AI settings switch with team
+  PASS team without overrides falls back to global defaults
+== 5. Outcome Memory (in-match only) ==
+  PASS no hazard before any losses
+  PASS mass loss in sector marks zone HAZARDOUS
+  PASS hazard emits log event
+  PASS hazard level decays in 0..1
+  PASS superweapon profile is derived from stats, not name
+  PASS superweapon sighting latches threat to 1.0
+  PASS superweapon threat decays slowly (half-life = 180 s)
+  PASS reset clears Outcome Memory
+== 6. ONNX focus models & pure-Utility fallback ==
+Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at rwcommander.Milestone1Probe.main(Milestone1Probe.java:321)
+RC=1
+=== Phase1Probe
+== 1. Mod-agnostic runtime stat enrichment ==
+  PASS canAttack comes from engine flag
+  PASS range/reload/damage come from generic unit.* properties
+  PASS hit flags come from generic properties
+  PASS runtime-only profile derives real dps (50 / 0.5s = 100 dps)
+  PASS runtime-only profile keeps runtime range and reload
+  PASS declared row with canAttack=false is enriched by runtime canAttack=true
+  PASS declared row with 0 range/reload/damage derives runtime dps 100
+  PASS TSV-authoritative values win over runtime hints
+  PASS engine canAttack=false keeps runtime-only type non-attacking
+  PASS ModProfiler builds a profile for an observed runtime-only type
+  PASS profiled runtime-only type has runtime dps 100 and range 300
+  PASS runtime trait change refreshes profile (dps 100 -> 160)
+== 2. DecisionJournal architecture JSONL ==
+  PASS architecture journal file exists and is separate from commander-<match>.jsonl
+  PASS one JSON line written per architecture evaluation
+  PASS record contains tick, team, baseUnderAttack and levels
+  PASS record contains Layer 2 directive, weight, evidence and Layer 1 focus
+  PASS record contains events and teamShare evidence
+  PASS timestamps and map path serialized
+  PASS close is idempotent
+== 3. Enemy movement HUD line independent of enemyHudUpdates ==
+  PASS enemy visible + enemyHudUpdates=false still returns EYE line
+  PASS recent enemy lines are still recorded
+
+RESULT: 21/21 checks passed
+RC=0
+=== Milestone1Probe
+== 1. Mod-agnostic profiler & crash-proof math ==
+  PASS broken unit gets a finite profile
+  PASS capability vector is finite in 0..1
+  PASS payback/lanchester metrics never NaN; non-negative finite or +Infinity with zero denominators
+  PASS profile contains all 6 distinct types
+  PASS hybrid/multi-label capabilities: tank scores combat_ground and mobility
+  PASS fighter scores anti_air separately from ground-only tank
+  PASS critical infrastructure ranking populated
+  PASS attack priority is normalized 0..1
+  PASS profile summary non-empty
+== 2. Tactical map topology ==
+  PASS map available
+  PASS map domain derived from terrain
+  PASS map detects resource nodes
+  PASS map summary mentions domain and chokepoints
+  PASS closest resource and choke return finite values
+  PASS retreat anchor and rally point are finite 2D points
+== 3. Feature encoder ==
+  PASS null snapshot -> 64 safe zero features
+  PASS encodes exactly 64 features
+  PASS all feature values finite and clamped 0..1
+  PASS map/resource features populated
+  PASS stalemate feature populated
+== 4. Utility AI ==
+  PASS 5 team utilities normalized 0..1
+  PASS baseUnderAttack strongly favours Team_Defend
+  PASS 7 individual utilities normalized 0..1
+  PASS stalemate pressure increases push/flank vs no stalemate
+  PASS null snapshot utilities do not throw
+  PASS blend finite at boundaries
+  PASS personality resolves: Balanced
+  PASS personality resolves: Rusher
+  PASS personality resolves: Boomer
+  PASS personality resolves: Turtle
+  PASS personality resolves: Tech_Focused
+  PASS personality resolves: Random
+  PASS Random personality resolves deterministically from rng_seed
+  PASS DecisionDecoder resolves Random personality with rng_seed
+  PASS per-AI match-start settings applied for targetTeam
+  PASS per-AI settings switch with team
+  PASS team without overrides falls back to global defaults
+== 5. Outcome Memory (in-match only) ==
+  PASS no hazard before any losses
+  PASS mass loss in sector marks zone HAZARDOUS
+  PASS hazard emits log event
+  PASS hazard level decays in 0..1
+  PASS superweapon profile is derived from stats, not name
+  PASS superweapon sighting latches threat to 1.0
+  PASS superweapon threat decays slowly (half-life = 180 s)
+  PASS reset clears Outcome Memory
+== 6. ONNX focus models & pure-Utility fallback ==
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by ai.onnxruntime.OnnxRuntime in an unnamed module (file:/C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/dist/rw-commander-0.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+  PASS team model input size 64
+  PASS team model output size 5
+  PASS individual model input size 69
+  PASS individual model output size 7
+  PASS team probabilities valid and sum to 1
+  PASS individual probabilities valid and sum to 1
+  PASS wrong feature count rejected
+  PASS corrupt ONNX bytes rejected
+  PASS missing team model falls back to pure Utility AI
+  PASS team evidence contains mode/utility/onnx/evidence fields
+  PASS missing individual model falls back to pure Utility AI
+  PASS individual evidence contains mode/utility/onnx/features/evidence
+  PASS valid team ONNX model runs and blends (mode ONNX)
+  PASS valid individual ONNX model runs and blends (mode ONNX)
+  PASS ONNX runtime error falls back to Utility AI (ERROR_FALLBACK) without crashing
+  PASS use_onnx=false gives pure Utility AI (RULES_FALLBACK) even with model
+  PASS cadence: layer runs at tick 0
+  PASS cadence: team layer throttled before 480 ticks
+  PASS cadence: emergency interrupt respects 30-tick cooldown
+  PASS cadence: individual layer throttled before 120 ticks
+== 7. Phase 5 Clean Close ==
+  PASS model usable before close
+  PASS model close is idempotent
+== 8. Belief state, Threat matrix, Economy projection ==
+  PASS belief prior probabilities sum to 1 and are finite
+  PASS threat matrix derives composition from visible enemies only
+  PASS threat matrix ignores hidden enemies
+  PASS belief probabilities stay normalized after visible-enemy update
+  PASS economy projection is finite and credits grow with positive income
+  PASS belief scouting trigger fires when uncertain and cools down after scouting
+== 9. v2/v3 macro, tactics, and fog-of-war mechanisms ==
+  PASS hysteresis holds during lock and when margin is not met
+  PASS hysteresis switches after lock when margin is met
+  PASS emergency bypasses hysteresis lock
+  PASS randomizer uses top-K only and is reproducible from rng_seed
+  PASS personality reweights team choice and randomness=0 is strict argmax
+  PASS anti-stalemate bias switches to push when stalemate pressure rises
+  PASS belief scouting trigger is wired into live decision evidence
+RESULT: 80/80 checks passed
+RC=0

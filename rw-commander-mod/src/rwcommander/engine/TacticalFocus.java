@@ -30,6 +30,14 @@ public final class TacticalFocus {
     public final String evidence;
     public final String suggestedOptionId;
     public final long tick;
+    /** Category 1 per-factor scoring breakdown for the chosen focus. */
+    public String factorBreakdown = "";
+    /** Explicit hard feasibility gate evidence for the suggested option. */
+    public String hardFeasibility = "";
+    /** Multiplicative momentum applied to an incumbent during the selection comparison. */
+    public double momentumMultiplier = 1.0;
+    public double momentumBonus = 0.0;
+    public double switchMargin = 0.0;
 
     public TacticalFocus(String focus, String targetTypeId, float targetX, float targetY, boolean hasTarget,
                           double priority, double confidence, String mode, String evidence,

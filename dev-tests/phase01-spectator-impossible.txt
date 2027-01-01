@@ -1,0 +1,141 @@
+Running 18000 ticks at aiDifficulty=3 ...
+Finished rc=0 in 298.6s
+Engine difficulty preference in run dir: 3
+Outcome lines from engine log:
+  RustedWarfare: network:cannot send sendSystemMessage:AI - Impossible has been wiped out (Team: B), we are not a server
+
+=== REPORT: C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\dev-tests\runs\spectator-1v1-impossible\commander-logs\report-t2-20261227-110007.txt ===
+RW Commander Decision Classifier - performance report
+matchId: t2-20261227-110007
+written: 2026-12-27 11:05:04 (final)
+journal: C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\dev-tests\runs\spectator-1v1-impossible\commander-logs\commander-t2-20261227-110007.jsonl
+config: deliver=480 ticks (8.0 s), abstainMinProb=0.05, abstainMargin=0.08, useClassifier=false, observeOnly=false
+classifier: ready=false, rulesOnlyForever=false, model=none (0 bytes), unavailable=disabled in configuration (useClassifier=false)
+
+== Discovered economy (runtime data only) ==
+resources: credits=5972.95, energy=0
+production: credits=52
+capabilities: builder=true production=true income=true
+
+== Decisions ==
+decisions: 13
+mode onnx: 0 (0.0%)
+mode rules-only: 13 (100.0%)
+mode fallback-error: 0 (0.0%)
+abstentions: 0 (0.0%)
+classifier decided (ONNX, not abstained): 0 (0.0%)
+classifier differed from rules: 0
+classifier matched rules: 0
+classifier influence: none yet - no decision with 2+ legal options where the classifier did not abstain
+posture changes (command bundle to a different command bundle): 7 (4.42 per minute)
+posture change log: 1440:defend->produce | 1920:produce->defend | 3360:defend->produce | 3840:produce->defend | 4800:defend->produce | 5280:produce->attack | 5760:attack->produce
+
+== Decision latency (ms, whole decision: observation + options + classifier) ==
+count: 13
+mean: 3.56
+p50: 1.92
+p95: 19.05
+max: 19.05
+
+== Classifier latency (ms, local ONNX inference only) ==
+count: 0
+
+== Two-layer decision classifier ==
+Layer 1 (Single AI Control) decisions: 13
+Layer 1 mode onnx: 0 (0.0%)
+Layer 1 mode rules-only: 13 (100.0%)
+Layer 1 mode fallback-error: 0 (0.0%)
+Layer 1 abstentions: 0 (0.0%)
+Layer 1 classifier decided: 0 (0.0%)
+Layer 1 classifier differed from rules: 0
+Layer 1 classifier matched rules: 0
+Layer 1 orders submitted: 13
+Layer 1 orders failed: 0
+Layer 1 orders vetoed at submit: 0
+
+== Layer 1 latency (ms, whole layer 1 cycle) ==
+count: 13
+mean: -1.00
+p50: -1.00
+p95: -1.00
+max: -1.00
+
+== Layer 1 classifier latency (ms, local ONNX inference only) ==
+count: 0
+Layer 1 bundles:
+L1_DEFEND: 10
+L1_ENGAGE: 3
+
+== Enemy movement monitor (fog-legal: visible enemies only) ==
+enemy samples logged: 103
+enemy observations: 418
+moving observations: 61
+movement continues: 36
+movement stopped: 15
+direction changes: 9
+lost sight: 8
+enemy movement log: C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\dev-tests\runs\spectator-1v1-impossible\commander-logs\enemy-movement-t2-20261227-110007.jsonl
+last enemy line: 2 visible, 0 moving | builder stationary | extractorT1 stationary
+
+== Veto counts by reason ==
+dwell: 3
+repeat cap: 2
+cooldown: 1
+
+== Decision bundles ==
+expand: 0
+defend: 8
+produce: 4
+scout: 0
+attack: 1
+retreat: 0
+hold: 0
+
+== Fog audit ==
+max raw->visible enemy drop in one cycle: 0
+decisions with stale (not visible) tracks acted on: 6
+lowest track confidence seen: 0.20
+last fog note: fog disabled on map (fog disabled on map)
+last audit: rawEnemies=0 visibleEnemies=0 remembered=2 rawPools=9 knownPools=9
+
+== Orders ==
+orders submitted: 36
+orders failed: 0
+orders vetoed at submit: 0
+control orders submitted: 10
+control orders failed: 0
+
+== Terrain, domain and control ==
+blocked_unreachable_builds: 0
+domain_redirect_count: 0
+idle_combat_unit_ratio: 0.143 (14.3%)
+catastrophic_aoe_threat: false
+
+== Match outcome (end / last known) ==
+ticks observed: 60 -> 5760 (95.0 s)
+own credits: 6374
+own units: 12
+own combat power: 4550
+visible enemy units at end: 2
+visible enemy power at end: 1200
+enemy credits: not available (fog-legal observation only)
+bases built: 1
+bases lost: 0
+units produced: 8
+units lost: 0
+last chosen: produce
+last summary: Situation at tick 5760 (96.0 s). Economy: 6374 credits, 8 net credits change per minute, 9 known resource pools (8 unclaimed). Own forces: 2 buildings, 3 builders, 7 combat units, total combat power 4550. Types: 1x commandCenter, 3x builder, 1x c_tank, 6x scout, 1x c_turret_t1. Visible enemies (2, total power 1200): - builder hp 170/170 at 1564 px from base, stationary. - extractorT1 hp 800/800 at 1643 px from base, stationary. Counters for builder: c_tank (score 50.00), scout (score 50.00). Counters for extractorT1: c_tank (score 40.00), scout (score 40.00). Not visible now (remembered, could be outdated): - extractorT1 last seen 24.0 s ago, confidence 0.20, 340 px from base. Rules: the fog of war is disabled on this map, but only currently observed facts are listed; only legal and priced options are supplied; commander decisions happen every 8.0 s.
+
+== Errors ==
+error count: 0
+last error: (none)
+consecutive inference errors: 0
+last classifier error: (none)
+
+== Recent decisions ==
+tick 60: defend [rules-only (classifier disabled in configuration) authority=architecture-emergency, 19 ms] -> accepted | tick 480: defend [rules-only (classifier disabled in configuration) authority=architecture-emergency, 4 ms] -> accepted | tick 960: defend [rules-only (classifier disabled in configuration) authority=architecture-emergency, 5 ms] -> accepted | tick 1440: produce [rules-only (classifier disabled in configuration) authority=architecture-emergency, 3 ms] -> accepted | tick 1920: defend [rules-only (classifier disabled in configuration) authority=architecture-emergency, 4 ms] -> accepted | tick 2400: defend [rules-only (classifier disabled in configuration) authority=architecture-emergency, 1 ms] -> accepted | tick 2880: defend [rules-only (classifier disabled in configuration) authority=architecture-emergency, 2 ms] -> accepted | tick 3360: produce [rules-only (classifier disabled in configuration) authority=architecture-emergency, 2 ms] -> accepted | tick 3840: defend [rules-only (classifier disabled in configuration) authority=architecture-emergency, 2 ms] -> accepted | tick 4320: defend [rules-only (classifier disabled in configuration) authority=architecture-emergency, 1 ms] -> accepted | tick 4800: produce [rules-only (classifier disabled in configuration) authority=architecture, 1 ms] -> accepted | tick 5280: attack [rules-only (classifier disabled in configuration) authority=architecture, 1 ms] -> accepted | tick 5760: produce [rules-only (classifier disabled in configuration) authority=architecture, 1 ms] -> accepted
+
+== Recent Layer 1 decisions ==
+tick 60: L1_DEFEND [rules-only (classifier disabled in configuration) authority=architecture-emergency, -1 ms] -> accepted | tick 480: L1_DEFEND [rules-only (classifier disabled in configuration) authority=architecture-emergency, -1 ms] -> accepted | tick 960: L1_DEFEND [rules-only (classifier disabled in configuration) authority=architecture-emergency, -1 ms] -> accepted | tick 1440: L1_DEFEND [rules-only (classifier disabled in configuration) authority=architecture-emergency, -1 ms] -> accepted | tick 1920: L1_DEFEND [rules-only (classifier disabled in configuration) authority=architecture-emergency, -1 ms] -> accepted | tick 2400: L1_DEFEND [rules-only (classifier disabled in configuration) authority=architecture-emergency, -1 ms] -> accepted | tick 2880: L1_DEFEND [rules-only (classifier disabled in configuration) authority=architecture-emergency, -1 ms] -> accepted | tick 3360: L1_DEFEND [rules-only (classifier disabled in configuration) authority=architecture-emergency, -1 ms] -> accepted | tick 3840: L1_DEFEND [rules-only (classifier disabled in configuration) authority=architecture-emergency, -1 ms] -> accepted | tick 4320: L1_DEFEND [rules-only (classifier disabled in configuration) authority=architecture-emergency, -1 ms] -> accepted | tick 4800: L1_ENGAGE [rules-only (classifier disabled in configuration) authority=architecture, -1 ms] -> accepted | tick 5280: L1_ENGAGE [rules-only (classifier disabled in configuration) authority=architecture, -1 ms] -> accepted | tick 5760: L1_ENGAGE [rules-only (classifier disabled in configuration) authority=architecture, -1 ms] -> accepted
+
+Journal entries: 13; first tick=60; last tick=5760

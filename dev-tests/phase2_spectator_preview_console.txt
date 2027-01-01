@@ -1,0 +1,13 @@
+
+== BENCHMARK SUMMARY ==
+bench-kingmiddle-t1-observe-s20261228: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=none/undetermined outcome=UNKNOWN globalSeed=417671944 ticks=36000 decisions=83 L2hold=6/83 L1hold=32/83 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20261228: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=B (teamId=1) outcome=WON globalSeed=260875743 ticks=4320 decisions=9 L2hold=0/9 L1hold=0/9 failedOrders=0 errors=0 sweepers=3/103
+bench-kingmiddle-t2-observe-s20261228: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=C (teamId=2) outcome=WON globalSeed=758439264 ticks=8160 decisions=18 L2hold=0/18 L1hold=0/18 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20261228: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=C (teamId=2) outcome=WON globalSeed=471970167 ticks=6720 decisions=14 L2hold=0/14 L1hold=0/14 failedOrders=0 errors=0 sweepers=5/130
+bench-kingmiddle-t1-observe-s20261229: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=B (teamId=1) outcome=WON globalSeed=674356409 ticks=31680 decisions=66 L2hold=2/66 L1hold=23/66 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20261229: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=B (teamId=1) outcome=WON globalSeed=528890887 ticks=8640 decisions=18 L2hold=7/18 L1hold=10/18 failedOrders=0 errors=0 sweepers=9/114
+bench-kingmiddle-t2-observe-s20261229: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=B (teamId=1) outcome=LOST globalSeed=45337272 ticks=4410 decisions=11 L2hold=1/11 L1hold=1/11 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20261229: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=C (teamId=2) outcome=WON globalSeed=486021763 ticks=7680 decisions=16 L2hold=0/16 L1hold=0/16 failedOrders=0 errors=0 sweepers=6/114
+Report: C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\PHASE2_BENCHMARK_REPORT.md
+JSON: C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\PHASE2_BENCHMARK_RESULTS.json
+RUN_COUNT=8

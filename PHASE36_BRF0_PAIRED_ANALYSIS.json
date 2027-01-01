@@ -1,0 +1,655 @@
+{
+  "date": "2026-12-30T12:35:39",
+  "jarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dist\\rw-commander.jar",
+  "jarSha256": "98fc934a9da01248f9e295a3c6ad63d9b5e01fcca1353ed451ae24ae5a592cb8",
+  "overridePath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\rwcommander-scoring.brf0.properties",
+  "controlSource": [
+    "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\PHASE36_ECONOMY_LARGE_BATCH1_RESULTS.json",
+    "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\PHASE36_ECONOMY_LARGE_BATCH2_RESULTS.json",
+    "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\PHASE36_ECONOMY_LARGE_BATCH3_RESULTS.json"
+  ],
+  "candidateSource": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\PHASE36_BRF0_CANDIDATE_RESULTS.json",
+  "control": {
+    "n": 100,
+    "outcomes": {
+      "win": 73,
+      "loss": 26,
+      "unknown": 1
+    },
+    "decided": 99,
+    "decidedWins": 73,
+    "decidedPct": 73.73737373737374,
+    "decidedCi": [
+      64.29956284754338,
+      81.40185031691331
+    ],
+    "winSharePct": 73.0,
+    "winShareCi": [
+      63.56788323205499,
+      80.73041585042365
+    ],
+    "decisions": 2005,
+    "l1HoldCount": 491,
+    "l1HoldPct": 24.48877805486284,
+    "l2HoldCount": 168,
+    "l2HoldPct": 8.379052369077307,
+    "avgTicks": 9404.4,
+    "totalTicks": 940440,
+    "failedOrders": 0,
+    "errors": 0,
+    "acceptedOrders": 542,
+    "acceptedCredits": 328450.0,
+    "acceptedByFamily": {
+      "expand": {
+        "orders": 230,
+        "credits": 159350.0
+      },
+      "produce": {
+        "orders": 312,
+        "credits": 169100.0
+      }
+    },
+    "ordersPerMatch": 5.42,
+    "creditsPerMatch": 3284.5,
+    "ordersPerDecision": 0.27032418952618453,
+    "creditsPerDecision": 163.8154613466334,
+    "ordersPer1000Ticks": 0.5763259750754965,
+    "creditsPer1000Ticks": 349.25141423163626,
+    "deferredEvents": 427,
+    "deferredByFamily": {
+      "expand": 243,
+      "produce": 184
+    },
+    "qualityBlocked": 267,
+    "reserveBlocked": 160,
+    "laterSameFamilyAccepted": 41,
+    "neverLaterSameFamilyAccepted": 386,
+    "episodes": 95,
+    "recoveredEpisodes": 30,
+    "lostEpisodes": 65,
+    "deferralDecisions": 243,
+    "holdAfterDeferral": 124,
+    "holdAfterDeferralPct": 51.02880658436214,
+    "byTeam": {
+      "1": {
+        "loss": 13,
+        "win": 37
+      },
+      "2": {
+        "loss": 13,
+        "win": 36,
+        "unknown": 1
+      }
+    }
+  },
+  "candidate": {
+    "n": 100,
+    "outcomes": {
+      "win": 69,
+      "loss": 25,
+      "unknown": 6
+    },
+    "decided": 94,
+    "decidedWins": 69,
+    "decidedPct": 73.40425531914893,
+    "decidedCi": [
+      63.682321803309335,
+      81.28838951921409
+    ],
+    "winSharePct": 69.0,
+    "winShareCi": [
+      59.37394428051057,
+      77.22030278762395
+    ],
+    "decisions": 2265,
+    "l1HoldCount": 616,
+    "l1HoldPct": 27.19646799116998,
+    "l2HoldCount": 140,
+    "l2HoldPct": 6.181015452538631,
+    "avgTicks": 10467.0,
+    "totalTicks": 1046700,
+    "failedOrders": 0,
+    "errors": 0,
+    "acceptedOrders": 796,
+    "acceptedCredits": 639200.0,
+    "acceptedByFamily": {
+      "expand": {
+        "orders": 340,
+        "credits": 376800.0
+      },
+      "produce": {
+        "orders": 456,
+        "credits": 262400.0
+      }
+    },
+    "ordersPerMatch": 7.96,
+    "creditsPerMatch": 6392.0,
+    "ordersPerDecision": 0.35143487858719646,
+    "creditsPerDecision": 282.2075055187638,
+    "ordersPer1000Ticks": 0.760485334861947,
+    "creditsPer1000Ticks": 610.6811884971817,
+    "deferredEvents": 429,
+    "deferredByFamily": {
+      "expand": 241,
+      "produce": 188
+    },
+    "qualityBlocked": 188,
+    "reserveBlocked": 241,
+    "laterSameFamilyAccepted": 33,
+    "neverLaterSameFamilyAccepted": 396,
+    "episodes": 77,
+    "recoveredEpisodes": 27,
+    "lostEpisodes": 50,
+    "deferralDecisions": 243,
+    "holdAfterDeferral": 71,
+    "holdAfterDeferralPct": 29.218106995884774,
+    "byTeam": {
+      "1": {
+        "loss": 11,
+        "win": 35,
+        "unknown": 4
+      },
+      "2": {
+        "win": 34,
+        "loss": 14,
+        "unknown": 2
+      }
+    }
+  },
+  "observerBaseline": {
+    "n": 100,
+    "outcomes": {
+      "win": 28,
+      "loss": 30,
+      "unknown": 42
+    },
+    "decided": 58,
+    "decidedPct": 48.275862068965516,
+    "decidedCi": [
+      35.92818542405501,
+      60.837738216590544
+    ],
+    "winSharePct": 28.0,
+    "winShareCi": [
+      20.13968521118621,
+      37.48802870992116
+    ]
+  },
+  "verification": {
+    "jarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dist\\rw-commander.jar",
+    "jarSha256": "98fc934a9da01248f9e295a3c6ad63d9b5e01fcca1353ed451ae24ae5a592cb8",
+    "jarUnchanged": true,
+    "controlReportsChecked": 100,
+    "controlPolicyMismatches": 0,
+    "candidateReportsChecked": 100,
+    "candidatePolicyMismatches": 0,
+    "candidateJarCopiesChecked": 100,
+    "candidateJarCopyMismatches": 0
+  },
+  "mechanismByOutcome": {
+    "win": {
+      "control": {
+        "n": 73,
+        "outcomes": {
+          "win": 73,
+          "loss": 0,
+          "unknown": 0
+        },
+        "decided": 73,
+        "decidedWins": 73,
+        "decidedPct": 100.0,
+        "decidedCi": [
+          95.00079920442688,
+          99.99999999999997
+        ],
+        "winSharePct": 100.0,
+        "winShareCi": [
+          95.00079920442688,
+          99.99999999999997
+        ],
+        "decisions": 1173,
+        "l1HoldCount": 70,
+        "l1HoldPct": 5.967604433077579,
+        "l2HoldCount": 8,
+        "l2HoldPct": 0.6820119352088662,
+        "avgTicks": 7627.397260273972,
+        "totalTicks": 556800,
+        "failedOrders": 0,
+        "errors": 0,
+        "acceptedOrders": 244,
+        "acceptedCredits": 131450.0,
+        "acceptedByFamily": {
+          "expand": {
+            "orders": 17,
+            "credits": 11300.0
+          },
+          "produce": {
+            "orders": 227,
+            "credits": 120150.0
+          }
+        },
+        "ordersPerMatch": 3.3424657534246576,
+        "creditsPerMatch": 1800.6849315068494,
+        "ordersPerDecision": 0.20801364023870417,
+        "creditsPerDecision": 112.06308610400681,
+        "ordersPer1000Ticks": 0.4382183908045977,
+        "creditsPer1000Ticks": 236.08117816091954,
+        "deferredEvents": 136,
+        "deferredByFamily": {
+          "expand": 75,
+          "produce": 61
+        },
+        "qualityBlocked": 74,
+        "reserveBlocked": 62,
+        "laterSameFamilyAccepted": 14,
+        "neverLaterSameFamilyAccepted": 122,
+        "episodes": 49,
+        "recoveredEpisodes": 13,
+        "lostEpisodes": 36,
+        "deferralDecisions": 75,
+        "holdAfterDeferral": 4,
+        "holdAfterDeferralPct": 5.333333333333333,
+        "byTeam": {
+          "1": {
+            "win": 37
+          },
+          "2": {
+            "win": 36
+          }
+        }
+      },
+      "candidate": {
+        "n": 69,
+        "outcomes": {
+          "win": 69,
+          "loss": 0,
+          "unknown": 0
+        },
+        "decided": 69,
+        "decidedWins": 69,
+        "decidedPct": 100.0,
+        "decidedCi": [
+          94.72627418109482,
+          100.0
+        ],
+        "winSharePct": 100.0,
+        "winShareCi": [
+          94.72627418109482,
+          100.0
+        ],
+        "decisions": 1048,
+        "l1HoldCount": 84,
+        "l1HoldPct": 8.01526717557252,
+        "l2HoldCount": 10,
+        "l2HoldPct": 0.9541984732824428,
+        "avgTicks": 7193.04347826087,
+        "totalTicks": 496320,
+        "failedOrders": 0,
+        "errors": 0,
+        "acceptedOrders": 247,
+        "acceptedCredits": 133200.0,
+        "acceptedByFamily": {
+          "expand": {
+            "orders": 21,
+            "credits": 14500.0
+          },
+          "produce": {
+            "orders": 226,
+            "credits": 118700.0
+          }
+        },
+        "ordersPerMatch": 3.579710144927536,
+        "creditsPerMatch": 1930.4347826086957,
+        "ordersPerDecision": 0.23568702290076335,
+        "creditsPerDecision": 127.09923664122137,
+        "ordersPer1000Ticks": 0.4976627981947131,
+        "creditsPer1000Ticks": 268.3752417794971,
+        "deferredEvents": 97,
+        "deferredByFamily": {
+          "expand": 66,
+          "produce": 31
+        },
+        "qualityBlocked": 30,
+        "reserveBlocked": 67,
+        "laterSameFamilyAccepted": 19,
+        "neverLaterSameFamilyAccepted": 78,
+        "episodes": 46,
+        "recoveredEpisodes": 14,
+        "lostEpisodes": 32,
+        "deferralDecisions": 66,
+        "holdAfterDeferral": 3,
+        "holdAfterDeferralPct": 4.545454545454546,
+        "byTeam": {
+          "1": {
+            "win": 35
+          },
+          "2": {
+            "win": 34
+          }
+        }
+      }
+    },
+    "loss": {
+      "control": {
+        "n": 26,
+        "outcomes": {
+          "win": 0,
+          "loss": 26,
+          "unknown": 0
+        },
+        "decided": 26,
+        "decidedWins": 0,
+        "decidedPct": 0.0,
+        "decidedCi": [
+          0.0,
+          12.87289218592153
+        ],
+        "winSharePct": 0.0,
+        "winShareCi": [
+          0.0,
+          12.87289218592153
+        ],
+        "decisions": 753,
+        "l1HoldCount": 401,
+        "l1HoldPct": 53.253652058432934,
+        "l2HoldCount": 158,
+        "l2HoldPct": 20.98273572377158,
+        "avgTicks": 13370.76923076923,
+        "totalTicks": 347640,
+        "failedOrders": 0,
+        "errors": 0,
+        "acceptedOrders": 252,
+        "acceptedCredits": 169450.0,
+        "acceptedByFamily": {
+          "expand": {
+            "orders": 203,
+            "credits": 141450.0
+          },
+          "produce": {
+            "orders": 49,
+            "credits": 28000.0
+          }
+        },
+        "ordersPerMatch": 9.692307692307692,
+        "creditsPerMatch": 6517.307692307692,
+        "ordersPerDecision": 0.3346613545816733,
+        "creditsPerDecision": 225.0332005312085,
+        "ordersPer1000Ticks": 0.7248878149810148,
+        "creditsPer1000Ticks": 487.42952479576576,
+        "deferredEvents": 276,
+        "deferredByFamily": {
+          "expand": 160,
+          "produce": 116
+        },
+        "qualityBlocked": 189,
+        "reserveBlocked": 87,
+        "laterSameFamilyAccepted": 14,
+        "neverLaterSameFamilyAccepted": 262,
+        "episodes": 37,
+        "recoveredEpisodes": 10,
+        "lostEpisodes": 27,
+        "deferralDecisions": 160,
+        "holdAfterDeferral": 118,
+        "holdAfterDeferralPct": 73.75,
+        "byTeam": {
+          "1": {
+            "loss": 13
+          },
+          "2": {
+            "loss": 13
+          }
+        }
+      },
+      "candidate": {
+        "n": 25,
+        "outcomes": {
+          "win": 0,
+          "loss": 25,
+          "unknown": 0
+        },
+        "decided": 25,
+        "decidedWins": 0,
+        "decidedPct": 0.0,
+        "decidedCi": [
+          1.3877787807814457e-15,
+          13.319225093904846
+        ],
+        "winSharePct": 0.0,
+        "winShareCi": [
+          1.3877787807814457e-15,
+          13.319225093904846
+        ],
+        "decisions": 739,
+        "l1HoldCount": 329,
+        "l1HoldPct": 44.51962110960758,
+        "l2HoldCount": 104,
+        "l2HoldPct": 14.073071718538566,
+        "avgTicks": 13375.2,
+        "totalTicks": 334380,
+        "failedOrders": 0,
+        "errors": 0,
+        "acceptedOrders": 242,
+        "acceptedCredits": 303900.0,
+        "acceptedByFamily": {
+          "expand": {
+            "orders": 185,
+            "credits": 269600.0
+          },
+          "produce": {
+            "orders": 57,
+            "credits": 34300.0
+          }
+        },
+        "ordersPerMatch": 9.68,
+        "creditsPerMatch": 12156.0,
+        "ordersPerDecision": 0.3274695534506089,
+        "creditsPerDecision": 411.2313937753721,
+        "ordersPer1000Ticks": 0.7237274956636163,
+        "creditsPer1000Ticks": 908.8462228602189,
+        "deferredEvents": 320,
+        "deferredByFamily": {
+          "expand": 167,
+          "produce": 153
+        },
+        "qualityBlocked": 158,
+        "reserveBlocked": 162,
+        "laterSameFamilyAccepted": 4,
+        "neverLaterSameFamilyAccepted": 316,
+        "episodes": 20,
+        "recoveredEpisodes": 4,
+        "lostEpisodes": 16,
+        "deferralDecisions": 167,
+        "holdAfterDeferral": 63,
+        "holdAfterDeferralPct": 37.724550898203596,
+        "byTeam": {
+          "1": {
+            "loss": 11
+          },
+          "2": {
+            "loss": 14
+          }
+        }
+      }
+    },
+    "unknown": {
+      "control": {
+        "n": 1,
+        "outcomes": {
+          "win": 0,
+          "loss": 0,
+          "unknown": 1
+        },
+        "decided": 0,
+        "decidedWins": 0,
+        "decidedPct": null,
+        "decidedCi": [
+          0.0,
+          0.0
+        ],
+        "winSharePct": 0.0,
+        "winShareCi": [
+          0.0,
+          79.34506856227625
+        ],
+        "decisions": 79,
+        "l1HoldCount": 20,
+        "l1HoldPct": 25.31645569620253,
+        "l2HoldCount": 2,
+        "l2HoldPct": 2.5316455696202533,
+        "avgTicks": 36000.0,
+        "totalTicks": 36000,
+        "failedOrders": 0,
+        "errors": 0,
+        "acceptedOrders": 46,
+        "acceptedCredits": 27550.0,
+        "acceptedByFamily": {
+          "expand": {
+            "orders": 10,
+            "credits": 6600.0
+          },
+          "produce": {
+            "orders": 36,
+            "credits": 20950.0
+          }
+        },
+        "ordersPerMatch": 46.0,
+        "creditsPerMatch": 27550.0,
+        "ordersPerDecision": 0.5822784810126582,
+        "creditsPerDecision": 348.73417721518985,
+        "ordersPer1000Ticks": 1.2777777777777777,
+        "creditsPer1000Ticks": 765.2777777777778,
+        "deferredEvents": 15,
+        "deferredByFamily": {
+          "expand": 8,
+          "produce": 7
+        },
+        "qualityBlocked": 4,
+        "reserveBlocked": 11,
+        "laterSameFamilyAccepted": 13,
+        "neverLaterSameFamilyAccepted": 2,
+        "episodes": 9,
+        "recoveredEpisodes": 7,
+        "lostEpisodes": 2,
+        "deferralDecisions": 8,
+        "holdAfterDeferral": 2,
+        "holdAfterDeferralPct": 25.0,
+        "byTeam": {
+          "1": {},
+          "2": {
+            "unknown": 1
+          }
+        }
+      },
+      "candidate": {
+        "n": 6,
+        "outcomes": {
+          "win": 0,
+          "loss": 0,
+          "unknown": 6
+        },
+        "decided": 0,
+        "decidedWins": 0,
+        "decidedPct": null,
+        "decidedCi": [
+          0.0,
+          0.0
+        ],
+        "winSharePct": 0.0,
+        "winShareCi": [
+          2.7755575615628914e-15,
+          39.033428790216526
+        ],
+        "decisions": 478,
+        "l1HoldCount": 203,
+        "l1HoldPct": 42.46861924686193,
+        "l2HoldCount": 26,
+        "l2HoldPct": 5.439330543933054,
+        "avgTicks": 36000.0,
+        "totalTicks": 216000,
+        "failedOrders": 0,
+        "errors": 0,
+        "acceptedOrders": 307,
+        "acceptedCredits": 202100.0,
+        "acceptedByFamily": {
+          "expand": {
+            "orders": 134,
+            "credits": 92700.0
+          },
+          "produce": {
+            "orders": 173,
+            "credits": 109400.0
+          }
+        },
+        "ordersPerMatch": 51.166666666666664,
+        "creditsPerMatch": 33683.333333333336,
+        "ordersPerDecision": 0.6422594142259415,
+        "creditsPerDecision": 422.8033472803347,
+        "ordersPer1000Ticks": 1.4212962962962963,
+        "creditsPer1000Ticks": 935.6481481481482,
+        "deferredEvents": 12,
+        "deferredByFamily": {
+          "expand": 8,
+          "produce": 4
+        },
+        "qualityBlocked": 0,
+        "reserveBlocked": 12,
+        "laterSameFamilyAccepted": 10,
+        "neverLaterSameFamilyAccepted": 2,
+        "episodes": 11,
+        "recoveredEpisodes": 9,
+        "lostEpisodes": 2,
+        "deferralDecisions": 10,
+        "holdAfterDeferral": 5,
+        "holdAfterDeferralPct": 50.0,
+        "byTeam": {
+          "1": {
+            "unknown": 4
+          },
+          "2": {
+            "unknown": 2
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "pairs": 100,
+    "controlWins": 73,
+    "candidateWins": 69,
+    "controlDecided": 99,
+    "candidateDecided": 94,
+    "winDiscordantControlWinCandidateNot": 23,
+    "winDiscordantControlNotCandidateWin": 19,
+    "mcnemarWinVsNotWinP": 0.6439689563703723,
+    "bothDecidedPairs": 94,
+    "decidedDiscordantControlWinCandidateLoss": 19,
+    "decidedDiscordantControlLossCandidateWin": 19,
+    "mcnemarBothDecidedP": 1.0,
+    "fisherDecidedOddsRatio": 0.983013698630137,
+    "fisherDecidedP": 1.0,
+    "fisherWinShareOddsRatio": 0.8232434821034026,
+    "fisherWinShareP": 0.6403576278943901,
+    "decidedRateDiffPp": -0.33311841822479815,
+    "decidedRateDiffCiPp": [
+      -12.851063829787224,
+      12.396873643074258
+    ],
+    "winShareDiffPp": -4.0,
+    "winShareDiffCiPp": [
+      -17.0,
+      9.0
+    ]
+  },
+  "decision": {
+    "materialActivity": true,
+    "materialDeferral": true,
+    "guardrails": false,
+    "materialMechanism": false,
+    "nonInferior": false,
+    "adopt": false,
+    "orderChangePct": 46.86346863468635,
+    "creditChangePct": 94.61105191048865,
+    "lostEpisodeChangePct": -23.076923076923077,
+    "deferredEventChangePct": 0.468384074941452
+  }
+}

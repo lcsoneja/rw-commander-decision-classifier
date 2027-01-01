@@ -116,7 +116,7 @@ public final class CommanderArchitecture {
         loaded = true;
         closed = false;
         try {
-            loadedModels = FocusModelLoader.load(api, cfg == null ? "" : cfg.modelDir, launchDir);
+            loadedModels = FocusModelLoader.load(api, launchDir);
             String error = loadedModels.error == null ? "" : loadedModels.error;
             if (loadedModels.team != null) {
                 layer2Controller.setModel(loadedModels.team, error);
@@ -327,6 +327,7 @@ public final class CommanderArchitecture {
             profile = rr.profile;
             if (rr.changed) lastProfileNote = rr.note;
         }
+        snap.profile = profile;
         refreshMap(mapPath);
         snap.tacticalMap = tacticalMap;
         threat = opponentModel.summarize(snap, profile, snap.stats);
@@ -494,6 +495,16 @@ public final class CommanderArchitecture {
         TeamStrategyBoard.SharedDirective shared = teamBoard.resolve(allyGroup, teamId, tick, local);
         if (shared != null && shared.directive != null) return shared.directive;
         return local;
+    }
+
+    /** Latest Layer 2 directive (null before the first Layer 2 evaluation). */
+    public TeamDirective lastTeamDirective() {
+        return lastLayer2 == null ? null : lastLayer2.directive;
+    }
+
+    /** Latest Layer 1 focus (null before the first Layer 1 evaluation). */
+    public TacticalFocus lastIndividualFocus() {
+        return lastLayer1 == null ? null : lastLayer1.focus;
     }
 
     /** Option id hint from the latest Layer 2 focus (empty when none ran). */

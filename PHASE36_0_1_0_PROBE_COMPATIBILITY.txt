@@ -1,0 +1,107 @@
+CP=dist/rw-commander-0.1.0.jar;rwx/mod-api/build/libs/mod-api-1.2.1.jar;libs/onnxruntime-1.32.0.jar;rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar
+=== ArchitectureFixesProbe
+CMD: tools/jdk-25.0.5.1+2/bin/javac.exe -encoding UTF-8 -cp "dist/rw-commander-0.1.0.jar;rwx/mod-api/build/libs/mod-api-1.2.1.jar;libs/onnxruntime-1.32.0.jar;rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar" -d dev-tests/classes-0.1.0 dev-tests/ArchitectureFixesProbe.java
+RC=0
+COMPILE_OK
+=== CommandAuthorityProbe
+CMD: tools/jdk-25.0.5.1+2/bin/javac.exe -encoding UTF-8 -cp "dist/rw-commander-0.1.0.jar;rwx/mod-api/build/libs/mod-api-1.2.1.jar;libs/onnxruntime-1.32.0.jar;rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar" -d dev-tests/classes-0.1.0 dev-tests/CommandAuthorityProbe.java
+RC=0
+COMPILE_OK
+=== CommanderLogicProbe
+CMD: tools/jdk-25.0.5.1+2/bin/javac.exe -encoding UTF-8 -cp "dist/rw-commander-0.1.0.jar;rwx/mod-api/build/libs/mod-api-1.2.1.jar;libs/onnxruntime-1.32.0.jar;rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar" -d dev-tests/classes-0.1.0 dev-tests/CommanderLogicProbe.java
+RC=0
+COMPILE_OK
+=== MemoryProbe
+CMD: tools/jdk-25.0.5.1+2/bin/javac.exe -encoding UTF-8 -cp "dist/rw-commander-0.1.0.jar;rwx/mod-api/build/libs/mod-api-1.2.1.jar;libs/onnxruntime-1.32.0.jar;rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar" -d dev-tests/classes-0.1.0 dev-tests/MemoryProbe.java
+RC=0
+COMPILE_OK
+=== Milestone1Probe
+CMD: tools/jdk-25.0.5.1+2/bin/javac.exe -encoding UTF-8 -cp "dist/rw-commander-0.1.0.jar;rwx/mod-api/build/libs/mod-api-1.2.1.jar;libs/onnxruntime-1.32.0.jar;rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar" -d dev-tests/classes-0.1.0 dev-tests/Milestone1Probe.java
+RC=0
+COMPILE_OK
+=== OnnxProbe
+CMD: tools/jdk-25.0.5.1+2/bin/javac.exe -encoding UTF-8 -cp "dist/rw-commander-0.1.0.jar;rwx/mod-api/build/libs/mod-api-1.2.1.jar;libs/onnxruntime-1.32.0.jar;rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar" -d dev-tests/classes-0.1.0 dev-tests/OnnxProbe.java
+RC=0
+COMPILE_OK
+=== Phase1FixesProbe
+CMD: tools/jdk-25.0.5.1+2/bin/javac.exe -encoding UTF-8 -cp "dist/rw-commander-0.1.0.jar;rwx/mod-api/build/libs/mod-api-1.2.1.jar;libs/onnxruntime-1.32.0.jar;rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar" -d dev-tests/classes-0.1.0 dev-tests/Phase1FixesProbe.java
+RC=1
+dev-tests\Phase1FixesProbe.java:108: error: method validate in class Validator cannot be applied to given types;
+        validator.validate(base, illegal);
+                 ^
+  required: ObservationSnapshot,List<DecisionOption>,Map<String,Long>,long,String,long,int,boolean
+  found:    ObservationSnapshot,List<DecisionOption>
+  reason: actual and formal argument lists differ in length
+dev-tests\Phase1FixesProbe.java:120: error: method validate in class Validator cannot be applied to given types;
+        validator.validate(base, outside);
+=== Phase1Probe
+CMD: tools/jdk-25.0.5.1+2/bin/javac.exe -encoding UTF-8 -cp "dist/rw-commander-0.1.0.jar;rwx/mod-api/build/libs/mod-api-1.2.1.jar;libs/onnxruntime-1.32.0.jar;rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar" -d dev-tests/classes-0.1.0 dev-tests/Phase1Probe.java
+RC=0
+COMPILE_OK
+=== Phase35Probe
+CMD: tools/jdk-25.0.5.1+2/bin/javac.exe -encoding UTF-8 -cp "dist/rw-commander-0.1.0.jar;rwx/mod-api/build/libs/mod-api-1.2.1.jar;libs/onnxruntime-1.32.0.jar;rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar" -d dev-tests/classes-0.1.0 dev-tests/Phase35Probe.java
+RC=1
+dev-tests\Phase35Probe.java:12: error: cannot find symbol
+import rwcommander.engine.DecisionScoring;
+                         ^
+  symbol:   class DecisionScoring
+  location: package rwcommander.engine
+dev-tests\Phase35Probe.java:13: error: cannot find symbol
+import rwcommander.engine.HardFeasibilityGate;
+                         ^
+=== Phase36Probe
+CMD: tools/jdk-25.0.5.1+2/bin/javac.exe -encoding UTF-8 -cp "dist/rw-commander-0.1.0.jar;rwx/mod-api/build/libs/mod-api-1.2.1.jar;libs/onnxruntime-1.32.0.jar;rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar" -d dev-tests/classes-0.1.0 dev-tests/Phase36Probe.java
+RC=1
+dev-tests\Phase36Probe.java:16: error: cannot find symbol
+import rwcommander.engine.EconomyQuality;
+                         ^
+  symbol:   class EconomyQuality
+  location: package rwcommander.engine
+dev-tests\Phase36Probe.java:17: error: cannot find symbol
+import rwcommander.engine.ScoringConfig;
+                         ^
+=== Phase37EquivalenceProbe
+CMD: tools/jdk-25.0.5.1+2/bin/javac.exe -encoding UTF-8 -cp "dist/rw-commander-0.1.0.jar;rwx/mod-api/build/libs/mod-api-1.2.1.jar;libs/onnxruntime-1.32.0.jar;rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar" -d dev-tests/classes-0.1.0 dev-tests/Phase37EquivalenceProbe.java
+RC=1
+dev-tests\Phase37EquivalenceProbe.java:7: error: cannot find symbol
+import rwcommander.engine.EconomyQuality;
+                         ^
+  symbol:   class EconomyQuality
+  location: package rwcommander.engine
+dev-tests\Phase37EquivalenceProbe.java:8: error: cannot find symbol
+import rwcommander.engine.ScoringConfig;
+                         ^
+=== Phase37IncomeFirstProbe
+CMD: tools/jdk-25.0.5.1+2/bin/javac.exe -encoding UTF-8 -cp "dist/rw-commander-0.1.0.jar;rwx/mod-api/build/libs/mod-api-1.2.1.jar;libs/onnxruntime-1.32.0.jar;rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar" -d dev-tests/classes-0.1.0 dev-tests/Phase37IncomeFirstProbe.java
+RC=1
+dev-tests\Phase37IncomeFirstProbe.java:7: error: cannot find symbol
+import rwcommander.engine.EconomyQuality;
+                         ^
+  symbol:   class EconomyQuality
+  location: package rwcommander.engine
+dev-tests\Phase37IncomeFirstProbe.java:8: error: cannot find symbol
+import rwcommander.engine.ScoringConfig;
+                         ^
+=== Phase3Probe
+CMD: tools/jdk-25.0.5.1+2/bin/javac.exe -encoding UTF-8 -cp "dist/rw-commander-0.1.0.jar;rwx/mod-api/build/libs/mod-api-1.2.1.jar;libs/onnxruntime-1.32.0.jar;rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar" -d dev-tests/classes-0.1.0 dev-tests/Phase3Probe.java
+RC=1
+dev-tests\Phase3Probe.java:128: error: method validate in class Validator cannot be applied to given types;
+        validator.validate(base, Collections.singletonList(guarded));
+                 ^
+  required: ObservationSnapshot,List<DecisionOption>,Map<String,Long>,long,String,long,int,boolean
+  found:    ObservationSnapshot,List<DecisionOption>
+  reason: actual and formal argument lists differ in length
+dev-tests\Phase3Probe.java:133: error: method validate in class Validator cannot be applied to given types;
+        for (int i = 0; i < 10; i++) validator.validate(base, Collections.singletonList(legalRepeat));
+=== RuntimeStatProbe
+CMD: tools/jdk-25.0.5.1+2/bin/javac.exe -encoding UTF-8 -cp "dist/rw-commander-0.1.0.jar;rwx/mod-api/build/libs/mod-api-1.2.1.jar;libs/onnxruntime-1.32.0.jar;rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar" -d dev-tests/classes-0.1.0 dev-tests/RuntimeStatProbe.java
+RC=0
+COMPILE_OK
+=== TargetTeam2ScopeProbe
+CMD: tools/jdk-25.0.5.1+2/bin/javac.exe -encoding UTF-8 -cp "dist/rw-commander-0.1.0.jar;rwx/mod-api/build/libs/mod-api-1.2.1.jar;libs/onnxruntime-1.32.0.jar;rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar" -d dev-tests/classes-0.1.0 dev-tests/TargetTeam2ScopeProbe.java
+RC=0
+COMPILE_OK
+=== TeamShareProbe
+CMD: tools/jdk-25.0.5.1+2/bin/javac.exe -encoding UTF-8 -cp "dist/rw-commander-0.1.0.jar;rwx/mod-api/build/libs/mod-api-1.2.1.jar;libs/onnxruntime-1.32.0.jar;rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar" -d dev-tests/classes-0.1.0 dev-tests/TeamShareProbe.java
+RC=0
+COMPILE_OK

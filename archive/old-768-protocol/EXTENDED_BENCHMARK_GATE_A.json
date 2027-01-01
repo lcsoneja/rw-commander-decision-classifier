@@ -1,0 +1,26 @@
+{
+  "schema": "rw-commander-extended-benchmark-gate-a-v1",
+  "generatedAt": "2026-12-31T10:45:31Z",
+  "passed": true,
+  "checks": {
+    "totalRows792": true,
+    "officialRows768": true,
+    "smokeRows24": true,
+    "uniqueRunIds": true,
+    "uniqueOfficialKeys": true,
+    "uniqueSmokeKeys": true,
+    "officialMatrixComplete": true,
+    "smokeMatrixComplete": true,
+    "allJarHashesPresent": true,
+    "allMapPathsExist": true,
+    "allMapHashesPresent": true,
+    "allDerivedMapHashesDistinctOrRecorded": true,
+    "eachOfficialPerJar384": true,
+    "replaySampleCount16OfficialPlus24Smoke": true
+  },
+  "counts": {
+    "totalRows": 792,
+    "officialRows": 768,
+    "smokeRows": 24
+  }
+}

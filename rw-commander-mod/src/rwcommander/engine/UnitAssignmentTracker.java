@@ -42,6 +42,39 @@ public final class UnitAssignmentTracker {
 
     public static final float MOVE_EPSILON_PX = 24f;
 
+    /** Role-aware assignment lease durations; a lease never outlives firstCommand + HARD_MAX. */
+    public static final int DEFAULT_LEASE_TICKS = 360; // 6 s general mobile order
+    public static final int SHORT_LEASE_TICKS = 240; // 4 s build/repair/expand
+    public static final int MEDIUM_LEASE_TICKS = 480; // 8 s rally/stage/hold-like/regroup
+    public static final int SCOUT_LEASE_TICKS = 600; // 10 s scouting
+    public static final int ENGAGE_LEASE_TICKS = 600; // 10 s attack/engage
+    public static final int DEFEND_GUARD_LEASE_TICKS = 720; // 12 s defending/guarding
+    public static final int HARD_MAX_LEASE_TICKS = 1200; // 20 s absolute cap from first command
+    public static final int MAX_TRACKED_LEASES = 512;
+
+    /** Explicit responsibility lanes sharing one unit-ownership lease registry. */
+    public static final String LANE_ECONOMY = "ECONOMY";
+    public static final String LANE_PRODUCTION = "PRODUCTION";
+    public static final String LANE_COMBAT = "COMBAT";
+    public static final String LANE_SCOUT = "SCOUT";
+    public static final String LANE_CONTROL = "CONTROL";
+
+    /** Bounded lease for one unit recently commanded by an accepted ActionExecutor submission. */
+    public static final class Lease {
+        public long unitId;
+        public String optionId;
+        public String lane = LANE_CONTROL;
+        public long firstTick;
+        public long untilTick;
+        public int refreshCount;
+
+        @Override
+        public String toString() {
+            return "unit=" + unitId + " option=" + optionId + " lane=" + lane + " until=" + untilTick
+                    + " refreshes=" + refreshCount;
+        }
+    }
+
     public static final class Assignment {
         public long unitId;
         public String role = NON_COMBAT;
@@ -65,10 +98,13 @@ public final class UnitAssignmentTracker {
 
     private final CommanderConfig cfg;
     private final Map<Long, Assignment> assignments = new LinkedHashMap<>();
+    private final Map<Long, Lease> leases = new LinkedHashMap<>();
     private long lastControlTick = Long.MIN_VALUE;
     private double currentIdleCombatRatio = 0.0;
     private int mobileCombatCount = 0;
     private int stalledCombatCount = 0;
+    private int sweeperFireCount = 0;
+    private int leaseSkippedCount = 0;
     private String lastControlSummary = "";
 
     public UnitAssignmentTracker(CommanderConfig cfg) {
@@ -77,10 +113,13 @@ public final class UnitAssignmentTracker {
 
     public void reset() {
         assignments.clear();
+        leases.clear();
         lastControlTick = Long.MIN_VALUE;
         currentIdleCombatRatio = 0.0;
         mobileCombatCount = 0;
         stalledCombatCount = 0;
+        sweeperFireCount = 0;
+        leaseSkippedCount = 0;
         lastControlSummary = "";
     }
 
@@ -106,6 +145,129 @@ public final class UnitAssignmentTracker {
 
     public String lastControlSummary() {
         return lastControlSummary;
+    }
+
+    public int sweeperFireCount() {
+        return sweeperFireCount;
+    }
+
+    public int leaseSkippedCount() {
+        return leaseSkippedCount;
+    }
+
+    public int activeLeaseCount(long tick) {
+        int n = 0;
+        for (Lease l : leases.values()) {
+            if (l != null && tick <= l.untilTick) n++;
+        }
+        return n;
+    }
+
+    public long leaseUntil(long unitId) {
+        Lease l = leases.get(unitId);
+        return l == null ? Long.MIN_VALUE : l.untilTick;
+    }
+
+    public boolean hasActiveLease(long unitId, long tick) {
+        Lease l = leases.get(unitId);
+        return l != null && tick <= l.untilTick;
+    }
+
+    /**
+     * Lease duration by option type/role. Every value is clamped to [60, HARD_MAX_LEASE_TICKS].
+     * The option id (not movement) selects the bound, so movement/jitter cannot create leases.
+     * Defend/guard and scout orders get longer leases than the 180-tick idle sweeper threshold;
+     * build/repair/expand orders keep a short lease so idle workers are reclaimed quickly.
+     */
+    /** Maps a command option to its responsibility lane; used only for ownership accounting. */
+    public static String laneForOption(String optionId) {
+        String id = optionId == null ? "" : optionId.toUpperCase(Locale.ROOT);
+        if (id.contains("SCOUT")) return LANE_SCOUT;
+        if (id.contains("BUILD") || id.contains("EXPAND") || id.contains("REPAIR")
+                || id.contains("ECONOMY") || id.contains("HARVEST")) return LANE_ECONOMY;
+        if (id.contains("PRODUCE") || id.contains("TRAIN")) return LANE_PRODUCTION;
+        if (id.contains("DEFEND") || id.contains("ENGAGE") || id.contains("ATTACK")
+                || id.contains("GUARD") || id.contains("RETREAT") || id.contains("REGROUP")
+                || id.contains("CTRL_IDLE")) return LANE_COMBAT;
+        return LANE_CONTROL;
+    }
+
+    /**
+     * Lane that currently owns this unit at {@code tick}, or null when no live lease exists.
+     * Leases are the single ownership record shared by the economy/production orders, Layer 1
+     * combat/scout orders, and the idle sweeper.
+     */
+    public String ownerLane(long unitId, long tick) {
+        Lease l = leases.get(unitId);
+        if (l == null || tick > l.untilTick) return null;
+        return l.lane;
+    }
+
+    /** True when another lane holds a live lease on the unit at {@code tick}. */
+    public boolean isOwnedByOtherLane(long unitId, long tick, String requestingLane) {
+        String owner = ownerLane(unitId, tick);
+        if (owner == null) return false;
+        return requestingLane == null || !owner.equals(requestingLane);
+    }
+
+    public static int leaseTicksFor(String optionId) {
+        String id = optionId == null ? "" : optionId.toUpperCase(Locale.ROOT);
+        int ttl = DEFAULT_LEASE_TICKS;
+        if (id.contains("DEFEND") || id.contains("GUARD")) ttl = DEFEND_GUARD_LEASE_TICKS;
+        else if (id.contains("SCOUT")) ttl = SCOUT_LEASE_TICKS;
+        else if (id.contains("ENGAGE") || id.contains("ATTACK")) ttl = ENGAGE_LEASE_TICKS;
+        else if (id.contains("HOLD") || id.contains("RALLY") || id.contains("STAGE")) ttl = MEDIUM_LEASE_TICKS;
+        else if (id.contains("REGROUP") || id.contains("RETREAT")) ttl = MEDIUM_LEASE_TICKS;
+        else if (id.contains("EXPAND") || id.contains("PRODUCE")
+                || id.contains("BUILD") || id.contains("REPAIR")) ttl = SHORT_LEASE_TICKS;
+        else if (id.contains("MOVE")) ttl = DEFAULT_LEASE_TICKS;
+        return Math.max(60, Math.min(ttl, HARD_MAX_LEASE_TICKS));
+    }
+
+    /**
+     * Registers a lease only for an accepted non-HOLD ActionExecutor submission. Repeated calls
+     * can extend a lease only up to firstTick + HARD_MAX_LEASE_TICKS; the map itself is bounded to
+     * MAX_TRACKED_LEASES entries.
+     */
+    public static boolean registerLeaseIfAccepted(UnitAssignmentTracker tracker, DecisionOption option,
+                                                   boolean accepted, long tick) {
+        if (tracker == null || option == null || !accepted) return false;
+        if ("HOLD".equalsIgnoreCase(option.kind)) return false;
+        tracker.registerLease(option.id, option.unitIds, tick);
+        return true;
+    }
+
+    public void registerLease(String optionId, List<Long> unitIds, long tick) {
+        if (unitIds == null || unitIds.isEmpty()) return;
+        int ttl = leaseTicksFor(optionId);
+        for (Long unitId : unitIds) {
+            if (unitId == null) continue;
+            Lease existing = leases.get(unitId);
+            boolean active = existing != null && tick <= existing.untilTick;
+            Lease lease = active ? existing : new Lease();
+            if (!active) {
+                lease.unitId = unitId;
+                lease.firstTick = tick;
+                lease.refreshCount = 0;
+            } else {
+                lease.refreshCount++;
+            }
+            lease.optionId = optionId;
+            lease.lane = laneForOption(optionId);
+            long hardCap = lease.firstTick + HARD_MAX_LEASE_TICKS;
+            long requestedUntil = Math.min(tick + ttl, hardCap);
+            if (requestedUntil > lease.untilTick) lease.untilTick = requestedUntil;
+            leases.put(unitId, lease);
+        }
+        pruneLeases(tick);
+    }
+
+    private void pruneLeases(long tick) {
+        leases.entrySet().removeIf(e -> e.getValue() == null || tick > e.getValue().untilTick);
+        while (leases.size() > MAX_TRACKED_LEASES) {
+            Long oldest = leases.keySet().iterator().next();
+            leases.remove(oldest);
+        }
     }
 
     public boolean isMobileCombat(UnitRuntimeState u) {
@@ -247,15 +409,25 @@ public final class UnitAssignmentTracker {
             return null;
         }
         List<UnitRuntimeState> stalled = new ArrayList<>();
+        int skippedByLease = 0;
         for (UnitRuntimeState u : snap.own) {
             if (u == null || u.getRef() == null || u.getPosition() == null) continue;
             Assignment a = assignments.get(u.getRef().getInstanceId());
             if (a == null || !a.mobileCombat || !a.stalled) continue;
             if (ROLE_RETREATING.equals(a.role)) continue;
+            if (hasActiveLease(u.getRef().getInstanceId(), tick)
+                    || (FeatureFlags.ownershipLanes()
+                    && isOwnedByOtherLane(u.getRef().getInstanceId(), tick, LANE_CONTROL))) {
+                skippedByLease++;
+                leaseSkippedCount++;
+                continue;
+            }
             stalled.add(u);
         }
         if (stalled.isEmpty()) {
-            lastControlSummary = "no stalled mobile combat units";
+            lastControlSummary = skippedByLease > 0
+                    ? "all stalled mobile combat units are under active assignment lease (" + skippedByLease + ")"
+                    : "no stalled mobile combat units";
             return null;
         }
         Collections.sort(stalled, new Comparator<UnitRuntimeState>() {
@@ -287,6 +459,7 @@ public final class UnitAssignmentTracker {
             markIssued(picked, tick, o.targetX, o.targetY);
             lastControlTick = tick;
             lastControlSummary = o.summary;
+            sweeperFireCount++;
             return o;
         }
 
@@ -319,6 +492,7 @@ public final class UnitAssignmentTracker {
             markIssued(picked, tick, o.targetX, o.targetY);
             lastControlTick = tick;
             lastControlSummary = o.summary;
+            sweeperFireCount++;
             return o;
         }
 
@@ -350,6 +524,7 @@ public final class UnitAssignmentTracker {
         markIssued(picked, tick, o.targetX, o.targetY);
         lastControlTick = tick;
         lastControlSummary = o.summary;
+        sweeperFireCount++;
         return o;
     }
 
@@ -414,8 +589,10 @@ public final class UnitAssignmentTracker {
     }
 
     public String summary() {
-        return String.format(Locale.ROOT, "mobileCombat=%d stalled=%d idleRatio=%.2f lastControl=%s",
+        return String.format(Locale.ROOT, "mobileCombat=%d stalled=%d idleRatio=%.2f sweeperFires=%d "
+                        + "leaseSkipped=%d activeLeases=%d lastControl=%s",
                 mobileCombatCount, stalledCombatCount, currentIdleCombatRatio,
+                sweeperFireCount, leaseSkippedCount, leases.size(),
                 lastControlSummary.isEmpty() ? "none" : lastControlSummary);
     }
 }

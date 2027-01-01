@@ -139,6 +139,58 @@ public final class FeatureEncoder {
 
     private static final int MAX_MATCH_TICKS = 36000; // 10 min at 60 ticks/s
 
+    // Reference scales: each value is the mid-point (0.5) of its soft normalization curve.
+    // logSoftCap grows monotonically without ever hard-clamping at the reference, so a modded
+    // late-game state (millions of credits, huge armies) remains distinguishable from the
+    // old fixed caps while staying bounded in 0..1.
+    private static final double REF_CREDITS = 20000.0;
+    private static final double REF_INCOME = 1000.0;
+    private static final double REF_AFFORDABLE = 32.0;
+    private static final double REF_OWN_UNITS = 40.0;
+    private static final double REF_OWN_POWER = 20000.0;
+    private static final double REF_BUILDINGS = 16.0;
+    private static final double REF_BUILDERS = 8.0;
+    private static final double REF_HARVESTERS = 16.0;
+    private static final double REF_CAPABILITY = 12.0;
+    private static final double REF_FACTORIES = 8.0;
+    private static final double REF_DISTANCE = 4000.0;
+    private static final double REF_TARGET_DPS = 200.0;
+    private static final double REF_ENEMIES = 20.0;
+    private static final double REF_MOBILE_UNITS = 20.0;
+    private static final double REF_ENEMY_POWER = 20000.0;
+    private static final double REF_THREAT_NEAR_BASE = 10000.0;
+    private static final double REF_ENEMY_SPECIAL = 10000.0;
+    private static final double REF_MAP_COUNTS = 32.0;
+
+    /**
+     * Log-relative normalization into [0, 1): {@code log1p(x) / (log1p(x) + log1p(reference))}.
+     * The reference maps to 0.5, and no finite value hard-clamps to 1. Non-finite or negative
+     * values are sanitized to a bounded value so additive scales never become NaN/Inf.
+     */
+    public static double logSoftCap(double value, double reference) {
+        if (Double.isNaN(value) || value <= 0.0) return 0.0;
+        double ref = Double.isNaN(reference) || reference <= 0.0 ? 1.0 : reference;
+        if (Double.isInfinite(value)) return 0.999999;
+        double x = Math.log1p(value);
+        double k = Math.log1p(ref);
+        double out = x / (x + k);
+        if (!Double.isFinite(out)) return 0.999999;
+        return Math.max(0.0, Math.min(0.999999, out));
+    }
+
+    /**
+     * Monotonic soft distance in (0, 1]: {@code reference / (reference + distance)}.
+     * Distance 0 maps to 1, the reference distance maps to 0.5, and distant targets stay
+     * distinguishable instead of collapsing to 0.
+     */
+    public static double softDistance(double distance, double reference) {
+        if (Double.isNaN(distance) || distance < 0.0 || Double.isInfinite(distance)) return 0.0;
+        double ref = Double.isNaN(reference) || reference <= 0.0 ? 1.0 : reference;
+        double out = ref / (ref + distance);
+        if (!Double.isFinite(out)) return 0.0;
+        return Math.max(0.0, Math.min(1.0, out));
+    }
+
     public float[] encode(ObservationSnapshot snap, ModProfile profile, OpponentIntent intent, TargetInfo target) {
         return encode(snap, profile, null, intent, target);
     }
@@ -158,15 +210,15 @@ public final class FeatureEncoder {
         ModProfile prof = profile == null ? ModProfile.empty() : profile;
 
         // 1-8 economy (raw snapshot + catalog affordability)
-        set(f, S_CREDITS, Math.log1p(Math.max(0.0, snap.primaryBalance())) / Math.log1p(20000.0));
-        set(f, S_INCOME, snap.incomePerMin / 1000.0);
+        set(f, S_CREDITS, logSoftCap(snap.primaryBalance(), REF_CREDITS));
+        set(f, S_INCOME, logSoftCap(snap.incomePerMin, REF_INCOME));
         int affordable = 0;
         for (UnitProfile p : prof.all()) {
             if (p.cost > 0 && p.cost <= snap.primaryBalance()) affordable++;
         }
-        set(f, S_AFFORDABLE, affordable / 32.0);
-        set(f, S_OWN_UNITS, snap.own.size() / 40.0);
-        set(f, S_OWN_POWER, ownPower(snap, prof) / 20000.0);
+        set(f, S_AFFORDABLE, logSoftCap(affordable, REF_AFFORDABLE));
+        set(f, S_OWN_UNITS, logSoftCap(snap.own.size(), REF_OWN_UNITS));
+        set(f, S_OWN_POWER, logSoftCap(ownPower(snap, prof), REF_OWN_POWER));
         int buildings = 0, builders = 0, harvesters = 0, factories = 0;
         for (UnitRuntimeState u : snap.own) {
             if (u == null) continue;
@@ -176,9 +228,9 @@ public final class FeatureEncoder {
             if (u.isFactory()) factories++;
             if (p != null && p.capability("harvester_income") >= 0.5) harvesters++;
         }
-        set(f, S_OWN_BUILDINGS, buildings / 16.0);
-        set(f, S_OWN_BUILDERS, builders / 8.0);
-        set(f, S_OWN_HARVESTERS, harvesters / 16.0);
+        set(f, S_OWN_BUILDINGS, logSoftCap(buildings, REF_BUILDINGS));
+        set(f, S_OWN_BUILDERS, logSoftCap(builders, REF_BUILDERS));
+        set(f, S_OWN_HARVESTERS, logSoftCap(harvesters, REF_HARVESTERS));
 
         // 9-20 own force capability counts
         double[] capCounts = new double[CapabilityVector.NAMES.length];
@@ -200,27 +252,27 @@ public final class FeatureEncoder {
                         u.getPosition().getY() - snap.baseY) <= 600.0) nearBase++;
             }
         }
-        set(f, S_COMBAT_GROUND, capCounts[CapabilityVector.COMBAT_GROUND] / 12.0);
-        set(f, S_COMBAT_AIR, capCounts[CapabilityVector.COMBAT_AIR] / 12.0);
-        set(f, S_ANTI_AIR, capCounts[CapabilityVector.ANTI_AIR] / 12.0);
-        set(f, S_ARTILLERY, capCounts[CapabilityVector.ARTILLERY] / 12.0);
-        set(f, S_MOBILITY, capCounts[CapabilityVector.MOBILITY] / 12.0);
-        set(f, S_HARVESTER_CAP, capCounts[CapabilityVector.HARVESTER_INCOME] / 12.0);
-        set(f, S_BUILDER_POWER, capCounts[CapabilityVector.BUILDER_POWER] / 12.0);
-        set(f, S_TRANSPORT_CAP, capCounts[CapabilityVector.TRANSPORT_CAP] / 12.0);
-        set(f, S_SCOUT, capCounts[CapabilityVector.VISION_SCOUT] / 12.0);
+        set(f, S_COMBAT_GROUND, logSoftCap(capCounts[CapabilityVector.COMBAT_GROUND], REF_CAPABILITY));
+        set(f, S_COMBAT_AIR, logSoftCap(capCounts[CapabilityVector.COMBAT_AIR], REF_CAPABILITY));
+        set(f, S_ANTI_AIR, logSoftCap(capCounts[CapabilityVector.ANTI_AIR], REF_CAPABILITY));
+        set(f, S_ARTILLERY, logSoftCap(capCounts[CapabilityVector.ARTILLERY], REF_CAPABILITY));
+        set(f, S_MOBILITY, logSoftCap(capCounts[CapabilityVector.MOBILITY], REF_CAPABILITY));
+        set(f, S_HARVESTER_CAP, logSoftCap(capCounts[CapabilityVector.HARVESTER_INCOME], REF_CAPABILITY));
+        set(f, S_BUILDER_POWER, logSoftCap(capCounts[CapabilityVector.BUILDER_POWER], REF_CAPABILITY));
+        set(f, S_TRANSPORT_CAP, logSoftCap(capCounts[CapabilityVector.TRANSPORT_CAP], REF_CAPABILITY));
+        set(f, S_SCOUT, logSoftCap(capCounts[CapabilityVector.VISION_SCOUT], REF_CAPABILITY));
         set(f, S_ARMY_NEAR_BASE, mobileUnits > 0 ? nearBase / (double) mobileUnits : 0.0);
-        set(f, S_ARMY_RATIO, mobileUnits / 20.0);
-        set(f, S_FACTORIES, factories / 8.0);
+        set(f, S_ARMY_RATIO, logSoftCap(mobileUnits, REF_MOBILE_UNITS));
+        set(f, S_FACTORIES, logSoftCap(factories, REF_FACTORIES));
 
         // 21-26 target (1-based); all six stay 0.0 when the target is unknown
         double targetDist = t.known ? Math.hypot(t.x - snap.baseX, t.y - snap.baseY) : 0.0;
         UnitProfile targetProfile = t.known ? prof.get(t.typeId) : null;
         set(f, S_TARGET_HP, t.hpRatio());
-        set(f, S_TARGET_DIST, t.known ? Math.max(0.0, 1.0 - targetDist / 4000.0) : 0.0);
+        set(f, S_TARGET_DIST, t.known ? softDistance(targetDist, REF_DISTANCE) : 0.0);
         set(f, S_TARGET_BUILDING, t.building ? 1.0 : 0.0);
         set(f, S_TARGET_THREAT, targetProfile != null
-                ? Math.min(1.0, targetProfile.totalDps() / 200.0) : 0.0);
+                ? logSoftCap(targetProfile.totalDps(), REF_TARGET_DPS) : 0.0);
         set(f, S_TARGET_VALUE, t.known ? prof.attackPriority(t.typeId) : 0.0);
         set(f, S_TARGET_KNOWN, t.known ? 1.0 : 0.0);
 
@@ -248,12 +300,12 @@ public final class FeatureEncoder {
             nearest = threat.nearestDistanceToBase;
             enemyCount = threat.visibleCount;
         }
-        set(f, S_ENEMIES, enemyCount / 20.0);
-        set(f, S_ENEMY_POWER, enemyPower / 20000.0);
-        set(f, S_THREAT_NEAR_BASE, nearBasePower / 10000.0);
-        set(f, S_NEAREST_ENEMY, Double.isFinite(nearest) ? Math.max(0.0, 1.0 - nearest / 4000.0) : 0.0);
-        set(f, S_ENEMY_AIR, airPower / 10000.0);
-        set(f, S_ENEMY_ARMORED, armoredPower / 10000.0);
+        set(f, S_ENEMIES, logSoftCap(enemyCount, REF_ENEMIES));
+        set(f, S_ENEMY_POWER, logSoftCap(enemyPower, REF_ENEMY_POWER));
+        set(f, S_THREAT_NEAR_BASE, logSoftCap(nearBasePower, REF_THREAT_NEAR_BASE));
+        set(f, S_NEAREST_ENEMY, Double.isFinite(nearest) ? softDistance(nearest, REF_DISTANCE) : 0.0);
+        set(f, S_ENEMY_AIR, logSoftCap(airPower, REF_ENEMY_SPECIAL));
+        set(f, S_ENEMY_ARMORED, logSoftCap(armoredPower, REF_ENEMY_SPECIAL));
         set(f, S_ENEMY_ADVANCING, in == null ? 0.0 : in.advancingFraction);
         set(f, S_ENEMY_RETREATING, in == null ? 0.0 : in.retreatingFraction);
         set(f, S_ENEMY_VISIBLE, in == null ? 0.0 : (in.visible ? 1.0 : 0.0));
@@ -274,14 +326,15 @@ public final class FeatureEncoder {
         TacticalMapState map = snap.tacticalMap;
         if (map != null && map.isAvailable()) {
             set(f, S_MAP_PASSABLE, map.passableFraction);
-            set(f, S_MAP_RESOURCES, map.resourceCount() / 32.0);
-            set(f, S_MAP_CHOKES, map.chokeCount() / 32.0);
+            set(f, S_MAP_RESOURCES, logSoftCap(map.resourceCount(), REF_MAP_COUNTS));
+            set(f, S_MAP_CHOKES, logSoftCap(map.chokeCount(), REF_MAP_COUNTS));
             TacticalMapState.ChokePoint near = map.closestChoke(snap.baseX, snap.baseY);
             set(f, S_MAP_NEAR_CHOKE, near != null && Math.hypot(near.worldX - snap.baseX,
                     near.worldY - snap.baseY) <= 1500.0 ? 1.0 : 0.0);
             float[] res = map.closestResource(snap.baseX, snap.baseY);
-            double resD = res == null ? 4000.0 : Math.hypot(res[0] - snap.baseX, res[1] - snap.baseY);
-            set(f, S_MAP_NEAREST_RESOURCE, 1.0 - Math.min(1.0, resD / 4000.0));
+            double resD = res == null ? Double.MAX_VALUE
+                    : Math.hypot(res[0] - snap.baseX, res[1] - snap.baseY);
+            set(f, S_MAP_NEAREST_RESOURCE, res == null ? 0.0 : softDistance(resD, REF_DISTANCE));
             set(f, S_MAP_BASE_NEAR_WATER, map.terrain.codeAtWorld(snap.baseX, snap.baseY) == TerrainGrid.WATER
                     ? 1.0 : 0.0);
         } else {

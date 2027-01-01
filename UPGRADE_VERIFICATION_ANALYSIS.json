@@ -1,0 +1,258 @@
+{
+  "protocol": {
+    "map": "[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+    "ticks": 36000,
+    "interval": 480,
+    "seeds": "20270001-20270050",
+    "teams": [
+      1,
+      2
+    ],
+    "activeMatchesPerArm": 100
+  },
+  "jars": {
+    "0.1.0": {
+      "bytes": 45362563,
+      "sha256": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920"
+    },
+    "phase3.5": {
+      "bytes": 45412658,
+      "sha256": "d21a4744cc0d62ee9917d939d445d352b6fab8fe1496384b98df393b6430b287"
+    },
+    "phase3.6-current": {
+      "bytes": 45427268,
+      "sha256": "98fc934a9da01248f9e295a3c6ad63d9b5e01fcca1353ed451ae24ae5a592cb8"
+    },
+    "playtestDeployed": {
+      "path": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_Playtest\\mods\\units\\rw-commander.jar",
+      "bytes": 45362563,
+      "sha256": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920"
+    }
+  },
+  "arms": {
+    "0.1.0": {
+      "name": "0.1.0",
+      "sources": [
+        "PHASE36_0_1_0_BASELINE_RESULTS.json"
+      ],
+      "jarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dist\\rw-commander-0.1.0.jar",
+      "jarBytes": 45362563,
+      "jarSha256": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920",
+      "note": "Historical 0.1.0 jar; 50 seeds x 2 teams active.",
+      "total": 100,
+      "wins": 88,
+      "losses": 10,
+      "unknown": 2,
+      "decided": 98,
+      "decidedPct": 89.7959,
+      "decidedCi95": [
+        82.23,
+        94.36
+      ],
+      "winSharePct": 88.0,
+      "winShareCi95": [
+        80.19,
+        93.0
+      ],
+      "failedOrders": 0,
+      "errors": 0,
+      "byTeam": {
+        "1": {
+          "total": 50,
+          "wins": 45,
+          "losses": 3,
+          "unknown": 2,
+          "decidedPct": 93.75
+        },
+        "2": {
+          "total": 50,
+          "wins": 43,
+          "losses": 7,
+          "unknown": 0,
+          "decidedPct": 86.0
+        }
+      }
+    },
+    "phase3.5": {
+      "name": "phase3.5",
+      "sources": [
+        "PHASE35_HISTORICAL_RESULTS.json"
+      ],
+      "jarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_ablation_tmp\\rw-commander-phase35-d21a.jar",
+      "jarBytes": 45412658,
+      "jarSha256": "d21a4744cc0d62ee9917d939d445d352b6fab8fe1496384b98df393b6430b287",
+      "note": "Frozen Phase 3.5 jar d21a4744...; 50 seeds x 2 teams active.",
+      "total": 100,
+      "wins": 68,
+      "losses": 31,
+      "unknown": 1,
+      "decided": 99,
+      "decidedPct": 68.6869,
+      "decidedCi95": [
+        59.0,
+        76.98
+      ],
+      "winSharePct": 68.0,
+      "winShareCi95": [
+        58.34,
+        76.33
+      ],
+      "failedOrders": 0,
+      "errors": 0,
+      "byTeam": {
+        "1": {
+          "total": 50,
+          "wins": 29,
+          "losses": 21,
+          "unknown": 0,
+          "decidedPct": 58.0
+        },
+        "2": {
+          "total": 50,
+          "wins": 39,
+          "losses": 10,
+          "unknown": 1,
+          "decidedPct": 79.59
+        }
+      }
+    },
+    "phase3-neutral": {
+      "name": "phase3-neutral",
+      "sources": [
+        "PHASE3_NEUTRAL_RESULTS.json"
+      ],
+      "jarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dist\\rw-commander.jar",
+      "jarBytes": 45427268,
+      "jarSha256": "98fc934a9da01248f9e295a3c6ad63d9b5e01fcca1353ed451ae24ae5a592cb8",
+      "note": "Current jar 98fc934a... with all 10 Phase 3.5 FeatureFlags false via JVM properties and rwcommander-scoring.phase3neutral.properties (economy gate neutralized, switch.replaceFixedGap=false, switch.margin=0.20). Approximate pre-Phase-3.5 behavior, not the exact unavailable Phase 3 jar.",
+      "total": 100,
+      "wins": 70,
+      "losses": 28,
+      "unknown": 2,
+      "decided": 98,
+      "decidedPct": 71.4286,
+      "decidedCi95": [
+        61.81,
+        79.43
+      ],
+      "winSharePct": 70.0,
+      "winShareCi95": [
+        60.42,
+        78.11
+      ],
+      "failedOrders": 0,
+      "errors": 0,
+      "byTeam": {
+        "1": {
+          "total": 50,
+          "wins": 34,
+          "losses": 16,
+          "unknown": 0,
+          "decidedPct": 68.0
+        },
+        "2": {
+          "total": 50,
+          "wins": 36,
+          "losses": 12,
+          "unknown": 2,
+          "decidedPct": 75.0
+        }
+      }
+    },
+    "phase3.6-current": {
+      "name": "phase3.6-current",
+      "sources": [
+        "PHASE36_ECONOMY_LARGE_BATCH1_RESULTS.json",
+        "PHASE36_ECONOMY_LARGE_BATCH2_RESULTS.json",
+        "PHASE36_ECONOMY_LARGE_BATCH3_RESULTS.json"
+      ],
+      "jarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dist\\rw-commander.jar",
+      "jarBytes": 45427268,
+      "jarSha256": "98fc934a9da01248f9e295a3c6ad63d9b5e01fcca1353ed451ae24ae5a592cb8",
+      "note": "Shipped current jar 98fc934a... with Phase 3.5/3.6 defaults; active rows only.",
+      "total": 100,
+      "wins": 73,
+      "losses": 26,
+      "unknown": 1,
+      "decided": 99,
+      "decidedPct": 73.7374,
+      "decidedCi95": [
+        64.3,
+        81.4
+      ],
+      "winSharePct": 73.0,
+      "winShareCi95": [
+        63.57,
+        80.73
+      ],
+      "failedOrders": 0,
+      "errors": 0,
+      "byTeam": {
+        "1": {
+          "total": 50,
+          "wins": 37,
+          "losses": 13,
+          "unknown": 0,
+          "decidedPct": 74.0
+        },
+        "2": {
+          "total": 50,
+          "wins": 36,
+          "losses": 13,
+          "unknown": 1,
+          "decidedPct": 73.47
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "a": "0.1.0",
+      "b": "phase3.5",
+      "decidedDiffPp": -21.109,
+      "winShareDiffPp": -20.0,
+      "fisherPDecided": 0.0003650331087539484,
+      "fisherPWinShare": 0.001030082679813783
+    },
+    {
+      "a": "0.1.0",
+      "b": "phase3-neutral",
+      "decidedDiffPp": -18.3673,
+      "winShareDiffPp": -18.0,
+      "fisherPDecided": 0.001859385198088337,
+      "fisherPWinShare": 0.002866560763284443
+    },
+    {
+      "a": "0.1.0",
+      "b": "phase3.6-current",
+      "decidedDiffPp": -16.0585,
+      "winShareDiffPp": -15.0,
+      "fisherPDecided": 0.005199673996627079,
+      "fisherPWinShare": 0.01181000629287146
+    },
+    {
+      "a": "phase3.5",
+      "b": "phase3-neutral",
+      "decidedDiffPp": 2.7417,
+      "winShareDiffPp": 2.0,
+      "fisherPDecided": 0.7561479771007193,
+      "fisherPWinShare": 0.8785703712598817
+    },
+    {
+      "a": "phase3.5",
+      "b": "phase3.6-current",
+      "decidedDiffPp": 5.0505,
+      "winShareDiffPp": 5.0,
+      "fisherPDecided": 0.5303224147149608,
+      "fisherPWinShare": 0.5353207226210704
+    },
+    {
+      "a": "phase3-neutral",
+      "b": "phase3.6-current",
+      "decidedDiffPp": 2.3088,
+      "winShareDiffPp": 3.0,
+      "fisherPDecided": 0.7511812792313417,
+      "fisherPWinShare": 0.754242469523245
+    }
+  ]
+}

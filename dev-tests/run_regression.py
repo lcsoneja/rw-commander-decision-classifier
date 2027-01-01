@@ -4,12 +4,12 @@
 Runs the built mod inside the headless Rusted Warfare desktop runner and checks:
   1. fog filter + decision journal schema + post-game report (baseline)
   2. hidden-army / hidden-resource-pool invariance (anti-cheat)
-  3. rules-only mode (classifier disabled)
-  4. one inference error -> fallback-error then recovery
-  5. repeated inference errors -> rules-only for rest of match, game continues
-  6. corrupt model file -> rules-only mode, game continues
-  7. longer soak run (journal integrity, latency, no rejected orders)
-  8. 1v1 spectator match: default AI vs classifier AI
+  3. MobileBERT NLI removal (no model/config/API/journal fields, local focus ONNX only)
+  4. two-layer architecture selection and latency bounds
+  5. visible enemy orders and enemy movement log
+  6. new-match reset, team switch, privacy and unit probes
+  7. 1v1 spectator and 2v2 multi-team matches
+  8. longer soak run (journal integrity, latency, no rejected orders)
 
 Usage:
   python dev-tests/run_regression.py            # full suite (soak 9000 ticks, turbo pacing)
@@ -38,11 +38,13 @@ MOD_JAR = ROOT / "dist/rw-commander.jar"
 ASSETS = ROOT / "test-assets"
 RUNS = ROOT / "dev-tests/runs"
 PREFS_TEMPLATE = ROOT / "dev-tests/preferences.template.toml"
-MODEL = ROOT / "rw-commander-mod/models/mobilebert-mnli/model_quantized.onnx"
-MODEL_BYTES = 26967165
 NLI_JAR_ENTRY = "assets/models/mobilebert_mnli_int8.onnx"
 FOCUS_JAR_ENTRIES = ("assets/models/team_strategy.onnx", "assets/models/individual_tactic.onnx")
-NLI_MODEL_DIR = ROOT / "rw-commander-mod/models/mobilebert-mnli"
+NLI_SOURCE_FILES = (
+    "rw-commander-mod/src/rwcommander/OnnxNliClassifier.java",
+    "rw-commander-mod/src/rwcommander/WordPieceTokenizer.java",
+    "rw-commander-mod/src/rwcommander/ModelLoader.java",
+)
 BASE_MAP = "[p2]Small_Island (2p).tmx"
 HIDDEN_MAP = "[p2]Small_Island_hidden_army (2p).tmx"
 VISIBLE_MAP = "[p2]Small_Island_visible_enemy (2p).tmx"
@@ -364,29 +366,27 @@ def main():
     make_visible_map()
     make_spectator_map()
     make_team_2v2_map()
-    model_corrupt = RUNS / "model-corrupt"
-    model_corrupt.mkdir(parents=True, exist_ok=True)
-    (model_corrupt / "mobilebert_mnli_int8.onnx").write_bytes(b"NOT_AN_ONNX_MODEL" * 256)
-    shutil.copy2(ROOT / "rw-commander-mod/models/mobilebert-mnli/vocab.txt", model_corrupt / "vocab.txt")
-
     print("== Static checks ==")
-    check("diagnostic NLI model exists on disk and is exactly 26,967,165 bytes (25.7 MiB)",
-          MODEL.exists() and MODEL.stat().st_size == MODEL_BYTES,
-          f"size={MODEL.stat().st_size if MODEL.exists() else 'missing'}")
-    check("model size < 1 GB", MODEL.exists() and MODEL.stat().st_size < 1_000_000_000)
     jar_size = MOD_JAR.stat().st_size
     check("mod jar < 1 GB", jar_size < 1_000_000_000, f"jar={jar_size} bytes ({jar_size / 1048576:.1f} MiB)")
     with zipfile.ZipFile(MOD_JAR) as zf:
         jar_entries = set(zf.namelist())
-    check("production jar omits the diagnostic NLI model (MobileBERT)",
-          NLI_JAR_ENTRY not in jar_entries)
+    check("production jar omits the MobileBERT NLI model and vocab",
+          NLI_JAR_ENTRY not in jar_entries and "assets/models/vocab.txt" not in jar_entries)
     check("production jar bundles both focus ONNX models",
           all(e in jar_entries for e in FOCUS_JAR_ENTRIES),
           str([e for e in FOCUS_JAR_ENTRIES if e not in jar_entries]))
+    check("MobileBERT NLI model directories are removed",
+          not (ROOT / "rw-commander-mod/models/mobilebert-mnli").exists()
+          and not (ROOT / "models/nli/mobilebert-mnli").exists())
+    check("MobileBERT NLI source classes are removed",
+          all(not (ROOT / p).exists() for p in NLI_SOURCE_FILES))
     config_src = (ROOT / "rw-commander-mod/src/rwcommander/CommanderConfig.java").read_text(
         encoding="utf-8", errors="replace")
-    check("CommanderConfig defaults useClassifier=false and has no archMaxOnnxCandidates",
-          re.search(r"public\s+boolean\s+useClassifier\s*=\s*false\s*;", config_src) is not None
+    check("CommanderConfig has no NLI switch/model settings and no archMaxOnnxCandidates",
+          all(k not in config_src for k in ("useClassifier", "abstainMinProb", "abstainMargin",
+                                             "inferenceTimeoutMs", "maxConsecutiveInferErrors",
+                                             "classifierThreads", "modelDir", "forceInferenceError"))
           and "archMaxOnnxCandidates" not in config_src)
     sources = list((ROOT / "rw-commander-mod/src/rwcommander").glob("*.java"))
     net_hits = []
@@ -397,22 +397,9 @@ def main():
                 net_hits.append(f"{f.name}:{pat}")
     check("no network APIs in mod sources (local only)", not net_hits, "; ".join(net_hits))
 
-    def nli_props(**extra):
-        props = {"rwcommander.tickIntervalTicks": SHORT_INTERVAL,
-                 "rwcommander.useClassifier": "true",
-                 "rwcommander.modelDir": NLI_MODEL_DIR.as_posix()}
-        props.update(extra)
-        return props
-
     jobs = {
-        # Production default: NLI disabled (useClassifier=false), focus ONNX architecture still active.
         "baseline": {"ticks": SHORT_TICKS, "props": {"rwcommander.tickIntervalTicks": SHORT_INTERVAL}},
         "hidden": {"ticks": SHORT_TICKS, "props": {"rwcommander.tickIntervalTicks": SHORT_INTERVAL}, "map_name": HIDDEN_MAP},
-        "rules": {"ticks": SHORT_TICKS, "props": {"rwcommander.tickIntervalTicks": SHORT_INTERVAL, "rwcommander.useClassifier": "false"}},
-        # Diagnostic NLI enabled A/B: fallback behaviour must stay intact when explicitly turned on.
-        "error-once": {"ticks": SHORT_TICKS, "props": nli_props(**{"rwcommander.forceInferenceError": "once"})},
-        "error-always": {"ticks": SHORT_TICKS, "props": nli_props(**{"rwcommander.forceInferenceError": "always"})},
-        "corrupt": {"ticks": SHORT_TICKS, "props": nli_props(**{"rwcommander.modelDir": model_corrupt.as_posix()})},
         "visible": {"ticks": SHORT_TICKS, "props": {"rwcommander.tickIntervalTicks": SHORT_INTERVAL}, "map_name": VISIBLE_MAP},
         "new-match": {"ticks": SHORT_TICKS, "props": {"rwcommander.tickIntervalTicks": SHORT_INTERVAL, "rwcommander.testNewMatchTick": 720}},
         "switch-team": {"ticks": SHORT_TICKS, "props": {"rwcommander.tickIntervalTicks": SHORT_INTERVAL, "rwcommander.testSwitchTeam": 2, "rwcommander.testSwitchTick": 720}, "map_name": "[p3]King of the Middle (3p).tmx"},
@@ -462,7 +449,7 @@ def main():
     expected_ticks = [60] + [SHORT_INTERVAL * i for i in range(1, 7)]
     check("baseline decision ticks are exact", [e["tick"] for e in base["entries"]] == expected_ticks,
           str([e["tick"] for e in base["entries"]]))
-    required = {"seq", "tick", "matchId", "ts", "trigger", "input", "options", "classifier",
+    required = {"seq", "tick", "matchId", "ts", "trigger", "input", "options", "selection",
                 "chosen", "executed", "fallbackReason", "orderResult", "latencyMs"}
     check("every journal entry has the required schema keys",
           all(required <= set(e) for e in base["entries"]))
@@ -482,24 +469,28 @@ def main():
     check("summary word cap respected (<= 240)",
           all(e["input"]["summaryWords"] <= 240 for e in base["entries"]),
           f"max={max(e['input']['summaryWords'] for e in base['entries'])}")
-    check("production default disables NLI: all baseline decisions are rules-only",
-          all(e["classifier"]["mode"] == "rules-only" for e in base["entries"])
-          and all("classifier disabled" in e["fallbackReason"] for e in base["entries"]),
-          str(sorted({e["classifier"]["mode"] for e in base["entries"]})))
-    check("focus ONNX architecture remains authoritative with NLI disabled",
-          all(e["authority"] == "architecture" for e in base["entries"])
-          and all(e["layer1"]["authority"] == "architecture" for e in base["entries"]),
-          str(sorted({e["authority"] for e in base["entries"]})))
-    check("baseline report has 7 rules-only decisions, classifier ready=false, 0 errors",
-          "decisions: 7" in base["report"] and "mode rules-only: 7 (100.0%)" in base["report"]
-          and "classifier: ready=false" in base["report"]
+    check("local focus architecture is authoritative for all baseline decisions",
+          all(e["selection"]["mode"] == "architecture" and e["authority"] == "architecture"
+              for e in base["entries"])
+          and all(e["layer1"]["selection"]["mode"] == "architecture"
+                  and e["layer1"]["authority"] == "architecture" for e in base["entries"]),
+          f"L2={sorted({e['selection']['mode'] for e in base['entries']})} "
+          f"L1={sorted({e['layer1']['selection']['mode'] for e in base['entries']})}")
+    check("baseline report has 7 architecture decisions and 0 errors",
+          "decisions: 7" in base["report"] and "selection mode architecture: 7 (100.0%)" in base["report"]
           and "error count: 0" in base["report"] and "orders failed: 0" in base["report"])
-    check("baseline report has separate decision and classifier latency sections",
-          "== Decision latency" in base["report"] and "== Classifier latency" in base["report"])
+    check("baseline report has decision latency and both-layer sections",
+          "== Decision latency" in base["report"]
+          and "== Two-layer decision classifier ==" in base["report"])
+    check("baseline report has idle sweeper counters and order-persistence proxy section",
+          "idle_sweeper_fires:" in base["report"]
+          and "idle_sweeper_lease_skipped:" in base["report"]
+          and "== Order persistence (proxy: API exposes position + currentTargetId only) ==" in base["report"])
     base_log = base["out"].read_text(encoding="utf-8", errors="replace")
-    check("baseline log reports focus ONNX ready, NLI disabled, and no NLI load",
+    check("baseline log reports focus ONNX ready, NLI removed, and no NLI load",
           "architecture models: ready" in base_log
-          and "NLI classifier disabled" in base_log
+          and "decision engine ready: local focus ONNX=ready, NLI=removed" in base_log
+          and "NLI classifier disabled" not in base_log
           and "local classifier ready" not in base_log)
     base_l1_ticks = architecture_ticks(base_log, "Layer 1 Individual AI")
     check("Layer 1 runs at its 120-tick cadence (not only on 240-tick decisions)",
@@ -542,77 +533,42 @@ def main():
               base["entries"][0]["chosen"] == hid["entries"][0]["chosen"],
               f"{base['entries'][0]['chosen']} vs {hid['entries'][0]['chosen']}")
 
-    print("== 3. Rules-only mode ==")
-    r = runs["rules"]
-    check("rules-only exit code 0", r["rc"] == 0, f"rc={r['rc']}")
-    check("rules-only has 7 decisions", len(r["entries"]) == 7, f"got {len(r['entries'])}")
-    check("all decisions in rules-only mode",
-          all(e["classifier"]["mode"] == "rules-only" for e in r["entries"]),
-          str(sorted({e["classifier"]["mode"] for e in r["entries"]})))
-    check("rules-only fallback reason names the disabled classifier",
-          all("classifier disabled" in e["fallbackReason"] for e in r["entries"]))
-    check("rules-only report shows mode rules-only: 7 and 0 errors",
-          "mode rules-only: 7 (100.0%)" in r["report"] and "error count: 0" in r["report"])
-    check("rules-only still uses focus ONNX architecture authority",
-          all(e["authority"] == "architecture" for e in r["entries"])
-          and all(e["layer1"]["authority"] == "architecture" for e in r["entries"]))
-
-    print("== 4. NLI diagnostic ON: one inference error -> fallback then recovery ==")
-    eo = runs["error-once"]
-    check("error-once exit code 0", eo["rc"] == 0, f"rc={eo['rc']}")
-    check("error-once has 7 decisions", len(eo["entries"]) == 7, f"got {len(eo['entries'])}")
-    check("first decision is fallback-error with forced reason",
-          eo["entries"][0]["classifier"]["mode"] == "fallback-error"
-          and "forced inference error once" in eo["entries"][0]["fallbackReason"],
-          eo["entries"][0]["fallbackReason"])
-    check("remaining decisions recover to onnx",
-          all(e["classifier"]["mode"] == "onnx" for e in eo["entries"][1:]),
-          str([e["classifier"]["mode"] for e in eo["entries"]]))
-    check("diagnostic NLI onnx decisions have bounded latency <= 1000 ms",
-          all(0 < e["classifier"]["latencyMs"] <= FOG_TIMEOUT_MS for e in eo["entries"][1:])
-          and all(0 < e["layer1"]["classifierLatencyMs"] <= FOG_TIMEOUT_MS for e in eo["entries"]),
-          f"maxL2={max(e['classifier']['latencyMs'] for e in eo['entries'][1:]):.1f} ms")
-    check("NLI enabled still keeps focus architecture authoritative",
-          all(e["authority"] == "architecture" for e in eo["entries"][1:])
-          and all(e["layer1"]["authority"] == "architecture" for e in eo["entries"][1:]))
-
-    print("== 5. NLI diagnostic ON: repeated inference errors -> rules-only for rest of match ==")
-    ea = runs["error-always"]
-    check("error-always exit code 0 (game continued)", ea["rc"] == 0, f"rc={ea['rc']}")
-    check("error-always still has all 7 decisions", len(ea["entries"]) == 7,
-          f"got {len(ea['entries'])}")
-    check("first 3 decisions are fallback-error",
-          all(e["classifier"]["mode"] == "fallback-error" for e in ea["entries"][:3]),
-          str([e["classifier"]["mode"] for e in ea["entries"][:3]]))
-    check("after 3 failures decisions are rules-only",
-          all(e["classifier"]["mode"] == "rules-only" for e in ea["entries"][3:]),
-          str([e["classifier"]["mode"] for e in ea["entries"][3:]]))
-    check("report shows rulesOnlyForever=true",
-          "rulesOnlyForever=true" in ea["report"] and "mode rules-only: 4" in ea["report"])
-
-    print("== 6. NLI diagnostic ON: corrupt model file -> rules-only ==")
-    c = runs["corrupt"]
-    check("corrupt-model exit code 0 (game continued)", c["rc"] == 0, f"rc={c['rc']}")
-    check("corrupt-model still has all 7 decisions", len(c["entries"]) == 7,
-          f"got {len(c['entries'])}")
-    check("all corrupt-model decisions are rules-only",
-          all(e["classifier"]["mode"] == "rules-only" for e in c["entries"]))
-    check("corrupt-model fallback reason names classifier unavailable",
-          all("classifier unavailable" in e["fallbackReason"] for e in c["entries"]))
-    check("corrupt-model report shows classifier ready=false",
-          "classifier: ready=false" in c["report"] and "error count: 0" in c["report"])
-    check("corrupt NLI still uses focus ONNX architecture authority",
-          all(e["authority"] == "architecture" for e in c["entries"])
-          and all(e["layer1"]["authority"] == "architecture" for e in c["entries"]))
+    print("== 3. MobileBERT NLI removal ==")
+    check("journal entries expose selection and no classifier/NLI fields",
+          all("selection" in e and "classifier" not in e
+              and "selection" in e["layer1"] and "classifier" not in e["layer1"]
+              for e in base["entries"]))
+    legacy_option_keys = {"entailment", "neutral", "contradiction", "score", "latencyMs",
+                           "cacheHit", "classifierNote"}
+    check("journal options carry no MobileBERT/NLI scores or notes",
+          all(all(not (legacy_option_keys & set(o)) for o in e["options"])
+              and all(not (legacy_option_keys & set(o)) for o in e["layer1"]["options"])
+              for e in base["entries"]))
+    check("journal selection has architecture authority fields only",
+          all({"mode", "evidence", "rulesChoice", "authority", "architectureHint",
+               "authorityReason", "legalOptions"} <= set(e["selection"])
+              for e in base["entries"]))
+    check("production jar contains no MobileBERT/NLI classes",
+          not any((n.endswith(("/OnnxNliClassifier.class", "/WordPieceTokenizer.class",
+                                "/ModelLoader.class"))
+                   or "mobilebert" in n.lower()) for n in jar_entries))
+    check("production report states MobileBERT NLI removed and has no classifier readiness line",
+          "MobileBERT NLI removed" in base["report"] and "classifier: ready" not in base["report"]
+          and "abstentions:" not in base["report"])
+    check("CommanderConfig rejects/ignores legacy NLI system properties (source absent)",
+          "rwcommander.useClassifier" not in config_src
+          and "rwcommander.modelDir" not in config_src
+          and "ModelLoader" not in (ROOT / "rw-commander-mod/src/rwcommander/CommanderMod.java").read_text(
+              encoding="utf-8", errors="replace"))
 
     print("== 7. Two-layer classifier (Layer 1 single-AI control + Layer 2 team commander) ==")
     expected_l1_ids = {"L1_DEFEND", "L1_ENGAGE", "L1_REGROUP", "L1_SCOUT", "L1_HOLD"}
     check("every baseline entry declares both layers",
           all(e.get("layers") == ["layer1-single-ai", "layer2-team-commander"] for e in base["entries"]))
-    check("every baseline entry has layer1 and layer2 objects",
+    check("every baseline entry has layer1 and layer2 objects with selection and latency",
           all(isinstance(e.get("layer1"), dict) and isinstance(e.get("layer2"), dict)
-              and "options" in e["layer1"] and "classifier" in e["layer1"]
-              and "classifierLatencyMs" in e["layer1"] and "classifierLatencyMs" in e["layer2"]
+              and "options" in e["layer1"] and "selection" in e["layer1"]
+              and "latencyMs" in e["layer1"] and "latencyMs" in e["layer2"]
               for e in base["entries"]))
     check("Layer 1 offers all 5 tactical options",
           all({o["id"] for o in e["layer1"]["options"]} == expected_l1_ids for e in base["entries"]),
@@ -621,12 +577,12 @@ def main():
           all(e["layer1"]["chosen"] in {o["id"] for o in e["layer1"]["options"]}
               and e["layer1"]["executed"] in {o["id"] for o in e["layer1"]["options"]}
               for e in base["entries"]))
-    check("Layer 1 focus ONNX runs under NLI-off production default (rules-only NLI, architecture authority)",
-          all(e["layer1"]["classifier"]["mode"] == "rules-only" for e in base["entries"])
+    check("Layer 1 focus ONNX runs with architecture authority",
+          all(e["layer1"]["selection"]["mode"] == "architecture" for e in base["entries"])
           and all(e["layer1"]["authority"] == "architecture" for e in base["entries"]),
-          str(sorted({e["layer1"]["classifier"]["mode"] for e in base["entries"]})))
+          str(sorted({e["layer1"]["selection"]["mode"] for e in base["entries"]})))
     check("Layer 1 and Layer 2 have separate latency fields and decision latency is bounded",
-          all("latencyMs" in e["classifier"] and "classifierLatencyMs" in e["layer1"]
+          all("latencyMs" in e["layer1"] and "latencyMs" in e["layer2"]
               and 0 <= e["latencyMs"] <= FOG_TIMEOUT_MS for e in base["entries"]),
           f"maxDecision={max(e['latencyMs'] for e in base['entries']):.1f} ms")
     check("baseline report has Layer 1 and enemy movement sections",
@@ -756,6 +712,58 @@ def main():
               rproc.returncode == 0 and "FAIL" not in rproc.stdout,
               rproc.stdout.strip().splitlines()[-1] if rproc.stdout.strip() else rproc.stderr[-400:])
 
+    print("== 10d. Phase 1 fixes probe: validators, leases, order persistence ==")
+    probe_src = ROOT / "dev-tests/Phase1FixesProbe.java"
+    cproc = subprocess.run([str(JDK_BIN / ("javac.exe" if (JDK_BIN / "javac.exe").exists() else "javac")),
+                             "-encoding", "UTF-8", "-cp", cp, "-d", str(probe_dir), str(probe_src)],
+                            capture_output=True, text=True)
+    check("phase-1 fixes probe compiles", cproc.returncode == 0, cproc.stderr[-400:])
+    if cproc.returncode == 0:
+        rproc = subprocess.run([str(JAVA), "-cp", str(probe_dir) + ";" + cp, "rwcommander.Phase1FixesProbe"],
+                                capture_output=True, text=True, timeout=60)
+        check("phase-1 fixes probe passes (legality, stability ownership, leases, order persistence)",
+              rproc.returncode == 0 and "FAIL" not in rproc.stdout,
+              rproc.stdout.strip().splitlines()[-1] if rproc.stdout.strip() else rproc.stderr[-400:])
+
+    print("== 10e. Phase 3 probe: unified legality, late-game features, local-order odds ==")
+    probe_src = ROOT / "dev-tests/Phase3Probe.java"
+    cproc = subprocess.run([str(JDK_BIN / ("javac.exe" if (JDK_BIN / "javac.exe").exists() else "javac")),
+                             "-encoding", "UTF-8", "-cp", cp, "-d", str(probe_dir), str(probe_src)],
+                            capture_output=True, text=True)
+    check("phase-3 probe compiles", cproc.returncode == 0, cproc.stderr[-400:])
+    if cproc.returncode == 0:
+        rproc = subprocess.run([str(JAVA), "-cp", str(probe_dir) + ";" + cp, "rwcommander.Phase3Probe"],
+                                cwd=str(ROOT), capture_output=True, text=True, timeout=60)
+        check("phase-3 probe passes (control layers, late-game features, local-order odds)",
+              rproc.returncode == 0 and "FAIL" not in rproc.stdout,
+              rproc.stdout.strip().splitlines()[-1] if rproc.stdout.strip() else rproc.stderr[-400:])
+
+    print("== 10f. Phase 3.5 probe: Category 1 scoring, feasibility, local observation ==")
+    probe_src = ROOT / "dev-tests/Phase35Probe.java"
+    cproc = subprocess.run([str(JDK_BIN / ("javac.exe" if (JDK_BIN / "javac.exe").exists() else "javac")),
+                             "-encoding", "UTF-8", "-cp", cp, "-d", str(probe_dir), str(probe_src)],
+                            capture_output=True, text=True)
+    check("phase-3.5 probe compiles", cproc.returncode == 0, cproc.stderr[-400:])
+    if cproc.returncode == 0:
+        rproc = subprocess.run([str(JAVA), "-cp", str(probe_dir) + ";" + cp, "rwcommander.Phase35Probe"],
+                                cwd=str(ROOT), capture_output=True, text=True, timeout=60)
+        check("phase-3.5 probe passes (Category 1 scoring, feasibility, momentum, local observation)",
+              rproc.returncode == 0 and "FAIL" not in rproc.stdout,
+              rproc.stdout.strip().splitlines()[-1] if rproc.stdout.strip() else rproc.stderr[-400:])
+
+    print("== 10g. Phase 3.6 probe: economy quality, reserve policy, regression guard ==")
+    probe_src = ROOT / "dev-tests/Phase36Probe.java"
+    cproc = subprocess.run([str(JDK_BIN / ("javac.exe" if (JDK_BIN / "javac.exe").exists() else "javac")),
+                             "-encoding", "UTF-8", "-cp", cp, "-d", str(probe_dir), str(probe_src)],
+                            capture_output=True, text=True)
+    check("phase-3.6 probe compiles", cproc.returncode == 0, cproc.stderr[-400:])
+    if cproc.returncode == 0:
+        rproc = subprocess.run([str(JAVA), "-cp", str(probe_dir) + ";" + cp, "rwcommander.Phase36Probe"],
+                                cwd=str(ROOT), capture_output=True, text=True, timeout=60)
+        check("phase-3.6 probe passes (economy quality, reserve policy, default switch gap)",
+              rproc.returncode == 0 and "FAIL" not in rproc.stdout,
+              rproc.stdout.strip().splitlines()[-1] if rproc.stdout.strip() else rproc.stderr[-400:])
+
     print("== 11. Commander can move to another AI team (enemy or ally) ==")
     sw = runs["switch-team"]
     check("switch-team exit code 0", sw["rc"] == 0, f"rc={sw['rc']}")
@@ -797,13 +805,13 @@ def main():
           and all(t in sp_ticks for t in expected_sp_ticks if t <= sp_ticks[-1]),
           str([(e["seq"], e["tick"]) for e in sp["entries"][:3]]) + " ... " +
           str([(e["seq"], e["tick"]) for e in sp["entries"][-2:]]))
-    check("spectator-1v1 production default (NLI off) keeps focus ONNX architecture authoritative, no errors/failed/rejected orders",
-          all(e["classifier"]["mode"] == "rules-only" and "classifier disabled" in e["fallbackReason"]
+    check("spectator-1v1 keeps focus ONNX architecture authoritative, no errors/failed/rejected orders",
+          all(e["selection"]["mode"] in ("architecture", "emergency")
               and e["authority"] in ("architecture", "architecture-emergency")
               and e["orderResult"] != "failed" and "rejected" not in e["orderResult"]
               for e in sp["entries"])
           and "error count: 0" in sp["report"] and "orders failed: 0" in sp["report"],
-          f"modes={sorted({e['classifier']['mode'] for e in sp['entries']})} "
+          f"modes={sorted({e['selection']['mode'] for e in sp['entries']})} "
           f"authorities={sorted({e['authority'] for e in sp['entries']})}")
     check("classifier AI damages default AI's Command Center (visible HP drops below 1000)",
           any(x["type"] == "commandCenter" and x["hp"] < 1000
@@ -987,12 +995,12 @@ def main():
         check("soak report: 0 errors, 0 failed orders, final report",
               "error count: 0" in soak["report"] and "orders failed: 0" in soak["report"]
               and "(final)" in soak["report"] and "== Match outcome" in soak["report"])
-        check("soak production default keeps NLI rules-only with focus ONNX architecture authority",
-              all(e["classifier"]["mode"] == "rules-only" for e in soak["entries"])
-              and all(e["authority"] in ("architecture", "architecture-emergency")
-                      for e in soak["entries"]),
-              str({m: sum(1 for e in soak["entries"] if e["classifier"]["mode"] == m)
-                   for m in {e["classifier"]["mode"] for e in soak["entries"]}}))
+        check("soak keeps focus ONNX architecture authority without MobileBERT/NLI fields",
+              all(e["selection"]["mode"] in ("architecture", "emergency")
+                  and e["authority"] in ("architecture", "architecture-emergency")
+                  and "classifier" not in e for e in soak["entries"]),
+              str({m: sum(1 for e in soak["entries"] if e["selection"]["mode"] == m)
+                   for m in {e["selection"]["mode"] for e in soak["entries"]}}))
 
     print()
     print(f"RESULT: {len(RESULTS) - len(FAILURES)}/{len(RESULTS)} checks passed")

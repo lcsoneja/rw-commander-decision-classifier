@@ -4,6 +4,7 @@ import io.github.rwx.mod.api.UnitAvailableAction;
 import io.github.rwx.mod.api.UnitRuntimeState;
 import rwcommander.arch.Personality;
 import rwcommander.arch.TerrainGrid;
+import rwcommander.engine.EconomyQuality;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -35,6 +36,9 @@ public final class OptionGenerator {
     private boolean islandTrappedThisCall;
     private boolean sawBlockedLandThisCall;
     private boolean sawReachableCombatThisCall;
+    private final EconomyQuality.Tracker economyTracker = new EconomyQuality.Tracker();
+    private EconomyQuality.Assessment lastEconomyAssessment;
+    private boolean lastBaseUnderAttack;
 
     public OptionGenerator(CommanderConfig cfg) {
         this.cfg = cfg;
@@ -54,15 +58,24 @@ public final class OptionGenerator {
         return out;
     }
 
+    public EconomyQuality.Assessment lastEconomyAssessment() {
+        return lastEconomyAssessment;
+    }
+
     public void resetMatchCounters() {
         totalBlockedUnreachableBuilds = 0;
         totalDomainRedirectCount = 0;
         pendingDomainWarnings.clear();
         lastDomainWarning = "";
         lastDomainWarningTick = Long.MIN_VALUE;
+        economyTracker.reset();
+        lastEconomyAssessment = null;
+        lastBaseUnderAttack = false;
     }
 
     public List<DecisionOption> generate(ObservationSnapshot snap, boolean baseUnderAttack) {
+        lastBaseUnderAttack = baseUnderAttack;
+        lastEconomyAssessment = economyTracker.assess(snap, baseUnderAttack);
         List<DecisionOption> options = new ArrayList<>();
         options.add(expand(snap));
         options.add(defend(snap, baseUnderAttack));
@@ -90,6 +103,10 @@ public final class OptionGenerator {
         boolean needIncome = !snap.hasIncomeCapability();
         Personality per = personality();
 
+        EconomyQuality.Assessment econ = lastEconomyAssessment != null
+                ? lastEconomyAssessment : EconomyQuality.assess(snap, lastBaseUnderAttack);
+        o.economyQuality = econ.quality;
+        boolean economyDeferred = false;
         Candidate best = null;
         for (UnitRuntimeState builder : builders) {
             if (builder.getAvailableActions() == null) continue;
@@ -98,23 +115,43 @@ public final class OptionGenerator {
                 if (!"placeBuilding".equals(a.getActionType())) continue;
                 if (a.getUnitTypeId() == null) continue;
                 Candidate c = buildCandidate(snap, builder, a, pools, needIncome, per, false);
-                if (c != null && (best == null || c.score > best.score)) best = c;
+                if (c == null) continue;
+                if (!EconomyQuality.canAfford(snap, c.cost, econ, EconomyQuality.CATEGORY_EXPANSION)) {
+                    economyDeferred = true;
+                    continue;
+                }
+                if (best == null || c.score > best.score) best = c;
             }
         }
         if (best == null) {
-            best = bootstrapCandidate(snap, needIncome, per);
+            Candidate boot = bootstrapCandidate(snap, needIncome, per);
+            if (boot != null
+                    && EconomyQuality.canAfford(snap, boot.cost, econ, EconomyQuality.CATEGORY_EXPANSION)) {
+                best = boot;
+            } else if (boot != null) {
+                economyDeferred = true;
+            }
         }
         if (best == null) {
             o.feasible = false;
-            o.infeasibleReason = "no build or bootstrap action available";
-            o.summary = "Expand: unavailable (no build or bootstrap action available)";
+            if (economyDeferred) {
+                o.economyDeferred = true;
+                o.economyDeferReason = econ.deferReason(EconomyQuality.CATEGORY_EXPANSION);
+                o.infeasibleReason = o.economyDeferReason;
+                o.summary = "Expand: deferred (" + o.economyDeferReason + ")";
+            } else {
+                o.infeasibleReason = "no build or bootstrap action available";
+                o.summary = "Expand: unavailable (no build or bootstrap action available)";
+            }
             return o;
         }
 
         o.kind = "placeBuilding".equals(best.action.getActionType()) ? "BUILD" : "CUSTOM_ACTION";
         o.action = best.action;
         o.targetTypeId = best.typeId;
+        o.productionRole = best.role;
         o.resourceCost = best.cost;
+        o.reserveCost = EconomyQuality.reserveMap(econ, EconomyQuality.CATEGORY_EXPANSION);
         o.cost = displayCost(best.cost, best.stat);
         o.unitIds.add(best.unit.getRef().getInstanceId());
         o.targetX = best.targetX;
@@ -148,6 +185,7 @@ public final class OptionGenerator {
         String blockedReason;
         boolean combat;
         String movement;
+        String role = ROLE_ARMY;
     }
 
     private Candidate buildCandidate(ObservationSnapshot snap, UnitRuntimeState unit, UnitAvailableAction a,
@@ -308,6 +346,32 @@ public final class OptionGenerator {
         return o;
     }
 
+    public static final String ROLE_BUILDER = "BUILDER";
+    public static final String ROLE_ANTI_AIR = "ANTI_AIR";
+    public static final String ROLE_COMBAT = "COMBAT";
+    public static final String ROLE_ARMY = "ARMY";
+
+    /**
+     * Explicit production role requirement from UnitStatTable capabilities and live counts.
+     * A role is returned only when the candidate satisfies the currently unmet requirement.
+     */
+    public static String classifyProductionRole(ObservationSnapshot snap, UnitAvailableAction a, UnitStat stat) {
+        if (snap == null) return ROLE_ARMY;
+        boolean builderAction = a != null && a.getProperties() != null
+                && Boolean.TRUE.equals(a.getProperties().get("target.canBuild"));
+        if (builderAction || (stat != null && stat.canBuildCount > 0)) {
+            if (snap.builderCount() == 0) return ROLE_BUILDER;
+        }
+        if (stat != null && stat.canAttack && stat.canHitAir
+                && snap.visibleAirCount(snap.profile) > 0 && snap.ownAntiAirCount(snap.profile) == 0) {
+            return ROLE_ANTI_AIR;
+        }
+        if (stat != null && stat.canAttack && snap.ownCombatUnits().isEmpty()) {
+            return ROLE_COMBAT;
+        }
+        return ROLE_ARMY;
+    }
+
     private DecisionOption produce(ObservationSnapshot snap) {
         DecisionOption o = new DecisionOption();
         o.id = PRODUCE;
@@ -318,6 +382,11 @@ public final class OptionGenerator {
         islandTrappedThisCall = isIslandTrapped(snap);
         sawBlockedLandThisCall = false;
         sawReachableCombatThisCall = false;
+        EconomyQuality.Assessment econ = lastEconomyAssessment != null
+                ? lastEconomyAssessment : EconomyQuality.assess(snap, lastBaseUnderAttack);
+        String category = EconomyQuality.categoryForOption(PRODUCE, lastBaseUnderAttack);
+        o.economyQuality = econ.quality;
+        boolean economyDeferred = false;
         Candidate best = null;
         for (UnitRuntimeState unit : snap.own) {
             if (unit.getAvailableActions() == null) continue;
@@ -329,6 +398,10 @@ public final class OptionGenerator {
                 Candidate c = productionCandidate(snap, unit, a, typeId, per);
                 if (c.blockedReason != null) {
                     sawBlockedLandThisCall = true;
+                    continue;
+                }
+                if (!EconomyQuality.canAfford(snap, c.cost, econ, category)) {
+                    economyDeferred = true;
                     continue;
                 }
                 if (c.combat && c.movement != null && !c.movement.isEmpty()
@@ -347,15 +420,24 @@ public final class OptionGenerator {
         }
         if (best == null) {
             o.feasible = false;
-            o.infeasibleReason = sawBlockedLandThisCall
-                    ? "land-only combat production unreachable on island map; no reachable combat domain in active mod (holding economy)"
-                    : "no available production action";
-            o.summary = "Produce: unavailable (" + o.infeasibleReason + ")";
+            if (economyDeferred && !sawBlockedLandThisCall) {
+                o.economyDeferred = true;
+                o.economyDeferReason = econ.deferReason(category);
+                o.infeasibleReason = o.economyDeferReason;
+                o.summary = "Produce: deferred (" + o.economyDeferReason + ")";
+            } else {
+                o.infeasibleReason = sawBlockedLandThisCall
+                        ? "land-only combat production unreachable on island map; no reachable combat domain in active mod (holding economy)"
+                        : "no available production action";
+                o.summary = "Produce: unavailable (" + o.infeasibleReason + ")";
+            }
             return o;
         }
         o.action = best.action;
         o.targetTypeId = best.typeId;
+        o.productionRole = best.role;
         o.resourceCost = best.cost;
+        o.reserveCost = EconomyQuality.reserveMap(econ, category);
         o.cost = displayCost(best.cost, best.stat);
         o.unitIds.add(best.unit.getRef().getInstanceId());
         o.targetX = best.unit.getPosition().getX();
@@ -393,6 +475,7 @@ public final class OptionGenerator {
         c.combat = Boolean.TRUE.equals(a.getProperties() == null ? null : a.getProperties().get("target.attack"))
                 || Boolean.TRUE.equals(a.getProperties() == null ? null : a.getProperties().get("target.canAttack"))
                 || (c.stat != null && c.stat.canAttack);
+        c.role = classifyProductionRole(snap, a, c.stat);
 
         // Generic domain/island production gate: land-only combat units are capped by a small
         // island garrison; production is redirected to any reachable domain the active mod offers.
@@ -448,6 +531,11 @@ public final class OptionGenerator {
                 score += c.stat.dps() * 2.0 * per.aggression();
             }
             score -= costTotal * 0.005;
+        }
+        if (rwcommander.engine.FeatureFlags.productionRoles()) {
+            if (ROLE_BUILDER.equals(c.role)) score += 900.0;
+            else if (ROLE_ANTI_AIR.equals(c.role)) score += 700.0;
+            else if (ROLE_COMBAT.equals(c.role)) score += 400.0;
         }
         if (Economy.total(c.production) > 0.0 && !snap.hasIncomeCapability()) score += 300.0;
         score += snap.canAfford(c.cost) ? 5000.0 : 0.0;
@@ -648,29 +736,43 @@ public final class OptionGenerator {
         o.id = ATTACK;
         o.kind = "ATTACK_MOVE";
         o.hypothesis = "Because the enemy is visible and the commander has enough combat power, the commander should attack the visible enemy.";
-        if (snap.visibleEnemies.isEmpty()) {
+        LocalOrderOdds local = LocalOrderOdds.selectBest(snap, cfg.localOrderRadiusPx,
+                cfg.localEnemyClusterRadiusPx, cfg.attackPowerRatio);
+        if (!local.contactAvailable) {
+            local.applyTo(o);
             o.feasible = false;
-            o.infeasibleReason = "no visible enemy";
-            o.summary = "Attack: unavailable (no visible enemy)";
+            o.infeasibleReason = "insufficient contact (" + local.targetTypeId + ")";
+            o.summary = "Attack: unavailable (" + o.infeasibleReason + ")";
             return o;
         }
         List<UnitRuntimeState> combat = snap.ownCombatUnits();
         if (combat.isEmpty()) {
+            local.applyTo(o);
             o.feasible = false;
             o.infeasibleReason = "no combat units";
             o.summary = "Attack: unavailable (no combat units)";
             return o;
         }
-        double ownPower = snap.ownCombatPower();
-        double enemyPower = snap.visibleEnemyPower();
-        if (ownPower < enemyPower * cfg.attackPowerRatio) {
+        local.applyTo(o);
+        o.note = "local-order " + local.summary();
+        if (!local.feasible) {
             o.feasible = false;
-            o.infeasibleReason = "own combat power " + Math.round(ownPower) + " < " + Math.round(enemyPower * cfg.attackPowerRatio)
-                    + " (" + Math.round(cfg.attackPowerRatio * 100) + "% of enemy " + Math.round(enemyPower) + ")";
+            o.infeasibleReason = "no local order meets attackPowerRatio " + cfg.attackPowerRatio
+                    + " (best " + local.summary() + ")";
             o.summary = "Attack: unavailable (" + o.infeasibleReason + ")";
             return o;
         }
-        UnitRuntimeState target = TargetSelector.selectPrimaryTarget(snap);
+        UnitRuntimeState target = null;
+        if (local.targetEnemyId != null) {
+            for (UnitRuntimeState e : snap.visibleEnemies) {
+                if (e != null && e.getRef() != null
+                        && e.getRef().getInstanceId() == local.targetEnemyId) {
+                    target = e;
+                    break;
+                }
+            }
+        }
+        if (target == null) target = TargetSelector.selectPrimaryTarget(snap);
         if (target == null) target = snap.visibleEnemies.get(0);
         final float tx = target.getPosition().getX();
         final float ty = target.getPosition().getY();
@@ -682,7 +784,7 @@ public final class OptionGenerator {
                         ContactTracker.dist2(b.getPosition().getX(), b.getPosition().getY(), tx, ty));
             }
         });
-        int n = TargetSelector.orderSize(combat.size());
+        int n = Math.min(combat.size(), TargetSelector.orderSize(Math.max(1, local.localOwnUnits)));
         for (int i = 0; i < n; i++) o.unitIds.add(combat.get(i).getRef().getInstanceId());
         o.targetX = clampX(snap, tx);
         o.targetY = clampY(snap, ty);
@@ -690,8 +792,7 @@ public final class OptionGenerator {
         o.cost = 0;
         o.summary = "Attack: send " + n + " unit(s) to attack-move to ("
                 + Math.round(target.getPosition().getX()) + "," + Math.round(target.getPosition().getY())
-                + ") against " + target.getTypeId() + " (own power " + Math.round(ownPower)
-                + " vs enemy " + Math.round(enemyPower) + ")";
+                + ") against " + target.getTypeId() + " (local-order " + local.summary() + ")";
         return o;
     }
 
@@ -749,6 +850,7 @@ public final class OptionGenerator {
         o.summary = "Hold: keep the current plan and positions";
         o.cost = 0;
         o.feasible = true;
+        o.holdReason = HoldReason.ONLY_HOLD_LEGAL;
         return o;
     }
 

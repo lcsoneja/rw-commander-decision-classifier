@@ -27,30 +27,37 @@ public final class DecisionJournal {
         public String layer = LAYER_2;
         public String trigger = "timer";
         public boolean baseUnderAttack;
-        public String mode = "rules-only"; // onnx | cache | rules-only | fallback-error
-        public boolean abstained;
-        public String abstainReason = "";
-        public String classifierNote = "";
+        public String mode = "rules"; // architecture | emergency | rules
         public String evidence = "";
-        public float entailProb = -1f;
-        public float neutralProb = -1f;
-        public float contraProb = -1f;
-        public double classifierLatencyMs = -1;
-        public float margin = -1f;
-        public boolean cacheHit;
         public String chosenId = "";
         public String rulesChoice = "";
-        public boolean classifierDecided;
-        public boolean classifierChangedRules;
         public int legalOptions;
         public String executedId = "";
-        /** Which component selected the final option: architecture, architecture-emergency, nli, or rules. */
+        /** Which component selected the final option: architecture, architecture-emergency, or rules. */
         public String authority = "";
         public String architectureHint = "";
         public String authorityReason = "";
-        public String nliChoice = "";
         public String fallbackReason = "";
         public String vetoSummary = "";
+        public String holdReason = "";
+        public String localOrderStatus = "";
+        /** True when the income-first emergency override selected an expand order. */
+        public boolean incomeFirstEmergency;
+        /** True when income-first was armed but base-under-attack DEFEND outranked it. */
+        public boolean incomeFirstDefendPriority;
+        /** Non-empty when income-first was enabled but no eligible expand existed and it fell back. */
+        public String incomeFirstFallbackReason = "";
+        public double utilityScore = -1.0;
+        public String factorBreakdown = "";
+        /** One-line causal decision dump: chosen id, authority, utility, factors, hypothesis. */
+        public String causalLine = "";
+        public boolean hardFeasible = true;
+        public String hardReason = "";
+        public double momentumMultiplier = 1.0;
+        public double momentumBonus = 0.0;
+        public double switchMargin = 0.0;
+        /** Economy quality object (EconomyQuality.Assessment JSON) at this decision. */
+        public String economyJson = "{}";
         public List<String> ordersSubmitted = new ArrayList<>();
         public String orderResult = "";
         public double totalLatencyMs = -1;
@@ -136,6 +143,11 @@ public final class DecisionJournal {
                 sb.append(",\"confidence\":").append(num(l2.directive.confidence));
                 sb.append(",\"mode\":").append(str(l2.directive.mode));
                 sb.append(",\"evidence\":").append(str(l2.directive.evidence));
+                sb.append(",\"factorBreakdown\":").append(str(l2.directive.factorBreakdown));
+                sb.append(",\"hardFeasibility\":").append(str(l2.directive.hardFeasibility));
+                sb.append(",\"momentumMultiplier\":").append(num(l2.directive.momentumMultiplier));
+                sb.append(",\"momentumBonus\":").append(num(l2.directive.momentumBonus));
+                sb.append(",\"switchMargin\":").append(num(l2.directive.switchMargin));
                 sb.append(",\"suggestedOptionId\":").append(str(l2.directive.suggestedOptionId));
             } else {
                 sb.append(",\"directive\":null");
@@ -179,6 +191,11 @@ public final class DecisionJournal {
                 sb.append(",\"targetX\":").append(num(l1.focus.targetX));
                 sb.append(",\"targetY\":").append(num(l1.focus.targetY));
                 sb.append(",\"evidence\":").append(str(l1.focus.evidence));
+                sb.append(",\"factorBreakdown\":").append(str(l1.focus.factorBreakdown));
+                sb.append(",\"hardFeasibility\":").append(str(l1.focus.hardFeasibility));
+                sb.append(",\"momentumMultiplier\":").append(num(l1.focus.momentumMultiplier));
+                sb.append(",\"momentumBonus\":").append(num(l1.focus.momentumBonus));
+                sb.append(",\"switchMargin\":").append(num(l1.focus.switchMargin));
                 sb.append(",\"suggestedOptionId\":").append(str(l1.focus.suggestedOptionId));
             } else {
                 sb.append(",\"focus\":null");
@@ -256,6 +273,7 @@ public final class DecisionJournal {
         sb.append(",\"ts\":").append(str(new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX", Locale.ROOT).format(new Date())));
         sb.append(",\"trigger\":").append(str(out.trigger));
         sb.append(",\"baseUnderAttack\":").append(out.baseUnderAttack);
+        sb.append(",\"economy\":").append(out.economyJson == null || out.economyJson.isEmpty() ? "{}" : out.economyJson);
         sb.append(",\"layers\":[\"").append(LAYER_1).append("\",\"").append(LAYER_2).append("\"]");
 
         sb.append(",\"input\":{");
@@ -274,6 +292,16 @@ public final class DecisionJournal {
         sb.append(ownUnits(snap));
         sb.append(",\"ownPower\":").append(num(snap.ownCombatPower()));
         sb.append(",\"visibleEnemyPower\":").append(num(snap.visibleEnemyPower()));
+        sb.append(",\"localObservation\":{");
+        sb.append("\"ownPower\":").append(num(snap.localOwnPower(snap.profile)));
+        sb.append(",\"visibleEnemyPower\":").append(num(snap.localEnemyPower(snap.profile)));
+        sb.append(",\"localPowerRatio\":").append(num(snap.localPowerRatio(snap.profile)));
+        sb.append(",\"builderCount\":").append(snap.builderCount());
+        sb.append(",\"visibleAirCount\":").append(snap.visibleAirCount(snap.profile));
+        sb.append(",\"visibleAntiAirCount\":").append(snap.visibleAntiAirCount(snap.profile));
+        sb.append(",\"savingsGoalCost\":").append(num(cfg == null ? 0.0 : cfg.savingsGoalCost));
+        sb.append(",\"savingForGoal\":").append(snap.savingForGoal(cfg == null ? 0.0 : cfg.savingsGoalCost));
+        sb.append("}");
         sb.append(",\"enemiesVisible\":");
         sb.append(visibleEnemies(snap));
         sb.append(",\"tracks\":");
@@ -297,15 +325,24 @@ public final class DecisionJournal {
         // Top-level fields are Layer 2 (Team Commander) for backward compatibility.
         sb.append(",\"options\":");
         appendOptions(sb, options);
-        sb.append(",\"classifier\":");
-        appendClassifier(sb, out);
+        sb.append(",\"selection\":");
+        appendSelection(sb, out);
         sb.append(",\"chosen\":").append(str(out.chosenId));
         sb.append(",\"executed\":").append(str(out.executedId.isEmpty() ? out.chosenId : out.executedId));
         sb.append(",\"authority\":").append(str(out.authority));
         sb.append(",\"architectureHint\":").append(str(out.architectureHint));
         sb.append(",\"authorityReason\":").append(str(out.authorityReason));
+        sb.append(",\"causalLine\":").append(str(out.causalLine));
         sb.append(",\"fallbackReason\":").append(str(out.fallbackReason));
         sb.append(",\"vetoSummary\":").append(str(out.vetoSummary));
+        sb.append(",\"holdReason\":").append(str(out.holdReason));
+        sb.append(",\"localOrderStatus\":").append(str(out.localOrderStatus));
+        if (out.incomeFirstEmergency || out.incomeFirstDefendPriority || (out.incomeFirstFallbackReason != null
+                && !out.incomeFirstFallbackReason.isEmpty())) {
+            sb.append(",\"incomeFirstEmergency\":").append(out.incomeFirstEmergency);
+            sb.append(",\"incomeFirstDefendPriority\":").append(out.incomeFirstDefendPriority);
+            sb.append(",\"incomeFirstFallbackReason\":").append(str(out.incomeFirstFallbackReason));
+        }
         sb.append(",\"ordersSubmitted\":[");
         for (int i = 0; i < out.ordersSubmitted.size(); i++) {
             if (i > 0) sb.append(",");
@@ -322,14 +359,24 @@ public final class DecisionJournal {
         sb.append(",\"layerName\":\"Single AI Control\"");
         sb.append(",\"options\":");
         appendOptions(sb, layer1Options == null ? new ArrayList<>() : layer1Options);
-        sb.append(",\"classifier\":");
-        appendClassifier(sb, layer1Out == null ? new Outcome() : layer1Out);
+        sb.append(",\"selection\":");
+        appendSelection(sb, layer1Out == null ? new Outcome() : layer1Out);
         if (layer1Out != null) {
             sb.append(",\"chosen\":").append(str(layer1Out.chosenId));
             sb.append(",\"executed\":").append(str(layer1Out.executedId.isEmpty() ? layer1Out.chosenId : layer1Out.executedId));
             sb.append(",\"authority\":").append(str(layer1Out.authority));
+            sb.append(",\"causalLine\":").append(str(layer1Out.causalLine));
             sb.append(",\"fallbackReason\":").append(str(layer1Out.fallbackReason));
             sb.append(",\"vetoSummary\":").append(str(layer1Out.vetoSummary));
+            sb.append(",\"holdReason\":").append(str(layer1Out.holdReason));
+            sb.append(",\"localOrderStatus\":").append(str(layer1Out.localOrderStatus));
+            if (layer1Out.incomeFirstEmergency || layer1Out.incomeFirstDefendPriority
+                    || (layer1Out.incomeFirstFallbackReason != null
+                    && !layer1Out.incomeFirstFallbackReason.isEmpty())) {
+                sb.append(",\"incomeFirstEmergency\":").append(layer1Out.incomeFirstEmergency);
+                sb.append(",\"incomeFirstDefendPriority\":").append(layer1Out.incomeFirstDefendPriority);
+                sb.append(",\"incomeFirstFallbackReason\":").append(str(layer1Out.incomeFirstFallbackReason));
+            }
             sb.append(",\"ordersSubmitted\":[");
             for (int i = 0; i < layer1Out.ordersSubmitted.size(); i++) {
                 if (i > 0) sb.append(",");
@@ -338,7 +385,6 @@ public final class DecisionJournal {
             sb.append("]");
             sb.append(",\"orderResult\":").append(str(layer1Out.orderResult));
             sb.append(",\"latencyMs\":").append(num(layer1Out.totalLatencyMs));
-            sb.append(",\"classifierLatencyMs\":").append(num(layer1Out.classifierLatencyMs));
         }
         sb.append("}");
         sb.append(",\"layer2\":{");
@@ -346,7 +392,7 @@ public final class DecisionJournal {
         sb.append(",\"layerName\":\"Team Commander\"");
         sb.append(",\"chosen\":").append(str(out.chosenId));
         sb.append(",\"executed\":").append(str(out.executedId.isEmpty() ? out.chosenId : out.executedId));
-        sb.append(",\"classifierLatencyMs\":").append(num(out.classifierLatencyMs));
+        sb.append(",\"latencyMs\":").append(num(out.totalLatencyMs));
         sb.append("}");
         sb.append("}\n");
         try {
@@ -367,27 +413,24 @@ public final class DecisionJournal {
         sb.append("]");
     }
 
-    private static void appendClassifier(StringBuilder sb, Outcome out) {
+    private static void appendSelection(StringBuilder sb, Outcome out) {
         sb.append("{");
         sb.append("\"mode\":").append(str(out.mode));
-        sb.append(",\"abstained\":").append(out.abstained);
-        sb.append(",\"abstainReason\":").append(str(out.abstainReason));
         sb.append(",\"evidence\":").append(str(out.evidence));
-        sb.append(",\"entailment\":").append(num(out.entailProb));
-        sb.append(",\"neutral\":").append(num(out.neutralProb));
-        sb.append(",\"contradiction\":").append(num(out.contraProb));
-        sb.append(",\"latencyMs\":").append(num(out.classifierLatencyMs));
-        sb.append(",\"cacheHit\":").append(out.cacheHit);
-        sb.append(",\"margin\":").append(num(out.margin));
         sb.append(",\"rulesChoice\":").append(str(out.rulesChoice));
         sb.append(",\"authority\":").append(str(out.authority));
         sb.append(",\"architectureHint\":").append(str(out.architectureHint));
         sb.append(",\"authorityReason\":").append(str(out.authorityReason));
-        sb.append(",\"nliChoice\":").append(str(out.nliChoice));
-        sb.append(",\"classifierDecided\":").append(out.classifierDecided);
-        sb.append(",\"changedFromRules\":").append(out.classifierChangedRules);
+        sb.append(",\"holdReason\":").append(str(out.holdReason));
+        sb.append(",\"localOrderStatus\":").append(str(out.localOrderStatus));
+        sb.append(",\"utilityScore\":").append(num(out.utilityScore));
+        sb.append(",\"factorBreakdown\":").append(str(out.factorBreakdown));
+        sb.append(",\"hardFeasible\":").append(out.hardFeasible);
+        sb.append(",\"hardReason\":").append(str(out.hardReason));
+        sb.append(",\"momentumMultiplier\":").append(num(out.momentumMultiplier));
+        sb.append(",\"momentumBonus\":").append(num(out.momentumBonus));
+        sb.append(",\"switchMargin\":").append(num(out.switchMargin));
         sb.append(",\"legalOptions\":").append(out.legalOptions);
-        sb.append(",\"note\":").append(str(out.classifierNote));
         sb.append("}");
     }
 
@@ -512,7 +555,24 @@ public final class DecisionJournal {
         sb.append(",\"hypothesis\":").append(str(o.hypothesis));
         sb.append(",\"cost\":").append(num(o.cost));
         sb.append(",\"targetTypeId\":").append(o.targetTypeId == null ? "null" : str(o.targetTypeId));
+        sb.append(",\"productionRole\":").append(str(o.productionRole == null ? "" : o.productionRole));
+        sb.append(",\"localOrderOdds\":").append(o.localOrderOdds == null ? "null" : num(o.localOrderOdds));
+        sb.append(",\"localPowerRatio\":").append(o.localPowerRatio == null ? "null" : num(o.localPowerRatio));
+        sb.append(",\"localOwnPower\":").append(o.localOwnPower == null ? "null" : num(o.localOwnPower));
+        sb.append(",\"localEnemyPower\":").append(o.localEnemyPower == null ? "null" : num(o.localEnemyPower));
+        sb.append(",\"localOrderTargetTypeId\":").append(o.localOrderTargetTypeId == null
+                ? "null" : str(o.localOrderTargetTypeId));
+        sb.append(",\"localOrderUnits\":").append(o.localOrderUnits == null
+                ? "null" : String.valueOf(o.localOrderUnits));
+        sb.append(",\"localOrderStatus\":").append(o.localOrderStatus == null
+                ? "null" : str(o.localOrderStatus));
+        sb.append(",\"holdReason\":").append(o.holdReason == null
+                ? "null" : str(o.holdReason));
         sb.append(",\"resourceCost\":").append(currencyMap(o.resourceCost));
+        sb.append(",\"reserveCost\":").append(currencyMap(o.reserveCost));
+        sb.append(",\"economyQuality\":").append(o.economyQuality < 0 ? "null" : num(o.economyQuality));
+        sb.append(",\"economyDeferred\":").append(o.economyDeferred);
+        sb.append(",\"economyDeferReason\":").append(str(o.economyDeferReason == null ? "" : o.economyDeferReason));
         sb.append(",\"actionId\":").append(o.action == null ? "null" : str(o.action.getActionId()));
         sb.append(",\"actionType\":").append(o.action == null || o.action.getActionType() == null
                 ? "null" : str(o.action.getActionType()));
@@ -525,13 +585,18 @@ public final class DecisionJournal {
         sb.append(",\"feasible\":").append(o.feasible);
         sb.append(",\"infeasibleReason\":").append(o.infeasibleReason == null ? "null" : str(o.infeasibleReason));
         sb.append(",\"vetoReason\":").append(o.vetoReason == null ? "null" : str(o.vetoReason));
-        sb.append(",\"entailment\":").append(num(o.entailment));
-        sb.append(",\"neutral\":").append(num(o.neutral));
-        sb.append(",\"contradiction\":").append(num(o.contradiction));
-        sb.append(",\"score\":").append(num(o.score));
-        sb.append(",\"latencyMs\":").append(num(o.latencyMs));
-        sb.append(",\"cacheHit\":").append(o.cacheHit);
-        sb.append(",\"classifierNote\":").append(o.classifierNote == null ? "null" : str(o.classifierNote));
+        sb.append(",\"utilityScore\":").append(o.utilityScore == null ? "null" : num(o.utilityScore));
+        sb.append(",\"factorBreakdown\":").append(str(o.factorBreakdown == null ? "" : o.factorBreakdown));
+        sb.append(",\"hardFeasible\":").append(o.hardFeasible);
+        sb.append(",\"hardReason\":").append(str(o.hardReason == null ? "" : o.hardReason));
+        sb.append(",\"momentumMultiplier\":").append(o.momentumMultiplier == null
+                ? "null" : num(o.momentumMultiplier));
+        sb.append(",\"momentumBonus\":").append(o.momentumBonus == null
+                ? "null" : num(o.momentumBonus));
+        sb.append(",\"switchMargin\":").append(o.switchMargin == null
+                ? "null" : num(o.switchMargin));
+        if (o.incomeFirstEmergency) sb.append(",\"incomeFirstEmergency\":true");
+        sb.append(",\"note\":").append(o.note == null ? "null" : str(o.note));
         sb.append("}");
     }
 

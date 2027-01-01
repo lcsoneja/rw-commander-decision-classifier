@@ -1,0 +1,702 @@
+{
+  "schema": "rw-commander-old-protocol-ab-v1",
+  "date": "2026-12-31T16:31:16+00:00",
+  "partial": false,
+  "workers": 2,
+  "protocol": {
+    "map": "[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+    "mapPath": "test-assets/maps/skirmish/[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+    "mods": "classifier jar only; no external mods; no Area Control",
+    "ticks": 36000,
+    "tickInterval": 480,
+    "difficulty": "Impossible (run_ab.impossible_prefs)",
+    "observeOnly": false,
+    "runner": "io.github.rwx.DesktopMain --headless",
+    "rwxJar": "rwx/desktop/build/compose/jars/RWX-windows-x64-1.2.1.jar",
+    "seeds": [
+      {
+        "seed": 20270001,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270001,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270002,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270002,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270003,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270003,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270004,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270004,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270005,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270005,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270006,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270006,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270007,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270007,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270008,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270008,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270009,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270009,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270010,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270010,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270011,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270011,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270012,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270012,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270013,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270013,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270014,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270014,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270015,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270015,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270016,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270016,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270017,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270017,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270018,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270018,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270019,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270019,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270020,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270020,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270021,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270021,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270022,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270022,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270023,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270023,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270024,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270024,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270025,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270025,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270026,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270026,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270027,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270027,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270028,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270028,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270029,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270029,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270030,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270030,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270031,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270031,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270032,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270032,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270033,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270033,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270034,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270034,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270035,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270035,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270036,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270036,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270037,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270037,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270038,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270038,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270039,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270039,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270040,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270040,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270041,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270041,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270042,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270042,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270043,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270043,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270044,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270044,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270045,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270045,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270046,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270046,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270047,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270047,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270048,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270048,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270049,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270049,
+        "targetTeam": 2
+      },
+      {
+        "seed": 20270050,
+        "targetTeam": 1
+      },
+      {
+        "seed": 20270050,
+        "targetTeam": 2
+      }
+    ],
+    "totalMatches": 200
+  },
+  "jars": {
+    "0.1.0": {
+      "label": "0.1.0",
+      "path": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dist\\rw-commander-0.1.0.jar",
+      "expectedSha256": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920",
+      "sha256": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920"
+    },
+    "current": {
+      "label": "current",
+      "path": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dist\\rw-commander.jar",
+      "expectedSha256": "98fc934a9da01248f9e295a3c6ad63d9b5e01fcca1353ed451ae24ae5a592cb8",
+      "sha256": "98fc934a9da01248f9e295a3c6ad63d9b5e01fcca1353ed451ae24ae5a592cb8"
+    }
+  },
+  "summary": {
+    "0.1.0": {
+      "matches": 1,
+      "win": 0,
+      "loss": 0,
+      "unknown": 1,
+      "failed": 0,
+      "timedOut": 0
+    },
+    "current": {
+      "matches": 1,
+      "win": 1,
+      "loss": 0,
+      "unknown": 0,
+      "failed": 0,
+      "timedOut": 0
+    }
+  },
+  "results": [
+    {
+      "name": "oldproto-ab-0.1.0-t1-active-s20270001",
+      "jar": "0.1.0",
+      "jarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dist\\rw-commander-0.1.0.jar",
+      "jarSha256": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920",
+      "jarSha256Before": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920",
+      "jarCopySha256": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920",
+      "jarCopySha256Before": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920",
+      "expectedJarSha256": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920",
+      "jarHashVerified": true,
+      "rwxJarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+      "rwxJarSha256": "be4e3a4382053d036e84de9b63d8cd784c585b11ec6823f0c0b4a13a3b2180eb",
+      "seed": 20270001,
+      "targetTeam": 1,
+      "commandedTeams": [
+        1
+      ],
+      "map": "[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+      "ticks": 36000,
+      "tickInterval": 480,
+      "observeOnly": false,
+      "difficulty": "Impossible",
+      "status": "completed",
+      "failed": false,
+      "timedOut": false,
+      "failureReasons": [],
+      "rc": 0,
+      "elapsedSec": 22.54,
+      "globalSeed": 913257436,
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\ab-runs-old-protocol-smoke\\oldproto-ab-0.1.0-t1-active-s20270001\\stdout.txt",
+      "reportPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\ab-runs-old-protocol-smoke\\oldproto-ab-0.1.0-t1-active-s20270001\\commander-logs\\report-t1-20270101-003054.txt",
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/ab-runs-old-protocol-smoke/oldproto-ab-0.1.0-t1-active-s20270001",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.observeOnly=false",
+        "-Drwcommander.team1.rng_seed=20270001",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=maps/skirmish/[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+        "--ticks=36000"
+      ],
+      "modelsReady": true,
+      "areaControlDisabled": true,
+      "classifierActive": true,
+      "modLines": [
+        "RustedWarfare: Mod: 'Area Control' - Memory use:0.00 mb - disabled  (disabled)",
+        "RustedWarfare: Mod: 'Mega Builders' - Memory use:0.00 mb - disabled  (disabled)",
+        "RustedWarfare: Mod: 'RW Commander Decision Classifier' - Memory use:0.00 mb"
+      ],
+      "outcome": "U",
+      "outcomeLabel": "tick limit (no defeat line)",
+      "errors": 0,
+      "failedOrders": 0,
+      "commandedTeamLetter": "B",
+      "opponentTeamLetter": "C",
+      "noStartTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "defeatedTeams": [],
+      "terminalTick": null,
+      "stoppedTick": 36000,
+      "durationTicks": 36000,
+      "decisions": 81,
+      "selectionModes": {
+        "architecture": {
+          "count": 52,
+          "pct": 64.2
+        },
+        "architecture-emergency": {
+          "count": 29,
+          "pct": 35.8
+        },
+        "rules fallback": {
+          "count": 0,
+          "pct": 0.0
+        }
+      },
+      "postureChangeCount": 27,
+      "postureChangesPerMinute": 2.7,
+      "topPostureChanges": [
+        "1440:defend->produce",
+        "1920:produce->defend",
+        "3360:defend->produce",
+        "3840:produce->expand",
+        "12480:expand->produce"
+      ],
+      "postureLogTruncated": false,
+      "l1Bundles": {
+        "L1_DEFEND": 18,
+        "L1_HOLD": 50,
+        "L1_SCOUT": 10,
+        "L1_REGROUP": 3
+      },
+      "l1HoldCount": 50,
+      "l1HoldPct": 61.73,
+      "l2Bundles": {
+        "expand": 10,
+        "defend": 14,
+        "produce": 36,
+        "scout": 1,
+        "attack": 0,
+        "retreat": 3,
+        "hold": 17
+      },
+      "l2HoldCount": 17,
+      "l2HoldPct": 20.99,
+      "observedStartTick": 60,
+      "observedEndTick": 36000,
+      "errorCount": 0,
+      "ordersFailed": 0
+    },
+    {
+      "name": "oldproto-ab-current-t1-active-s20270001",
+      "jar": "current",
+      "jarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dist\\rw-commander.jar",
+      "jarSha256": "98fc934a9da01248f9e295a3c6ad63d9b5e01fcca1353ed451ae24ae5a592cb8",
+      "jarSha256Before": "98fc934a9da01248f9e295a3c6ad63d9b5e01fcca1353ed451ae24ae5a592cb8",
+      "jarCopySha256": "98fc934a9da01248f9e295a3c6ad63d9b5e01fcca1353ed451ae24ae5a592cb8",
+      "jarCopySha256Before": "98fc934a9da01248f9e295a3c6ad63d9b5e01fcca1353ed451ae24ae5a592cb8",
+      "expectedJarSha256": "98fc934a9da01248f9e295a3c6ad63d9b5e01fcca1353ed451ae24ae5a592cb8",
+      "jarHashVerified": true,
+      "rwxJarPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+      "rwxJarSha256": "be4e3a4382053d036e84de9b63d8cd784c585b11ec6823f0c0b4a13a3b2180eb",
+      "seed": 20270001,
+      "targetTeam": 1,
+      "commandedTeams": [
+        1
+      ],
+      "map": "[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+      "ticks": 36000,
+      "tickInterval": 480,
+      "observeOnly": false,
+      "difficulty": "Impossible",
+      "status": "completed",
+      "failed": false,
+      "timedOut": false,
+      "failureReasons": [],
+      "rc": 0,
+      "elapsedSec": 20.69,
+      "globalSeed": 704792458,
+      "stdoutPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\ab-runs-old-protocol-smoke\\oldproto-ab-current-t1-active-s20270001\\stdout.txt",
+      "reportPath": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\ab-runs-old-protocol-smoke\\oldproto-ab-current-t1-active-s20270001\\commander-logs\\report-t1-20270101-003054.txt",
+      "command": [
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "-Drwx.headless.turbo=true",
+        "-Dlaunch.dir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dev-tests/ab-runs-old-protocol-smoke/oldproto-ab-current-t1-active-s20270001",
+        "-Drwx.assetsDir=C:/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/test-assets",
+        "-Drwcommander.targetTeam=1",
+        "-Drwcommander.observeOnly=false",
+        "-Drwcommander.team1.rng_seed=20270001",
+        "-Drwcommander.tickIntervalTicks=480",
+        "-cp",
+        "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rwx\\desktop\\build\\compose\\jars\\RWX-windows-x64-1.2.1.jar",
+        "io.github.rwx.DesktopMain",
+        "--headless",
+        "--map=maps/skirmish/[p3]King of the Middle_spectator_1v1 (2AI).tmx",
+        "--ticks=36000"
+      ],
+      "modelsReady": true,
+      "areaControlDisabled": true,
+      "classifierActive": true,
+      "modLines": [
+        "RustedWarfare: Mod: 'Area Control' - Memory use:0.00 mb - disabled  (disabled)",
+        "RustedWarfare: Mod: 'Mega Builders' - Memory use:0.00 mb - disabled  (disabled)",
+        "RustedWarfare: Mod: 'RW Commander Decision Classifier' - Memory use:0.00 mb"
+      ],
+      "outcome": "W",
+      "outcomeLabel": "commander-team win",
+      "errors": 0,
+      "failedOrders": 0,
+      "commandedTeamLetter": "B",
+      "opponentTeamLetter": "C",
+      "noStartTeams": [
+        "A",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "defeatedTeams": [
+        "C"
+      ],
+      "terminalTick": 3840,
+      "stoppedTick": 36000,
+      "durationTicks": 3840,
+      "decisions": 8,
+      "selectionModes": {
+        "architecture": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "architecture-emergency": {
+          "count": 8,
+          "pct": 100.0
+        },
+        "rules fallback": {
+          "count": 0,
+          "pct": 0.0
+        }
+      },
+      "postureChangeCount": 0,
+      "postureChangesPerMinute": 0.0,
+      "topPostureChanges": [],
+      "postureLogTruncated": false,
+      "l1Bundles": {
+        "L1_DEFEND": 8
+      },
+      "l1HoldCount": 0,
+      "l1HoldPct": 0.0,
+      "l2Bundles": {
+        "expand": 0,
+        "defend": 8,
+        "produce": 0,
+        "scout": 0,
+        "attack": 0,
+        "retreat": 0,
+        "hold": 0
+      },
+      "l2HoldCount": 0,
+      "l2HoldPct": 0.0,
+      "observedStartTick": 60,
+      "observedEndTick": 3360,
+      "errorCount": 0,
+      "ordersFailed": 0
+    }
+  ],
+  "requiredFields": [
+    "jar",
+    "seed",
+    "targetTeam",
+    "outcome",
+    "durationTicks",
+    "decisions",
+    "errors",
+    "failedOrders",
+    "jarSha256"
+  ]
+}

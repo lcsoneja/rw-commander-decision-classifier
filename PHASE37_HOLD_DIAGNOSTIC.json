@@ -1,0 +1,2404 @@
+{
+  "date": "2026-12-30T13:56:41",
+  "controlSources": [
+    "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\PHASE36_ECONOMY_LARGE_BATCH1_RESULTS.json",
+    "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\PHASE36_ECONOMY_LARGE_BATCH2_RESULTS.json",
+    "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\PHASE36_ECONOMY_LARGE_BATCH3_RESULTS.json"
+  ],
+  "candidateSource": "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\PHASE36_BRF0_CANDIDATE_RESULTS.json",
+  "control": {
+    "arm": "control (buildReserveFactor=1.0)",
+    "matches": 100,
+    "deferralDecisions": 243,
+    "holds": 124,
+    "nonholds": 119,
+    "holdPct": 51.02880658436214,
+    "holdsSummary": {
+      "n": 124,
+      "nMatches": 16,
+      "balance": {
+        "n": 124,
+        "mean": 345.7152483870968,
+        "median": 61.8499,
+        "p25": 44.8499,
+        "p75": 211.6499,
+        "min": 4.55,
+        "max": 6607.55,
+        "sum": 42868.690800000004
+      },
+      "spendable": {
+        "n": 124,
+        "mean": 206.7310201612903,
+        "median": 0.0,
+        "p25": 0.0,
+        "p75": 58.8498,
+        "min": 0.0,
+        "max": 6607.55,
+        "sum": 25634.6465
+      },
+      "referenceCost": {
+        "n": 124,
+        "mean": 629.0322580645161,
+        "median": 350.0,
+        "p25": 250.0,
+        "p75": 500.0,
+        "min": 250.0,
+        "max": 11000.0,
+        "sum": 78000.0
+      },
+      "incomeRate": {
+        "n": 124,
+        "mean": 12.11341370967742,
+        "median": 0.0,
+        "p25": 0.0,
+        "p75": 0.0,
+        "min": 0.0,
+        "max": 174.4581,
+        "sum": 1502.0633
+      },
+      "quality": {
+        "n": 124,
+        "mean": 0.15153870967741936,
+        "median": 0.0,
+        "p25": 0.0,
+        "p75": 0.1794,
+        "min": 0.0,
+        "max": 1.0,
+        "sum": 18.7908
+      },
+      "baseUnderAttackPct": 32.25806451612903,
+      "qualityBlockedPct": 78.2258064516129,
+      "spendableBelowRefPct": 99.19354838709677,
+      "balanceBelowRefPct": 87.09677419354838,
+      "reserveBindingAtRefPct": 12.096774193548388,
+      "laterAnyPct": 12.903225806451612,
+      "underAttackCount": 40
+    },
+    "allDeferralSummary": {
+      "n": 243,
+      "nMatches": 31,
+      "balance": {
+        "n": 243,
+        "mean": 349.85693127572017,
+        "median": 211.6499,
+        "p25": 61.8499,
+        "p75": 494.7999,
+        "min": 4.55,
+        "max": 6607.55,
+        "sum": 85015.2343
+      },
+      "spendable": {
+        "n": 243,
+        "mean": 161.87424732510289,
+        "median": 44.7999,
+        "p25": 0.0,
+        "p75": 119.8499,
+        "min": 0.0,
+        "max": 6607.55,
+        "sum": 39335.4421
+      },
+      "referenceCost": {
+        "n": 243,
+        "mean": 452.4691358024691,
+        "median": 250.0,
+        "p25": 250.0,
+        "p75": 350.0,
+        "min": 250.0,
+        "max": 11000.0,
+        "sum": 109950.0
+      },
+      "incomeRate": {
+        "n": 243,
+        "mean": 15.51466378600823,
+        "median": 0.0,
+        "p25": 0.0,
+        "p75": 0.0,
+        "min": 0.0,
+        "max": 192.0,
+        "sum": 3770.0633
+      },
+      "quality": {
+        "n": 243,
+        "mean": 0.2622934156378601,
+        "median": 0.128,
+        "p25": 0.0,
+        "p75": 0.4794,
+        "min": 0.0,
+        "max": 1.0,
+        "sum": 63.7373
+      },
+      "baseUnderAttackPct": 26.74897119341564,
+      "qualityBlockedPct": 62.55144032921811,
+      "spendableBelowRefPct": 93.82716049382717,
+      "balanceBelowRefPct": 64.19753086419753,
+      "reserveBindingAtRefPct": 29.62962962962963,
+      "laterAnyPct": 13.168724279835391,
+      "underAttackCount": 65
+    },
+    "nonholdsSummary": {
+      "n": 119,
+      "nMatches": 26,
+      "balance": {
+        "n": 119,
+        "mean": 354.1726344537815,
+        "median": 311.8499,
+        "p25": 211.6499,
+        "p75": 494.8499,
+        "min": 44.7999,
+        "max": 816.1499,
+        "sum": 42146.5435
+      },
+      "spendable": {
+        "n": 119,
+        "mean": 115.13273613445378,
+        "median": 119.7999,
+        "p25": 0.0,
+        "p75": 187.72505,
+        "min": 0.0,
+        "max": 441.1499,
+        "sum": 13700.7956
+      },
+      "referenceCost": {
+        "n": 119,
+        "mean": 268.4873949579832,
+        "median": 250.0,
+        "p25": 250.0,
+        "p75": 250.0,
+        "min": 250.0,
+        "max": 350.0,
+        "sum": 31950.0
+      },
+      "incomeRate": {
+        "n": 119,
+        "mean": 19.058823529411764,
+        "median": 0.0,
+        "p25": 0.0,
+        "p75": 16.0,
+        "min": 0.0,
+        "max": 192.0,
+        "sum": 2268.0
+      },
+      "quality": {
+        "n": 119,
+        "mean": 0.3777016806722689,
+        "median": 0.3954,
+        "p25": 0.0,
+        "p75": 0.6047,
+        "min": 0.0,
+        "max": 1.0,
+        "sum": 44.9465
+      },
+      "baseUnderAttackPct": 21.008403361344538,
+      "qualityBlockedPct": 46.21848739495798,
+      "spendableBelowRefPct": 88.23529411764706,
+      "balanceBelowRefPct": 40.33613445378151,
+      "reserveBindingAtRefPct": 47.89915966386555,
+      "laterAnyPct": 13.445378151260504,
+      "underAttackCount": 25
+    },
+    "byOutcome": {
+      "win": {
+        "deferralDecisions": 75,
+        "holds": 4,
+        "holdPct": 5.333333333333333,
+        "holdsSummary": {
+          "n": 4,
+          "nMatches": 3,
+          "balance": {
+            "n": 4,
+            "mean": 449.724825,
+            "median": 457.4497,
+            "p25": 383.074775,
+            "p75": 524.09975,
+            "min": 232.85,
+            "max": 651.1499,
+            "sum": 1798.8993
+          },
+          "spendable": {
+            "n": 4,
+            "mean": 110.262325,
+            "median": 82.4497,
+            "p25": 43.612275000000004,
+            "p75": 149.09975,
+            "min": 0.0,
+            "max": 276.1499,
+            "sum": 441.0493
+          },
+          "referenceCost": {
+            "n": 4,
+            "mean": 250.0,
+            "median": 250.0,
+            "p25": 250.0,
+            "p75": 250.0,
+            "min": 250.0,
+            "max": 250.0,
+            "sum": 1000.0
+          },
+          "incomeRate": {
+            "n": 4,
+            "mean": 86.0,
+            "median": 92.0,
+            "p25": 76.0,
+            "p75": 102.0,
+            "min": 40.0,
+            "max": 120.0,
+            "sum": 344.0
+          },
+          "quality": {
+            "n": 4,
+            "mean": 0.4149,
+            "median": 0.3298,
+            "p25": 0.17445,
+            "p75": 0.5702499999999999,
+            "min": 0.0,
+            "max": 1.0,
+            "sum": 1.6596
+          },
+          "baseUnderAttackPct": 0.0,
+          "qualityBlockedPct": 25.0,
+          "spendableBelowRefPct": 75.0,
+          "balanceBelowRefPct": 25.0,
+          "reserveBindingAtRefPct": 50.0,
+          "laterAnyPct": 75.0,
+          "underAttackCount": 0
+        }
+      },
+      "loss": {
+        "deferralDecisions": 160,
+        "holds": 118,
+        "holdPct": 73.75,
+        "holdsSummary": {
+          "n": 118,
+          "nMatches": 12,
+          "balance": {
+            "n": 118,
+            "mean": 338.65246694915254,
+            "median": 61.8499,
+            "p25": 44.8499,
+            "p75": 211.6499,
+            "min": 4.55,
+            "max": 6607.55,
+            "sum": 39960.9911
+          },
+          "spendable": {
+            "n": 118,
+            "mean": 211.73556610169493,
+            "median": 0.0,
+            "p25": 0.0,
+            "p75": 44.8499,
+            "min": 0.0,
+            "max": 6607.55,
+            "sum": 24984.7968
+          },
+          "referenceCost": {
+            "n": 118,
+            "mean": 647.457627118644,
+            "median": 350.0,
+            "p25": 275.0,
+            "p75": 500.0,
+            "min": 250.0,
+            "max": 11000.0,
+            "sum": 76400.0
+          },
+          "incomeRate": {
+            "n": 118,
+            "mean": 8.864943220338983,
+            "median": 0.0,
+            "p25": 0.0,
+            "p75": 0.0,
+            "min": 0.0,
+            "max": 174.4581,
+            "sum": 1046.0633
+          },
+          "quality": {
+            "n": 118,
+            "mean": 0.13892881355932202,
+            "median": 0.0,
+            "p25": 0.0,
+            "p75": 0.1794,
+            "min": 0.0,
+            "max": 0.8323,
+            "sum": 16.3936
+          },
+          "baseUnderAttackPct": 33.898305084745765,
+          "qualityBlockedPct": 81.35593220338983,
+          "spendableBelowRefPct": 100.0,
+          "balanceBelowRefPct": 90.67796610169492,
+          "reserveBindingAtRefPct": 9.322033898305085,
+          "laterAnyPct": 9.322033898305085,
+          "underAttackCount": 40
+        }
+      },
+      "timeout": {
+        "deferralDecisions": 8,
+        "holds": 2,
+        "holdPct": 25.0,
+        "holdsSummary": {
+          "n": 2,
+          "nMatches": 1,
+          "balance": {
+            "n": 2,
+            "mean": 554.4002,
+            "median": 554.4002,
+            "p25": 526.4002,
+            "p75": 582.4002,
+            "min": 498.4002,
+            "max": 610.4002,
+            "sum": 1108.8004
+          },
+          "spendable": {
+            "n": 2,
+            "mean": 104.4002,
+            "median": 104.4002,
+            "p25": 94.9002,
+            "p75": 113.9002,
+            "min": 85.4002,
+            "max": 123.4002,
+            "sum": 208.8004
+          },
+          "referenceCost": {
+            "n": 2,
+            "mean": 300.0,
+            "median": 300.0,
+            "p25": 275.0,
+            "p75": 325.0,
+            "min": 250.0,
+            "max": 350.0,
+            "sum": 600.0
+          },
+          "incomeRate": {
+            "n": 2,
+            "mean": 56.0,
+            "median": 56.0,
+            "p25": 56.0,
+            "p75": 56.0,
+            "min": 56.0,
+            "max": 56.0,
+            "sum": 112.0
+          },
+          "quality": {
+            "n": 2,
+            "mean": 0.3688,
+            "median": 0.3688,
+            "p25": 0.3064,
+            "p75": 0.43119999999999997,
+            "min": 0.244,
+            "max": 0.4936,
+            "sum": 0.7376
+          },
+          "baseUnderAttackPct": 0.0,
+          "qualityBlockedPct": 0.0,
+          "spendableBelowRefPct": 100.0,
+          "balanceBelowRefPct": 0.0,
+          "reserveBindingAtRefPct": 100.0,
+          "laterAnyPct": 100.0,
+          "underAttackCount": 0
+        }
+      }
+    },
+    "holdBySpendableBucket": {
+      "0.2-0.5x": {
+        "n": 12,
+        "nMatches": 8,
+        "balance": {
+          "n": 12,
+          "mean": 483.8332833333333,
+          "median": 494.8499,
+          "p25": 469.5997,
+          "p75": 526.4002,
+          "min": 61.8499,
+          "max": 934.9501,
+          "sum": 5805.9994
+        },
+        "spendable": {
+          "n": 12,
+          "mean": 115.08328333333333,
+          "median": 119.8499,
+          "p25": 101.41232500000001,
+          "p75": 121.712475,
+          "min": 58.1497,
+          "max": 184.9501,
+          "sum": 1380.9994
+        },
+        "referenceCost": {
+          "n": 12,
+          "mean": 295.8333333333333,
+          "median": 250.0,
+          "p25": 250.0,
+          "p75": 350.0,
+          "min": 250.0,
+          "max": 500.0,
+          "sum": 3550.0
+        },
+        "incomeRate": {
+          "n": 12,
+          "mean": 35.333333333333336,
+          "median": 36.0,
+          "p25": 0.0,
+          "p75": 56.0,
+          "min": 0.0,
+          "max": 96.0,
+          "sum": 424.0
+        },
+        "quality": {
+          "n": 12,
+          "mean": 0.3946,
+          "median": 0.442,
+          "p25": 0.321425,
+          "p75": 0.4794,
+          "min": 0.2326,
+          "max": 0.4936,
+          "sum": 4.7352
+        },
+        "baseUnderAttackPct": 16.666666666666668,
+        "qualityBlockedPct": 0.0,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 16.666666666666668,
+        "reserveBindingAtRefPct": 83.33333333333333,
+        "laterAnyPct": 58.333333333333336,
+        "underAttackCount": 2
+      },
+      "0.5-1x": {
+        "n": 14,
+        "nMatches": 7,
+        "balance": {
+          "n": 14,
+          "mean": 1783.4856857142859,
+          "median": 283.2499,
+          "p25": 211.6499,
+          "p75": 1164.950075,
+          "min": 178.0499,
+          "max": 6607.55,
+          "sum": 24968.799600000002
+        },
+        "spendable": {
+          "n": 14,
+          "mean": 1622.7714,
+          "median": 274.6001,
+          "p25": 211.6499,
+          "p75": 414.950075,
+          "min": 178.0499,
+          "max": 6607.55,
+          "sum": 22718.799600000002
+        },
+        "referenceCost": {
+          "n": 14,
+          "mean": 2657.1428571428573,
+          "median": 350.0,
+          "p25": 350.0,
+          "p75": 500.0,
+          "min": 250.0,
+          "max": 11000.0,
+          "sum": 37200.0
+        },
+        "incomeRate": {
+          "n": 14,
+          "mean": 38.147378571428575,
+          "median": 8.0,
+          "p25": 0.0,
+          "p75": 54.0,
+          "min": 0.0,
+          "max": 174.4581,
+          "sum": 534.0633
+        },
+        "quality": {
+          "n": 14,
+          "mean": 0.6673571428571429,
+          "median": 0.6047,
+          "p25": 0.6016250000000001,
+          "p75": 0.7850250000000001,
+          "min": 0.5319,
+          "max": 0.8323,
+          "sum": 9.343
+        },
+        "baseUnderAttackPct": 78.57142857142857,
+        "qualityBlockedPct": 0.0,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 78.57142857142857,
+        "reserveBindingAtRefPct": 21.428571428571427,
+        "laterAnyPct": 21.428571428571427,
+        "underAttackCount": 11
+      },
+      "1-2x": {
+        "n": 1,
+        "nMatches": 1,
+        "balance": {
+          "n": 1,
+          "mean": 651.1499,
+          "median": 651.1499,
+          "p25": 651.1499,
+          "p75": 651.1499,
+          "min": 651.1499,
+          "max": 651.1499,
+          "sum": 651.1499
+        },
+        "spendable": {
+          "n": 1,
+          "mean": 276.1499,
+          "median": 276.1499,
+          "p25": 276.1499,
+          "p75": 276.1499,
+          "min": 276.1499,
+          "max": 276.1499,
+          "sum": 276.1499
+        },
+        "referenceCost": {
+          "n": 1,
+          "mean": 250.0,
+          "median": 250.0,
+          "p25": 250.0,
+          "p75": 250.0,
+          "min": 250.0,
+          "max": 250.0,
+          "sum": 250.0
+        },
+        "incomeRate": {
+          "n": 1,
+          "mean": 120.0,
+          "median": 120.0,
+          "p25": 120.0,
+          "p75": 120.0,
+          "min": 120.0,
+          "max": 120.0,
+          "sum": 120.0
+        },
+        "quality": {
+          "n": 1,
+          "mean": 1.0,
+          "median": 1.0,
+          "p25": 1.0,
+          "p75": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "sum": 1.0
+        },
+        "baseUnderAttackPct": 0.0,
+        "qualityBlockedPct": 0.0,
+        "spendableBelowRefPct": 0.0,
+        "balanceBelowRefPct": 0.0,
+        "reserveBindingAtRefPct": 0.0,
+        "laterAnyPct": 0.0,
+        "underAttackCount": 0
+      },
+      "<0.2x": {
+        "n": 97,
+        "nMatches": 10,
+        "balance": {
+          "n": 97,
+          "mean": 117.96641134020618,
+          "median": 61.8499,
+          "p25": 44.8499,
+          "p75": 211.6499,
+          "min": 4.55,
+          "max": 810.9501,
+          "sum": 11442.741899999999
+        },
+        "spendable": {
+          "n": 97,
+          "mean": 12.976263917525772,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 44.7999,
+          "min": 0.0,
+          "max": 61.8499,
+          "sum": 1258.6976
+        },
+        "referenceCost": {
+          "n": 97,
+          "mean": 381.44329896907215,
+          "median": 350.0,
+          "p25": 250.0,
+          "p75": 500.0,
+          "min": 250.0,
+          "max": 500.0,
+          "sum": 37000.0
+        },
+        "incomeRate": {
+          "n": 97,
+          "mean": 4.371134020618556,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "min": 0.0,
+          "max": 56.0,
+          "sum": 424.0
+        },
+        "quality": {
+          "n": 97,
+          "mean": 0.038274226804123714,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.0896,
+          "min": 0.0,
+          "max": 0.1794,
+          "sum": 3.7126
+        },
+        "baseUnderAttackPct": 27.835051546391753,
+        "qualityBlockedPct": 100.0,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 97.9381443298969,
+        "reserveBindingAtRefPct": 2.0618556701030926,
+        "laterAnyPct": 6.185567010309279,
+        "underAttackCount": 27
+      }
+    },
+    "holdByUnderAttack": {
+      "true": {
+        "n": 40,
+        "nMatches": 8,
+        "balance": {
+          "n": 40,
+          "mean": 575.1524125,
+          "median": 44.8499,
+          "p25": 44.7999,
+          "p75": 186.4249,
+          "min": 4.55,
+          "max": 6607.55,
+          "sum": 23006.0965
+        },
+        "spendable": {
+          "n": 40,
+          "mean": 575.1524125,
+          "median": 44.8499,
+          "p25": 44.7999,
+          "p75": 186.4249,
+          "min": 4.55,
+          "max": 6607.55,
+          "sum": 23006.0965
+        },
+        "referenceCost": {
+          "n": 40,
+          "mean": 1147.5,
+          "median": 350.0,
+          "p25": 250.0,
+          "p75": 387.5,
+          "min": 250.0,
+          "max": 11000.0,
+          "sum": 45900.0
+        },
+        "incomeRate": {
+          "n": 40,
+          "mean": 11.351582500000001,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "min": 0.0,
+          "max": 174.4581,
+          "sum": 454.0633
+        },
+        "quality": {
+          "n": 40,
+          "mean": 0.2835075,
+          "median": 0.1794,
+          "p25": 0.128,
+          "p75": 0.6007,
+          "min": 0.0091,
+          "max": 0.8093,
+          "sum": 11.340300000000001
+        },
+        "baseUnderAttackPct": 100.0,
+        "qualityBlockedPct": 67.5,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 100.0,
+        "reserveBindingAtRefPct": 0.0,
+        "laterAnyPct": 5.0,
+        "underAttackCount": 40
+      },
+      "false": {
+        "n": 84,
+        "nMatches": 11,
+        "balance": {
+          "n": 84,
+          "mean": 236.45945595238095,
+          "median": 211.6499,
+          "p25": 61.8499,
+          "p75": 211.6499,
+          "min": 44.8499,
+          "max": 1166.1501,
+          "sum": 19862.5943
+        },
+        "spendable": {
+          "n": 84,
+          "mean": 31.292261904761908,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "min": 0.0,
+          "max": 416.1501,
+          "sum": 2628.55
+        },
+        "referenceCost": {
+          "n": 84,
+          "mean": 382.14285714285717,
+          "median": 350.0,
+          "p25": 250.0,
+          "p75": 500.0,
+          "min": 250.0,
+          "max": 500.0,
+          "sum": 32100.0
+        },
+        "incomeRate": {
+          "n": 84,
+          "mean": 12.476190476190476,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "min": 0.0,
+          "max": 120.0,
+          "sum": 1048.0
+        },
+        "quality": {
+          "n": 84,
+          "mean": 0.08869642857142856,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "min": 0.0,
+          "max": 1.0,
+          "sum": 7.4505
+        },
+        "baseUnderAttackPct": 0.0,
+        "qualityBlockedPct": 83.33333333333333,
+        "spendableBelowRefPct": 98.80952380952381,
+        "balanceBelowRefPct": 80.95238095238095,
+        "reserveBindingAtRefPct": 17.857142857142858,
+        "laterAnyPct": 16.666666666666668,
+        "underAttackCount": 0
+      }
+    },
+    "holdByQualityBlocked": {
+      "true": {
+        "n": 97,
+        "nMatches": 10,
+        "balance": {
+          "n": 97,
+          "mean": 117.96641134020618,
+          "median": 61.8499,
+          "p25": 44.8499,
+          "p75": 211.6499,
+          "min": 4.55,
+          "max": 810.9501,
+          "sum": 11442.741899999999
+        },
+        "spendable": {
+          "n": 97,
+          "mean": 12.976263917525772,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 44.7999,
+          "min": 0.0,
+          "max": 61.8499,
+          "sum": 1258.6976
+        },
+        "referenceCost": {
+          "n": 97,
+          "mean": 381.44329896907215,
+          "median": 350.0,
+          "p25": 250.0,
+          "p75": 500.0,
+          "min": 250.0,
+          "max": 500.0,
+          "sum": 37000.0
+        },
+        "incomeRate": {
+          "n": 97,
+          "mean": 4.371134020618556,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "min": 0.0,
+          "max": 56.0,
+          "sum": 424.0
+        },
+        "quality": {
+          "n": 97,
+          "mean": 0.038274226804123714,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.0896,
+          "min": 0.0,
+          "max": 0.1794,
+          "sum": 3.7126
+        },
+        "baseUnderAttackPct": 27.835051546391753,
+        "qualityBlockedPct": 100.0,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 97.9381443298969,
+        "reserveBindingAtRefPct": 2.0618556701030926,
+        "laterAnyPct": 6.185567010309279,
+        "underAttackCount": 27
+      },
+      "false": {
+        "n": 27,
+        "nMatches": 12,
+        "balance": {
+          "n": 27,
+          "mean": 1163.9240333333332,
+          "median": 494.8499,
+          "p25": 211.6499,
+          "p75": 809.9501,
+          "min": 61.8499,
+          "max": 6607.55,
+          "sum": 31425.9489
+        },
+        "spendable": {
+          "n": 27,
+          "mean": 902.8129222222223,
+          "median": 211.5499,
+          "p25": 119.8499,
+          "p75": 279.6999,
+          "min": 58.1497,
+          "max": 6607.55,
+          "sum": 24375.9489
+        },
+        "referenceCost": {
+          "n": 27,
+          "mean": 1518.5185185185185,
+          "median": 350.0,
+          "p25": 250.0,
+          "p75": 425.0,
+          "min": 250.0,
+          "max": 11000.0,
+          "sum": 41000.0
+        },
+        "incomeRate": {
+          "n": 27,
+          "mean": 39.92827037037037,
+          "median": 24.0,
+          "p25": 0.0,
+          "p75": 56.0,
+          "min": 0.0,
+          "max": 174.4581,
+          "sum": 1078.0633
+        },
+        "quality": {
+          "n": 27,
+          "mean": 0.5584518518518519,
+          "median": 0.6007,
+          "p25": 0.4682,
+          "p75": 0.6047,
+          "min": 0.2326,
+          "max": 1.0,
+          "sum": 15.0782
+        },
+        "baseUnderAttackPct": 48.148148148148145,
+        "qualityBlockedPct": 0.0,
+        "spendableBelowRefPct": 96.29629629629629,
+        "balanceBelowRefPct": 48.148148148148145,
+        "reserveBindingAtRefPct": 48.148148148148145,
+        "laterAnyPct": 37.03703703703704,
+        "underAttackCount": 13
+      }
+    },
+    "episodeStats": {
+      "count": 95,
+      "decisions": {
+        "n": 95,
+        "mean": 4.494736842105263,
+        "median": 1.0,
+        "p25": 1.0,
+        "p75": 3.0,
+        "min": 1.0,
+        "max": 42.0,
+        "sum": 427.0
+      },
+      "holdDecisions": {
+        "n": 95,
+        "mean": 2.136842105263158,
+        "median": 0.0,
+        "p25": 0.0,
+        "p75": 1.0,
+        "min": 0.0,
+        "max": 28.0,
+        "sum": 203.0
+      },
+      "holdPct": 47.540983606557376
+    },
+    "runStats": {
+      "holdStreakLengths": {
+        "n": 25,
+        "mean": 4.96,
+        "median": 2.0,
+        "p25": 1.0,
+        "p75": 3.0,
+        "min": 1.0,
+        "max": 28.0,
+        "sum": 124.0
+      },
+      "holdStreakCount": 25,
+      "holdStreakLengthDist": {
+        "1": 12,
+        "3": 4,
+        "28": 2,
+        "2": 4,
+        "12": 1,
+        "6": 1,
+        "18": 1
+      }
+    },
+    "holdByReserveBindingAtRef": {
+      "true": {
+        "n": 15,
+        "nMatches": 7,
+        "balance": {
+          "n": 15,
+          "mean": 692.8500133333333,
+          "median": 610.4002,
+          "p25": 494.8499,
+          "p75": 872.9501,
+          "min": 433.1497,
+          "max": 1166.1501,
+          "sum": 10392.7502
+        },
+        "spendable": {
+          "n": 15,
+          "mean": 156.82667333333333,
+          "median": 119.8499,
+          "p25": 96.07495,
+          "p75": 172.4501,
+          "min": 0.0,
+          "max": 416.1501,
+          "sum": 2352.4001
+        },
+        "referenceCost": {
+          "n": 15,
+          "mean": 363.3333333333333,
+          "median": 350.0,
+          "p25": 250.0,
+          "p75": 500.0,
+          "min": 250.0,
+          "max": 500.0,
+          "sum": 5450.0
+        },
+        "incomeRate": {
+          "n": 15,
+          "mean": 42.666666666666664,
+          "median": 48.0,
+          "p25": 16.0,
+          "p75": 56.0,
+          "min": 0.0,
+          "max": 96.0,
+          "sum": 640.0
+        },
+        "quality": {
+          "n": 15,
+          "mean": 0.4300333333333333,
+          "median": 0.4794,
+          "p25": 0.30695,
+          "p75": 0.4865,
+          "min": 0.0,
+          "max": 0.8323,
+          "sum": 6.4505
+        },
+        "baseUnderAttackPct": 0.0,
+        "qualityBlockedPct": 13.333333333333334,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 0.0,
+        "reserveBindingAtRefPct": 100.0,
+        "laterAnyPct": 73.33333333333333,
+        "underAttackCount": 0
+      },
+      "false": {
+        "n": 109,
+        "nMatches": 13,
+        "balance": {
+          "n": 109,
+          "mean": 297.94440917431194,
+          "median": 61.8499,
+          "p25": 44.8499,
+          "p75": 211.6499,
+          "min": 4.55,
+          "max": 6607.55,
+          "sum": 32475.9406
+        },
+        "spendable": {
+          "n": 109,
+          "mean": 213.59859082568806,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 44.7999,
+          "min": 0.0,
+          "max": 6607.55,
+          "sum": 23282.2464
+        },
+        "referenceCost": {
+          "n": 109,
+          "mean": 665.5963302752293,
+          "median": 350.0,
+          "p25": 250.0,
+          "p75": 500.0,
+          "min": 250.0,
+          "max": 11000.0,
+          "sum": 72550.0
+        },
+        "incomeRate": {
+          "n": 109,
+          "mean": 7.908837614678899,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "min": 0.0,
+          "max": 174.4581,
+          "sum": 862.0633
+        },
+        "quality": {
+          "n": 109,
+          "mean": 0.11321376146788992,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.128,
+          "min": 0.0,
+          "max": 1.0,
+          "sum": 12.340300000000001
+        },
+        "baseUnderAttackPct": 36.69724770642202,
+        "qualityBlockedPct": 87.1559633027523,
+        "spendableBelowRefPct": 99.08256880733946,
+        "balanceBelowRefPct": 99.08256880733946,
+        "reserveBindingAtRefPct": 0.0,
+        "laterAnyPct": 4.587155963302752,
+        "underAttackCount": 40
+      }
+    },
+    "holdByLaterAny": {
+      "true": {
+        "n": 16,
+        "nMatches": 9,
+        "balance": {
+          "n": 16,
+          "mean": 606.92505625,
+          "median": 554.4002,
+          "p25": 450.09999999999997,
+          "p75": 841.9501,
+          "min": 4.55,
+          "max": 1166.1501,
+          "sum": 9710.8009
+        },
+        "spendable": {
+          "n": 16,
+          "mean": 124.918775,
+          "median": 96.07495,
+          "p25": 3.4124999999999996,
+          "p75": 166.2001,
+          "min": 0.0,
+          "max": 416.1501,
+          "sum": 1998.7004
+        },
+        "referenceCost": {
+          "n": 16,
+          "mean": 400.0,
+          "median": 425.0,
+          "p25": 325.0,
+          "p75": 500.0,
+          "min": 250.0,
+          "max": 500.0,
+          "sum": 6400.0
+        },
+        "incomeRate": {
+          "n": 16,
+          "mean": 51.5,
+          "median": 52.0,
+          "p25": 46.0,
+          "p75": 56.0,
+          "min": 16.0,
+          "max": 96.0,
+          "sum": 824.0
+        },
+        "quality": {
+          "n": 16,
+          "mean": 0.30575,
+          "median": 0.29505000000000003,
+          "p25": 0.00975,
+          "p75": 0.46615,
+          "min": 0.0,
+          "max": 0.8323,
+          "sum": 4.892
+        },
+        "baseUnderAttackPct": 12.5,
+        "qualityBlockedPct": 37.5,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 31.25,
+        "reserveBindingAtRefPct": 68.75,
+        "laterAnyPct": 100.0,
+        "underAttackCount": 2
+      },
+      "false": {
+        "n": 108,
+        "nMatches": 10,
+        "balance": {
+          "n": 108,
+          "mean": 307.01749907407407,
+          "median": 61.8499,
+          "p25": 44.8499,
+          "p75": 211.6499,
+          "min": 4.55,
+          "max": 6607.55,
+          "sum": 33157.8899
+        },
+        "spendable": {
+          "n": 108,
+          "mean": 218.85135277777778,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 44.8499,
+          "min": 0.0,
+          "max": 6607.55,
+          "sum": 23635.9461
+        },
+        "referenceCost": {
+          "n": 108,
+          "mean": 662.9629629629629,
+          "median": 350.0,
+          "p25": 250.0,
+          "p75": 500.0,
+          "min": 250.0,
+          "max": 11000.0,
+          "sum": 71600.0
+        },
+        "incomeRate": {
+          "n": 108,
+          "mean": 6.278363888888889,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "min": 0.0,
+          "max": 174.4581,
+          "sum": 678.0633
+        },
+        "quality": {
+          "n": 108,
+          "mean": 0.12869259259259258,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.128,
+          "min": 0.0,
+          "max": 1.0,
+          "sum": 13.8988
+        },
+        "baseUnderAttackPct": 35.18518518518518,
+        "qualityBlockedPct": 84.25925925925925,
+        "spendableBelowRefPct": 99.07407407407408,
+        "balanceBelowRefPct": 95.37037037037037,
+        "reserveBindingAtRefPct": 3.7037037037037037,
+        "laterAnyPct": 0.0,
+        "underAttackCount": 38
+      }
+    },
+    "laterAccepted": {
+      "holdDecisionsAnyLater": 16,
+      "holdDecisionsAnyLaterPct": 12.903225806451612,
+      "familyEvents": 203,
+      "familyEventsLater": 20,
+      "seqDelta": {
+        "n": 20,
+        "mean": 2.1,
+        "median": 2.0,
+        "p25": 1.0,
+        "p75": 3.0,
+        "min": 1.0,
+        "max": 5.0,
+        "sum": 42.0
+      },
+      "tickDelta": {
+        "n": 20,
+        "mean": 1006.5,
+        "median": 960.0,
+        "p25": 480.0,
+        "p75": 1417.5,
+        "min": 480.0,
+        "max": 2400.0,
+        "sum": 20130.0
+      },
+      "nextBalanceDelta": {
+        "n": 117,
+        "mean": 88.33675384615384,
+        "median": 0.0,
+        "p25": 0.0,
+        "p75": 0.0,
+        "min": -112.00000000000006,
+        "max": 1808.8000000000002,
+        "sum": 10335.4002
+      },
+      "nextBalanceIncreased": 17
+    },
+    "holdReasons": {
+      "no_combat_units": 99,
+      "local_odds_insufficient": 23,
+      "only_hold_legal": 2
+    },
+    "otherFeasibleOptions": {
+      "none": 99,
+      "scout": 17,
+      "defend,scout": 4,
+      "retreat,scout": 2,
+      "attack,scout": 2
+    }
+  },
+  "candidate": {
+    "arm": "candidate (buildReserveFactor=0.0)",
+    "matches": 100,
+    "deferralDecisions": 243,
+    "holds": 71,
+    "nonholds": 172,
+    "holdPct": 29.218106995884774,
+    "holdsSummary": {
+      "n": 71,
+      "nMatches": 13,
+      "balance": {
+        "n": 71,
+        "mean": 299.3182394366197,
+        "median": 144.3499,
+        "p25": 61.4499,
+        "p75": 194.8499,
+        "min": 61.4499,
+        "max": 2765.35,
+        "sum": 21251.594999999998
+      },
+      "spendable": {
+        "n": 71,
+        "mean": 238.0964295774648,
+        "median": 69.8499,
+        "p25": 19.3499,
+        "p75": 173.14999999999998,
+        "min": 0.0,
+        "max": 2765.35,
+        "sum": 16904.8465
+      },
+      "referenceCost": {
+        "n": 71,
+        "mean": 483.80281690140845,
+        "median": 250.0,
+        "p25": 250.0,
+        "p75": 250.0,
+        "min": 250.0,
+        "max": 3000.0,
+        "sum": 34350.0
+      },
+      "incomeRate": {
+        "n": 71,
+        "mean": 11.380281690140846,
+        "median": 0.0,
+        "p25": 0.0,
+        "p75": 16.0,
+        "min": 0.0,
+        "max": 88.0,
+        "sum": 808.0
+      },
+      "quality": {
+        "n": 71,
+        "mean": 0.3494901408450704,
+        "median": 0.2794,
+        "p25": 0.0774,
+        "p75": 0.5774,
+        "min": 0.0,
+        "max": 0.9685,
+        "sum": 24.8138
+      },
+      "baseUnderAttackPct": 46.478873239436616,
+      "qualityBlockedPct": 38.028169014084504,
+      "spendableBelowRefPct": 100.0,
+      "balanceBelowRefPct": 95.77464788732394,
+      "reserveBindingAtRefPct": 4.225352112676056,
+      "laterAnyPct": 15.492957746478874,
+      "underAttackCount": 33
+    },
+    "allDeferralSummary": {
+      "n": 243,
+      "nMatches": 27,
+      "balance": {
+        "n": 243,
+        "mean": 254.5702987654321,
+        "median": 144.7999,
+        "p25": 144.3499,
+        "p75": 228.3999,
+        "min": 28.1999,
+        "max": 2765.35,
+        "sum": 61860.5826
+      },
+      "spendable": {
+        "n": 243,
+        "mean": 174.80940864197532,
+        "median": 69.8499,
+        "p25": 19.3499,
+        "p75": 194.8499,
+        "min": 0.0,
+        "max": 2765.35,
+        "sum": 42478.6863
+      },
+      "referenceCost": {
+        "n": 243,
+        "mean": 338.06584362139915,
+        "median": 250.0,
+        "p25": 250.0,
+        "p75": 250.0,
+        "min": 250.0,
+        "max": 3000.0,
+        "sum": 82150.0
+      },
+      "incomeRate": {
+        "n": 243,
+        "mean": 14.979423868312757,
+        "median": 0.0,
+        "p25": 0.0,
+        "p75": 16.0,
+        "min": 0.0,
+        "max": 196.0,
+        "sum": 3640.0
+      },
+      "quality": {
+        "n": 243,
+        "mean": 0.40520329218106993,
+        "median": 0.2794,
+        "p25": 0.0774,
+        "p75": 0.7794,
+        "min": 0.0,
+        "max": 1.0,
+        "sum": 98.4644
+      },
+      "baseUnderAttackPct": 32.098765432098766,
+      "qualityBlockedPct": 40.32921810699588,
+      "spendableBelowRefPct": 84.36213991769547,
+      "balanceBelowRefPct": 79.83539094650206,
+      "reserveBindingAtRefPct": 4.526748971193416,
+      "laterAnyPct": 11.934156378600823,
+      "underAttackCount": 78
+    },
+    "nonholdsSummary": {
+      "n": 172,
+      "nMatches": 21,
+      "balance": {
+        "n": 172,
+        "mean": 236.09876511627908,
+        "median": 144.7999,
+        "p25": 144.3499,
+        "p75": 289.7504,
+        "min": 28.1999,
+        "max": 1294.8499,
+        "sum": 40608.9876
+      },
+      "spendable": {
+        "n": 172,
+        "mean": 148.6851151162791,
+        "median": 69.8499,
+        "p25": 19.3499,
+        "p75": 228.3999,
+        "min": 0.0,
+        "max": 1169.8499,
+        "sum": 25573.8398
+      },
+      "referenceCost": {
+        "n": 172,
+        "mean": 277.90697674418607,
+        "median": 250.0,
+        "p25": 250.0,
+        "p75": 250.0,
+        "min": 250.0,
+        "max": 1200.0,
+        "sum": 47800.0
+      },
+      "incomeRate": {
+        "n": 172,
+        "mean": 16.46511627906977,
+        "median": 0.0,
+        "p25": 0.0,
+        "p75": 16.0,
+        "min": 0.0,
+        "max": 196.0,
+        "sum": 2832.0
+      },
+      "quality": {
+        "n": 172,
+        "mean": 0.42820116279069764,
+        "median": 0.2794,
+        "p25": 0.0774,
+        "p75": 0.9136,
+        "min": 0.0,
+        "max": 1.0,
+        "sum": 73.6506
+      },
+      "baseUnderAttackPct": 26.162790697674417,
+      "qualityBlockedPct": 41.27906976744186,
+      "spendableBelowRefPct": 77.90697674418605,
+      "balanceBelowRefPct": 73.25581395348837,
+      "reserveBindingAtRefPct": 4.651162790697675,
+      "laterAnyPct": 10.465116279069768,
+      "underAttackCount": 45
+    },
+    "byOutcome": {
+      "win": {
+        "deferralDecisions": 66,
+        "holds": 3,
+        "holdPct": 4.545454545454546,
+        "holdsSummary": {
+          "n": 3,
+          "nMatches": 2,
+          "balance": {
+            "n": 3,
+            "mean": 182.1333,
+            "median": 167.2,
+            "p25": 155.99995,
+            "p75": 200.8,
+            "min": 144.7999,
+            "max": 234.4,
+            "sum": 546.3999
+          },
+          "spendable": {
+            "n": 3,
+            "mean": 182.1333,
+            "median": 167.2,
+            "p25": 155.99995,
+            "p75": 200.8,
+            "min": 144.7999,
+            "max": 234.4,
+            "sum": 546.3999
+          },
+          "referenceCost": {
+            "n": 3,
+            "mean": 283.3333333333333,
+            "median": 250.0,
+            "p25": 250.0,
+            "p75": 300.0,
+            "min": 250.0,
+            "max": 350.0,
+            "sum": 850.0
+          },
+          "incomeRate": {
+            "n": 3,
+            "mean": 16.0,
+            "median": 24.0,
+            "p25": 12.0,
+            "p75": 24.0,
+            "min": 0.0,
+            "max": 24.0,
+            "sum": 48.0
+          },
+          "quality": {
+            "n": 3,
+            "mean": 0.6733666666666666,
+            "median": 0.6688,
+            "p25": 0.54125,
+            "p75": 0.8031999999999999,
+            "min": 0.4137,
+            "max": 0.9376,
+            "sum": 2.0201
+          },
+          "baseUnderAttackPct": 100.0,
+          "qualityBlockedPct": 0.0,
+          "spendableBelowRefPct": 100.0,
+          "balanceBelowRefPct": 100.0,
+          "reserveBindingAtRefPct": 0.0,
+          "laterAnyPct": 66.66666666666667,
+          "underAttackCount": 3
+        }
+      },
+      "loss": {
+        "deferralDecisions": 167,
+        "holds": 63,
+        "holdPct": 37.724550898203596,
+        "holdsSummary": {
+          "n": 63,
+          "nMatches": 9,
+          "balance": {
+            "n": 63,
+            "mean": 288.9816666666666,
+            "median": 144.3499,
+            "p25": 61.4499,
+            "p75": 194.8499,
+            "min": 61.4499,
+            "max": 2765.35,
+            "sum": 18205.844999999998
+          },
+          "spendable": {
+            "n": 63,
+            "mean": 234.66819841269842,
+            "median": 69.8499,
+            "p25": 14.425150000000002,
+            "p75": 144.3499,
+            "min": 0.0,
+            "max": 2765.35,
+            "sum": 14784.0965
+          },
+          "referenceCost": {
+            "n": 63,
+            "mean": 496.8253968253968,
+            "median": 250.0,
+            "p25": 250.0,
+            "p75": 250.0,
+            "min": 250.0,
+            "max": 3000.0,
+            "sum": 31300.0
+          },
+          "incomeRate": {
+            "n": 63,
+            "mean": 9.015873015873016,
+            "median": 0.0,
+            "p25": 0.0,
+            "p75": 16.0,
+            "min": 0.0,
+            "max": 88.0,
+            "sum": 568.0
+          },
+          "quality": {
+            "n": 63,
+            "mean": 0.3064698412698413,
+            "median": 0.2794,
+            "p25": 0.04819999999999999,
+            "p75": 0.5774,
+            "min": 0.0,
+            "max": 0.9218,
+            "sum": 19.3076
+          },
+          "baseUnderAttackPct": 46.03174603174603,
+          "qualityBlockedPct": 42.857142857142854,
+          "spendableBelowRefPct": 100.0,
+          "balanceBelowRefPct": 100.0,
+          "reserveBindingAtRefPct": 0.0,
+          "laterAnyPct": 6.349206349206349,
+          "underAttackCount": 29
+        }
+      },
+      "timeout": {
+        "deferralDecisions": 10,
+        "holds": 5,
+        "holdPct": 50.0,
+        "holdsSummary": {
+          "n": 5,
+          "nMatches": 2,
+          "balance": {
+            "n": 5,
+            "mean": 499.87002,
+            "median": 462.25,
+            "p25": 389.5001,
+            "p75": 734.25,
+            "min": 179.1,
+            "max": 734.25,
+            "sum": 2499.3501
+          },
+          "spendable": {
+            "n": 5,
+            "mean": 314.87002,
+            "median": 214.5001,
+            "p25": 212.25,
+            "p75": 484.25,
+            "min": 179.1,
+            "max": 484.25,
+            "sum": 1574.3501
+          },
+          "referenceCost": {
+            "n": 5,
+            "mean": 440.0,
+            "median": 500.0,
+            "p25": 350.0,
+            "p75": 500.0,
+            "min": 350.0,
+            "max": 500.0,
+            "sum": 2200.0
+          },
+          "incomeRate": {
+            "n": 5,
+            "mean": 38.4,
+            "median": 48.0,
+            "p25": 24.0,
+            "p75": 48.0,
+            "min": 24.0,
+            "max": 48.0,
+            "sum": 192.0
+          },
+          "quality": {
+            "n": 5,
+            "mean": 0.69722,
+            "median": 0.6129,
+            "p25": 0.5117,
+            "p75": 0.9685,
+            "min": 0.4245,
+            "max": 0.9685,
+            "sum": 3.4861
+          },
+          "baseUnderAttackPct": 20.0,
+          "qualityBlockedPct": 0.0,
+          "spendableBelowRefPct": 100.0,
+          "balanceBelowRefPct": 40.0,
+          "reserveBindingAtRefPct": 60.0,
+          "laterAnyPct": 100.0,
+          "underAttackCount": 1
+        }
+      }
+    },
+    "holdBySpendableBucket": {
+      "0.2-0.5x": {
+        "n": 17,
+        "nMatches": 5,
+        "balance": {
+          "n": 17,
+          "mean": 250.27638235294114,
+          "median": 194.8499,
+          "p25": 144.7999,
+          "p75": 194.8499,
+          "min": 61.4499,
+          "max": 1453.35,
+          "sum": 4254.6984999999995
+        },
+        "spendable": {
+          "n": 17,
+          "mean": 162.04108823529413,
+          "median": 69.8499,
+          "p25": 69.8499,
+          "p75": 69.8499,
+          "min": 61.4499,
+          "max": 1453.35,
+          "sum": 2754.6985
+        },
+        "referenceCost": {
+          "n": 17,
+          "mean": 432.3529411764706,
+          "median": 250.0,
+          "p25": 250.0,
+          "p75": 250.0,
+          "min": 250.0,
+          "max": 3000.0,
+          "sum": 7350.0
+        },
+        "incomeRate": {
+          "n": 17,
+          "mean": 13.647058823529411,
+          "median": 16.0,
+          "p25": 0.0,
+          "p75": 16.0,
+          "min": 0.0,
+          "max": 48.0,
+          "sum": 232.0
+        },
+        "quality": {
+          "n": 17,
+          "mean": 0.2999941176470588,
+          "median": 0.2794,
+          "p25": 0.2794,
+          "p75": 0.2794,
+          "min": 0.2458,
+          "max": 0.4845,
+          "sum": 5.0999
+        },
+        "baseUnderAttackPct": 35.294117647058826,
+        "qualityBlockedPct": 0.0,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 100.0,
+        "reserveBindingAtRefPct": 0.0,
+        "laterAnyPct": 5.882352941176471,
+        "underAttackCount": 6
+      },
+      "0.5-1x": {
+        "n": 27,
+        "nMatches": 9,
+        "balance": {
+          "n": 27,
+          "mean": 529.8073481481481,
+          "median": 194.8499,
+          "p25": 144.3499,
+          "p75": 311.95005,
+          "min": 144.3499,
+          "max": 2765.35,
+          "sum": 14304.7984
+        },
+        "spendable": {
+          "n": 27,
+          "mean": 504.80734814814815,
+          "median": 194.8499,
+          "p25": 144.3499,
+          "p75": 229.99995,
+          "min": 144.3499,
+          "max": 2765.35,
+          "sum": 13629.7984
+        },
+        "referenceCost": {
+          "n": 27,
+          "mean": 687.0370370370371,
+          "median": 250.0,
+          "p25": 250.0,
+          "p75": 350.0,
+          "min": 250.0,
+          "max": 3000.0,
+          "sum": 18550.0
+        },
+        "incomeRate": {
+          "n": 27,
+          "mean": 15.11111111111111,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 24.0,
+          "min": 0.0,
+          "max": 48.0,
+          "sum": 408.0
+        },
+        "quality": {
+          "n": 27,
+          "mean": 0.6885518518518519,
+          "median": 0.6129,
+          "p25": 0.5774,
+          "p75": 0.7794,
+          "min": 0.5117,
+          "max": 0.9685,
+          "sum": 18.5909
+        },
+        "baseUnderAttackPct": 88.88888888888889,
+        "qualityBlockedPct": 0.0,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 88.88888888888889,
+        "reserveBindingAtRefPct": 11.11111111111111,
+        "laterAnyPct": 29.62962962962963,
+        "underAttackCount": 24
+      },
+      "<0.2x": {
+        "n": 27,
+        "nMatches": 5,
+        "balance": {
+          "n": 27,
+          "mean": 99.70733703703705,
+          "median": 61.4499,
+          "p25": 61.4499,
+          "p75": 144.3499,
+          "min": 61.4499,
+          "max": 259.5004,
+          "sum": 2692.0981
+        },
+        "spendable": {
+          "n": 27,
+          "mean": 19.272207407407407,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 19.3499,
+          "min": 0.0,
+          "max": 194.8499,
+          "sum": 520.3496
+        },
+        "referenceCost": {
+          "n": 27,
+          "mean": 312.962962962963,
+          "median": 250.0,
+          "p25": 250.0,
+          "p75": 250.0,
+          "min": 250.0,
+          "max": 1200.0,
+          "sum": 8450.0
+        },
+        "incomeRate": {
+          "n": 27,
+          "mean": 6.222222222222222,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "min": 0.0,
+          "max": 88.0,
+          "sum": 168.0
+        },
+        "quality": {
+          "n": 27,
+          "mean": 0.04159259259259259,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.0774,
+          "min": 0.0,
+          "max": 0.1995,
+          "sum": 1.123
+        },
+        "baseUnderAttackPct": 11.11111111111111,
+        "qualityBlockedPct": 100.0,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 100.0,
+        "reserveBindingAtRefPct": 0.0,
+        "laterAnyPct": 7.407407407407407,
+        "underAttackCount": 3
+      }
+    },
+    "holdByUnderAttack": {
+      "true": {
+        "n": 33,
+        "nMatches": 11,
+        "balance": {
+          "n": 33,
+          "mean": 443.8423575757576,
+          "median": 144.8499,
+          "p25": 144.3499,
+          "p75": 194.8499,
+          "min": 61.4499,
+          "max": 2765.35,
+          "sum": 14646.7978
+        },
+        "spendable": {
+          "n": 33,
+          "mean": 443.8423575757576,
+          "median": 144.8499,
+          "p25": 144.3499,
+          "p75": 194.8499,
+          "min": 61.4499,
+          "max": 2765.35,
+          "sum": 14646.7978
+        },
+        "referenceCost": {
+          "n": 33,
+          "mean": 719.6969696969697,
+          "median": 250.0,
+          "p25": 250.0,
+          "p75": 350.0,
+          "min": 250.0,
+          "max": 3000.0,
+          "sum": 23750.0
+        },
+        "incomeRate": {
+          "n": 33,
+          "mean": 12.606060606060606,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 24.0,
+          "min": 0.0,
+          "max": 88.0,
+          "sum": 416.0
+        },
+        "quality": {
+          "n": 33,
+          "mean": 0.5577939393939394,
+          "median": 0.5774,
+          "p25": 0.4845,
+          "p75": 0.7794,
+          "min": 0.1229,
+          "max": 0.9376,
+          "sum": 18.4072
+        },
+        "baseUnderAttackPct": 100.0,
+        "qualityBlockedPct": 9.090909090909092,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 100.0,
+        "reserveBindingAtRefPct": 0.0,
+        "laterAnyPct": 18.181818181818183,
+        "underAttackCount": 33
+      },
+      "false": {
+        "n": 38,
+        "nMatches": 6,
+        "balance": {
+          "n": 38,
+          "mean": 173.81045263157895,
+          "median": 144.3499,
+          "p25": 61.4499,
+          "p75": 194.8499,
+          "min": 61.4499,
+          "max": 734.25,
+          "sum": 6604.7972
+        },
+        "spendable": {
+          "n": 38,
+          "mean": 59.42233421052632,
+          "median": 19.3499,
+          "p25": 0.0,
+          "p75": 69.8499,
+          "min": 0.0,
+          "max": 484.25,
+          "sum": 2258.0487000000003
+        },
+        "referenceCost": {
+          "n": 38,
+          "mean": 278.94736842105266,
+          "median": 250.0,
+          "p25": 250.0,
+          "p75": 250.0,
+          "min": 250.0,
+          "max": 500.0,
+          "sum": 10600.0
+        },
+        "incomeRate": {
+          "n": 38,
+          "mean": 10.31578947368421,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 16.0,
+          "min": 0.0,
+          "max": 80.0,
+          "sum": 392.0
+        },
+        "quality": {
+          "n": 38,
+          "mean": 0.16859473684210527,
+          "median": 0.0774,
+          "p25": 0.0,
+          "p75": 0.2794,
+          "min": 0.0,
+          "max": 0.9685,
+          "sum": 6.4066
+        },
+        "baseUnderAttackPct": 0.0,
+        "qualityBlockedPct": 63.1578947368421,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 92.10526315789474,
+        "reserveBindingAtRefPct": 7.894736842105263,
+        "laterAnyPct": 13.157894736842104,
+        "underAttackCount": 0
+      }
+    },
+    "holdByQualityBlocked": {
+      "true": {
+        "n": 27,
+        "nMatches": 5,
+        "balance": {
+          "n": 27,
+          "mean": 99.70733703703705,
+          "median": 61.4499,
+          "p25": 61.4499,
+          "p75": 144.3499,
+          "min": 61.4499,
+          "max": 259.5004,
+          "sum": 2692.0981
+        },
+        "spendable": {
+          "n": 27,
+          "mean": 19.272207407407407,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 19.3499,
+          "min": 0.0,
+          "max": 194.8499,
+          "sum": 520.3496
+        },
+        "referenceCost": {
+          "n": 27,
+          "mean": 312.962962962963,
+          "median": 250.0,
+          "p25": 250.0,
+          "p75": 250.0,
+          "min": 250.0,
+          "max": 1200.0,
+          "sum": 8450.0
+        },
+        "incomeRate": {
+          "n": 27,
+          "mean": 6.222222222222222,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "min": 0.0,
+          "max": 88.0,
+          "sum": 168.0
+        },
+        "quality": {
+          "n": 27,
+          "mean": 0.04159259259259259,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 0.0774,
+          "min": 0.0,
+          "max": 0.1995,
+          "sum": 1.123
+        },
+        "baseUnderAttackPct": 11.11111111111111,
+        "qualityBlockedPct": 100.0,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 100.0,
+        "reserveBindingAtRefPct": 0.0,
+        "laterAnyPct": 7.407407407407407,
+        "underAttackCount": 3
+      },
+      "false": {
+        "n": 44,
+        "nMatches": 11,
+        "balance": {
+          "n": 44,
+          "mean": 421.8067477272727,
+          "median": 194.8499,
+          "p25": 144.3499,
+          "p75": 202.5374,
+          "min": 61.4499,
+          "max": 2765.35,
+          "sum": 18559.4969
+        },
+        "spendable": {
+          "n": 44,
+          "mean": 372.3749295454545,
+          "median": 144.3499,
+          "p25": 69.8499,
+          "p75": 199.199925,
+          "min": 61.4499,
+          "max": 2765.35,
+          "sum": 16384.4969
+        },
+        "referenceCost": {
+          "n": 44,
+          "mean": 588.6363636363636,
+          "median": 250.0,
+          "p25": 250.0,
+          "p75": 350.0,
+          "min": 250.0,
+          "max": 3000.0,
+          "sum": 25900.0
+        },
+        "incomeRate": {
+          "n": 44,
+          "mean": 14.545454545454545,
+          "median": 16.0,
+          "p25": 0.0,
+          "p75": 24.0,
+          "min": 0.0,
+          "max": 48.0,
+          "sum": 640.0
+        },
+        "quality": {
+          "n": 44,
+          "mean": 0.5384272727272728,
+          "median": 0.5774,
+          "p25": 0.2794,
+          "p75": 0.69645,
+          "min": 0.2458,
+          "max": 0.9685,
+          "sum": 23.6908
+        },
+        "baseUnderAttackPct": 68.18181818181819,
+        "qualityBlockedPct": 0.0,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 93.18181818181819,
+        "reserveBindingAtRefPct": 6.818181818181818,
+        "laterAnyPct": 20.454545454545453,
+        "underAttackCount": 30
+      }
+    },
+    "episodeStats": {
+      "count": 77,
+      "decisions": {
+        "n": 77,
+        "mean": 5.571428571428571,
+        "median": 1.0,
+        "p25": 1.0,
+        "p75": 3.0,
+        "min": 1.0,
+        "max": 58.0,
+        "sum": 429.0
+      },
+      "holdDecisions": {
+        "n": 77,
+        "mean": 1.6883116883116882,
+        "median": 0.0,
+        "p25": 0.0,
+        "p75": 1.0,
+        "min": 0.0,
+        "max": 20.0,
+        "sum": 130.0
+      },
+      "holdPct": 30.303030303030305
+    },
+    "runStats": {
+      "holdStreakLengths": {
+        "n": 29,
+        "mean": 2.4482758620689653,
+        "median": 2.0,
+        "p25": 1.0,
+        "p75": 3.0,
+        "min": 1.0,
+        "max": 9.0,
+        "sum": 71.0
+      },
+      "holdStreakCount": 29,
+      "holdStreakLengthDist": {
+        "5": 2,
+        "7": 1,
+        "3": 4,
+        "1": 13,
+        "2": 6,
+        "9": 1,
+        "4": 2
+      }
+    },
+    "holdByReserveBindingAtRef": {
+      "true": {
+        "n": 3,
+        "nMatches": 2,
+        "balance": {
+          "n": 3,
+          "mean": 619.3333666666666,
+          "median": 734.25,
+          "p25": 561.87505,
+          "p75": 734.25,
+          "min": 389.5001,
+          "max": 734.25,
+          "sum": 1858.0001
+        },
+        "spendable": {
+          "n": 3,
+          "mean": 394.3333666666667,
+          "median": 484.25,
+          "p25": 349.37505,
+          "p75": 484.25,
+          "min": 214.5001,
+          "max": 484.25,
+          "sum": 1183.0001
+        },
+        "referenceCost": {
+          "n": 3,
+          "mean": 450.0,
+          "median": 500.0,
+          "p25": 425.0,
+          "p75": 500.0,
+          "min": 350.0,
+          "max": 500.0,
+          "sum": 1350.0
+        },
+        "incomeRate": {
+          "n": 3,
+          "mean": 40.0,
+          "median": 48.0,
+          "p25": 36.0,
+          "p75": 48.0,
+          "min": 24.0,
+          "max": 48.0,
+          "sum": 120.0
+        },
+        "quality": {
+          "n": 3,
+          "mean": 0.8499666666666666,
+          "median": 0.9685,
+          "p25": 0.7907,
+          "p75": 0.9685,
+          "min": 0.6129,
+          "max": 0.9685,
+          "sum": 2.5499
+        },
+        "baseUnderAttackPct": 0.0,
+        "qualityBlockedPct": 0.0,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 0.0,
+        "reserveBindingAtRefPct": 100.0,
+        "laterAnyPct": 100.0,
+        "underAttackCount": 0
+      },
+      "false": {
+        "n": 68,
+        "nMatches": 13,
+        "balance": {
+          "n": 68,
+          "mean": 285.199925,
+          "median": 144.3499,
+          "p25": 61.4499,
+          "p75": 194.8499,
+          "min": 61.4499,
+          "max": 2765.35,
+          "sum": 19393.5949
+        },
+        "spendable": {
+          "n": 68,
+          "mean": 231.20362352941177,
+          "median": 69.8499,
+          "p25": 19.3499,
+          "p75": 144.8499,
+          "min": 0.0,
+          "max": 2765.35,
+          "sum": 15721.8464
+        },
+        "referenceCost": {
+          "n": 68,
+          "mean": 485.29411764705884,
+          "median": 250.0,
+          "p25": 250.0,
+          "p75": 250.0,
+          "min": 250.0,
+          "max": 3000.0,
+          "sum": 33000.0
+        },
+        "incomeRate": {
+          "n": 68,
+          "mean": 10.117647058823529,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 16.0,
+          "min": 0.0,
+          "max": 88.0,
+          "sum": 688.0
+        },
+        "quality": {
+          "n": 68,
+          "mean": 0.32741029411764705,
+          "median": 0.2794,
+          "p25": 0.0774,
+          "p75": 0.5774,
+          "min": 0.0,
+          "max": 0.9376,
+          "sum": 22.2639
+        },
+        "baseUnderAttackPct": 48.529411764705884,
+        "qualityBlockedPct": 39.705882352941174,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 100.0,
+        "reserveBindingAtRefPct": 0.0,
+        "laterAnyPct": 11.764705882352942,
+        "underAttackCount": 33
+      }
+    },
+    "holdByLaterAny": {
+      "true": {
+        "n": 11,
+        "nMatches": 7,
+        "balance": {
+          "n": 11,
+          "mean": 568.2864181818181,
+          "median": 259.5004,
+          "p25": 202.34994999999998,
+          "p75": 598.25,
+          "min": 99.7502,
+          "max": 2765.35,
+          "sum": 6251.1506
+        },
+        "spendable": {
+          "n": 11,
+          "mean": 461.4682363636364,
+          "median": 214.5001,
+          "p25": 173.14999999999998,
+          "p75": 359.325,
+          "min": 9.5004,
+          "max": 2765.35,
+          "sum": 5076.1506
+        },
+        "referenceCost": {
+          "n": 11,
+          "mean": 640.9090909090909,
+          "median": 500.0,
+          "p25": 350.0,
+          "p75": 500.0,
+          "min": 250.0,
+          "max": 3000.0,
+          "sum": 7050.0
+        },
+        "incomeRate": {
+          "n": 11,
+          "mean": 42.90909090909091,
+          "median": 40.0,
+          "p25": 24.0,
+          "p75": 48.0,
+          "min": 24.0,
+          "max": 88.0,
+          "sum": 472.0
+        },
+        "quality": {
+          "n": 11,
+          "mean": 0.6252181818181818,
+          "median": 0.6446,
+          "p25": 0.4681,
+          "p75": 0.9297,
+          "min": 0.019,
+          "max": 0.9685,
+          "sum": 6.8774
+        },
+        "baseUnderAttackPct": 54.54545454545455,
+        "qualityBlockedPct": 18.181818181818183,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 72.72727272727273,
+        "reserveBindingAtRefPct": 27.272727272727273,
+        "laterAnyPct": 100.0,
+        "underAttackCount": 6
+      },
+      "false": {
+        "n": 60,
+        "nMatches": 7,
+        "balance": {
+          "n": 60,
+          "mean": 250.00740666666664,
+          "median": 144.3499,
+          "p25": 61.4499,
+          "p75": 194.8499,
+          "min": 61.4499,
+          "max": 2429.35,
+          "sum": 15000.444399999998
+        },
+        "spendable": {
+          "n": 60,
+          "mean": 197.14493166666665,
+          "median": 69.8499,
+          "p25": 14.512425,
+          "p75": 144.3499,
+          "min": 0.0,
+          "max": 2429.35,
+          "sum": 11828.695899999999
+        },
+        "referenceCost": {
+          "n": 60,
+          "mean": 455.0,
+          "median": 250.0,
+          "p25": 250.0,
+          "p75": 250.0,
+          "min": 250.0,
+          "max": 3000.0,
+          "sum": 27300.0
+        },
+        "incomeRate": {
+          "n": 60,
+          "mean": 5.6,
+          "median": 0.0,
+          "p25": 0.0,
+          "p75": 4.0,
+          "min": 0.0,
+          "max": 40.0,
+          "sum": 336.0
+        },
+        "quality": {
+          "n": 60,
+          "mean": 0.29894,
+          "median": 0.2794,
+          "p25": 0.05805,
+          "p75": 0.5774,
+          "min": 0.0,
+          "max": 0.8098,
+          "sum": 17.9364
+        },
+        "baseUnderAttackPct": 45.0,
+        "qualityBlockedPct": 41.666666666666664,
+        "spendableBelowRefPct": 100.0,
+        "balanceBelowRefPct": 100.0,
+        "reserveBindingAtRefPct": 0.0,
+        "laterAnyPct": 0.0,
+        "underAttackCount": 27
+      }
+    },
+    "laterAccepted": {
+      "holdDecisionsAnyLater": 11,
+      "holdDecisionsAnyLaterPct": 15.492957746478874,
+      "familyEvents": 130,
+      "familyEventsLater": 13,
+      "seqDelta": {
+        "n": 13,
+        "mean": 4.615384615384615,
+        "median": 2.0,
+        "p25": 1.0,
+        "p75": 10.0,
+        "min": 1.0,
+        "max": 15.0,
+        "sum": 60.0
+      },
+      "tickDelta": {
+        "n": 13,
+        "mean": 2171.5384615384614,
+        "median": 960.0,
+        "p25": 480.0,
+        "p75": 4800.0,
+        "min": 390.0,
+        "max": 6720.0,
+        "sum": 28230.0
+      },
+      "nextBalanceDelta": {
+        "n": 64,
+        "mean": 117.3500015625,
+        "median": 0.0,
+        "p25": 0.0,
+        "p75": 0.0,
+        "min": -67.20000000000002,
+        "max": 1124.8000000000002,
+        "sum": 7510.4001
+      },
+      "nextBalanceIncreased": 11
+    },
+    "holdReasons": {
+      "local_odds_insufficient": 35,
+      "no_combat_units": 32,
+      "only_hold_legal": 4
+    },
+    "otherFeasibleOptions": {
+      "scout": 30,
+      "none": 32,
+      "defend,scout": 5,
+      "attack,scout": 3,
+      "attack,defend,scout": 1
+    }
+  }
+}

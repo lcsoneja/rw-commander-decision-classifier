@@ -1,0 +1,29 @@
+== Running bench-bigisland-t0-observe-s20261229: observeOnly=True targetTeam=0 map=[p2]Big Island (2p).tmx seed=20261229 ticks=36000
+   rc=0 elapsed=16.2s decisions=54
+== Running bench-bigisland-t0-active-s20261229: observeOnly=False targetTeam=0 map=[p2]Big Island (2p).tmx seed=20261229 ticks=36000
+   rc=0 elapsed=16.6s decisions=71
+== Running bench-smallisland-t0-observe-s20261229: observeOnly=True targetTeam=0 map=[p2]Small_Island (2p).tmx seed=20261229 ticks=36000
+   rc=0 elapsed=14.3s decisions=46
+== Running bench-smallisland-t0-active-s20261229: observeOnly=False targetTeam=0 map=[p2]Small_Island (2p).tmx seed=20261229 ticks=36000
+   rc=0 elapsed=15.9s decisions=81
+== Running bench-kingmiddle-t1-observe-s20261229: observeOnly=True targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20261229 ticks=36000
+   rc=0 elapsed=16.6s decisions=66
+== Running bench-kingmiddle-t1-active-s20261229: observeOnly=False targetTeam=1 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20261229 ticks=36000
+   rc=0 elapsed=14.4s decisions=18
+== Running bench-kingmiddle-t2-observe-s20261229: observeOnly=True targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20261229 ticks=36000
+   rc=0 elapsed=14.9s decisions=11
+== Running bench-kingmiddle-t2-active-s20261229: observeOnly=False targetTeam=2 map=[p3]King of the Middle_spectator_1v1 (2AI).tmx seed=20261229 ticks=36000
+   rc=0 elapsed=15.1s decisions=16
+
+== BENCHMARK SUMMARY ==
+bench-bigisland-t0-observe-s20261229: targetTeam=0 commanderTeam=A (teamId=0) observeOnly=True winner=B (teamId=1) outcome=LOST globalSeed=505586633 ticks=25710 decisions=54 L2hold=2/54 L1hold=54/54 failedOrders=0 errors=0 sweepers=0/0
+bench-bigisland-t0-active-s20261229: targetTeam=0 commanderTeam=A (teamId=0) observeOnly=False winner=B (teamId=1) outcome=LOST globalSeed=671799191 ticks=31210 decisions=71 L2hold=27/71 L1hold=49/71 failedOrders=0 errors=0 sweepers=17/48
+bench-smallisland-t0-observe-s20261229: targetTeam=0 commanderTeam=A (teamId=0) observeOnly=True winner=B (teamId=1) outcome=LOST globalSeed=551992066 ticks=21510 decisions=46 L2hold=0/46 L1hold=46/46 failedOrders=0 errors=0 sweepers=0/0
+bench-smallisland-t0-active-s20261229: targetTeam=0 commanderTeam=A (teamId=0) observeOnly=False winner=B (teamId=1) outcome=LOST globalSeed=499123551 ticks=35100 decisions=81 L2hold=6/81 L1hold=65/81 failedOrders=0 errors=0 sweepers=14/47
+bench-kingmiddle-t1-observe-s20261229: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=True winner=B (teamId=1) outcome=WON globalSeed=674356409 ticks=31680 decisions=66 L2hold=2/66 L1hold=23/66 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t1-active-s20261229: targetTeam=1 commanderTeam=B (teamId=1) observeOnly=False winner=B (teamId=1) outcome=WON globalSeed=528890887 ticks=8640 decisions=18 L2hold=7/18 L1hold=10/18 failedOrders=0 errors=0 sweepers=9/114
+bench-kingmiddle-t2-observe-s20261229: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=True winner=B (teamId=1) outcome=LOST globalSeed=45337272 ticks=4410 decisions=11 L2hold=1/11 L1hold=1/11 failedOrders=0 errors=0 sweepers=0/0
+bench-kingmiddle-t2-active-s20261229: targetTeam=2 commanderTeam=C (teamId=2) observeOnly=False winner=C (teamId=2) outcome=WON globalSeed=486021763 ticks=7680 decisions=16 L2hold=0/16 L1hold=0/16 failedOrders=0 errors=0 sweepers=6/114
+Report: C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\PHASE2_BENCHMARK_REPORT.md
+JSON: C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\PHASE2_BENCHMARK_RESULTS.json
+RUN_COUNT=8

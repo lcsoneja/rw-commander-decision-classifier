@@ -1,0 +1,102 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/C:/Users/Leandro%20Soneja/.gradle/wrapper/dists/gradle-9.9.4-bin/cz5288b31tb0e8cpplasp7z5l/gradle-9.9.4/lib/native-platform-0.22-milestone-30.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+> Task :buildSrc:checkKotlinCompilerVersion
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:compileKotlin UP-TO-DATE
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:pluginDescriptors UP-TO-DATE
+> Task :buildSrc:processResources NO-SOURCE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+> Task :generateAppVersionSource UP-TO-DATE
+> Task :generateI18nSources UP-TO-DATE
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :mod-api:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :mod-api:generateIniSpecMetadata UP-TO-DATE
+> Task :mod-api:compileKotlin UP-TO-DATE
+> Task :mod-api:compileJava NO-SOURCE
+> Task :core:processResources NO-SOURCE
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :slick2d-lwjgl3:compileJava UP-TO-DATE
+> Task :mod-api:processResources NO-SOURCE
+> Task :mod-api:classes UP-TO-DATE
+> Task :mod-api:jar UP-TO-DATE
+> Task :ui:checkJvmMainComposeLibrariesCompatibility
+> Task :ui:kmpPartiallyResolvedDependenciesChecker
+> Task :ui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForCommonMain UP-TO-DATE
+> Task :ui:prepareComposeResourcesTaskForCommonMain UP-TO-DATE
+> Task :ui:generateResourceAccessorsForCommonMain UP-TO-DATE
+> Task :ui:convertXmlValueResourcesForJvmMain NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForJvmMain NO-SOURCE
+> Task :ui:prepareComposeResourcesTaskForJvmMain NO-SOURCE
+> Task :ui:generateResourceAccessorsForJvmMain NO-SOURCE
+> Task :ui:generateActualResourceCollectorsForJvmMain UP-TO-DATE
+> Task :ui:generateComposeResClass UP-TO-DATE
+> Task :ui:generateExpectResourceCollectorsForCommonMain UP-TO-DATE
+> Task :ui:assembleJvmMainResources UP-TO-DATE
+> Task :ui:jvmProcessResources UP-TO-DATE
+> Task :ui:processJvmMainResources SKIPPED
+> Task :builtin-mods:area-control:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :builtin-mods:area-control:compileKotlin UP-TO-DATE
+> Task :builtin-mods:area-control:compileJava NO-SOURCE
+> Task :builtin-mods:area-control:processResources UP-TO-DATE
+> Task :builtin-mods:area-control:classes UP-TO-DATE
+> Task :builtin-mods:area-control:jar UP-TO-DATE
+> Task :stageBuiltinMods UP-TO-DATE
+> Task :generateAssetList UP-TO-DATE
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :slick2d-lwjgl3:processResources UP-TO-DATE
+> Task :slick2d-lwjgl3:classes UP-TO-DATE
+> Task :slick2d-lwjgl3:jar UP-TO-DATE
+> Task :core:compileKotlin
+
+> Task :core:compileJava
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\core\src\main\java\com\corrodinggames\rts\gameFramework\GameEngine.java:862: warning: [removal] finalize() in Object has been deprecated and marked for removal
+    protected void finalize() throws Throwable {
+                   ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\core\src\main\java\com\corrodinggames\rts\gameFramework\GameEngine.java:864: warning: [removal] finalize() in Object has been deprecated and marked for removal
+        super.finalize();
+             ^
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+2 warnings
+
+> Task :core:classes
+> Task :core:jar
+> Task :ui:compileKotlinJvm
+> Task :ui:compileJvmMainJava NO-SOURCE
+> Task :ui:jvmMainClasses
+> Task :ui:jvmJar UP-TO-DATE
+> Task :desktop:compileKotlin
+> Task :desktop:compileJava UP-TO-DATE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:jar UP-TO-DATE
+> Task :desktop:flattenJars
+
+> Task :desktop:packageUberJarForCurrentOS
+The jar is written to C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\desktop\build\compose\jars\RWX-windows-x64-1.2.1.jar
+
+[Incubating] Problems report is available at: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 30s
+39 actionable tasks: 10 executed, 29 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html

@@ -1,0 +1,3 @@
+0a2ffbc63c591ab0b0d31ef5e86996536345fa42aac518d35e7dde87c24a7e71  rw-commander-0.1.0.jar  (45359438 bytes)
+b8e12cafcfeeda10d7f717189494450d889c24d971c90e077045add1e9acdd6a  README.md  (26308 bytes)
+5a5d0e31a90171769bfcf64e81bca8102e79ce817bcecbf7f474365b9d85e8c0  ARCHITECTURE_0.1.0.md  (78432 bytes)

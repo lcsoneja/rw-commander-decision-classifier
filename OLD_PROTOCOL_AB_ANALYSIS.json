@@ -1,0 +1,202 @@
+{
+  "schema": "rw-commander-old-protocol-ab-analysis-v1",
+  "generatedAt": "2026-12-31T16:15:37+00:00",
+  "sourceResults": "OLD_PROTOCOL_AB_RESULTS.json",
+  "fresh": {
+    "0.1.0": {
+      "matches": 100,
+      "win": 82,
+      "loss": 16,
+      "unknown": 2,
+      "failed": 0,
+      "timedOut": 0,
+      "decided": 98,
+      "decidedWinRatePct": 83.6734693877551,
+      "decidedCi95Pct": [
+        75.11341643197603,
+        89.6931964781965
+      ],
+      "winSharePct": 82.0,
+      "winShareCi95Pct": [
+        73.33264161369925,
+        88.29977450105363
+      ],
+      "meanDurationTicks": 8054.8,
+      "meanDurationDecidedTicks": 7484.489795918367,
+      "durationSumTicks": 805480,
+      "decisions": 1720,
+      "l1HoldCount": 436,
+      "l1HoldPct": 25.348837209302324,
+      "l2HoldCount": 319,
+      "l2HoldPct": 18.546511627906977,
+      "failedOrders": 0,
+      "errors": 0,
+      "byTargetTeam": {
+        "1": {
+          "win": 39,
+          "loss": 10,
+          "unknown": 1
+        },
+        "2": {
+          "win": 43,
+          "loss": 6,
+          "unknown": 1
+        }
+      }
+    },
+    "current": {
+      "matches": 100,
+      "win": 68,
+      "loss": 26,
+      "unknown": 6,
+      "failed": 0,
+      "timedOut": 0,
+      "decided": 94,
+      "decidedWinRatePct": 72.34042553191489,
+      "decidedCi95Pct": [
+        62.55660780959044,
+        80.36998027100012
+      ],
+      "winSharePct": 68.0,
+      "winShareCi95Pct": [
+        58.337381389547616,
+        76.33085267500091
+      ],
+      "meanDurationTicks": 10471.9,
+      "meanDurationDecidedTicks": 8842.446808510638,
+      "durationSumTicks": 1047190,
+      "decisions": 2267,
+      "l1HoldCount": 606,
+      "l1HoldPct": 26.731363034847817,
+      "l2HoldCount": 187,
+      "l2HoldPct": 8.248786943096604,
+      "failedOrders": 0,
+      "errors": 0,
+      "byTargetTeam": {
+        "1": {
+          "win": 33,
+          "loss": 14,
+          "unknown": 3
+        },
+        "2": {
+          "win": 35,
+          "loss": 12,
+          "unknown": 3
+        }
+      }
+    }
+  },
+  "historical": {
+    "0.1.0": {
+      "label": "0.1.0 historical baseline (PHASE36_0_1_0_BASELINE_REPORT.md)",
+      "path": "dist/rw-commander-0.1.0.jar",
+      "jarSha256": "d1e74d752e830e86a02b7ff5d0429dac9c22165c15aa1a6337dc7c60798e4920",
+      "matches": 100,
+      "win": 88,
+      "loss": 10,
+      "unknown": 2,
+      "decided": 98,
+      "decidedWinRatePct": 89.8,
+      "decidedCi95Pct": [
+        82.23,
+        94.36
+      ],
+      "winSharePct": 88.0,
+      "winShareCi95Pct": [
+        80.19,
+        93.0
+      ],
+      "meanDurationTicks": 7323.5,
+      "decisions": 1560,
+      "l1HoldCount": 283,
+      "l1HoldPct": 18.14,
+      "l2HoldCount": 145,
+      "l2HoldPct": 9.29,
+      "failedOrders": 0,
+      "errors": 0,
+      "source": "PHASE36_0_1_0_BASELINE_REPORT.md"
+    },
+    "current": {
+      "label": "current jar historical benchmark (PHASE36_ECONOMY_LARGE_BENCHMARK_REPORT.md)",
+      "path": "dist/rw-commander.jar",
+      "jarSha256": "98fc934a9da01248f9e295a3c6ad63d9b5e01fcca1353ed451ae24ae5a592cb8",
+      "matches": 100,
+      "win": 73,
+      "loss": 26,
+      "unknown": 1,
+      "decided": 99,
+      "decidedWinRatePct": 73.74,
+      "decidedCi95Pct": [
+        64.3,
+        81.4
+      ],
+      "winSharePct": 73.0,
+      "winShareCi95Pct": [
+        63.57,
+        80.73
+      ],
+      "meanDurationTicks": 9404.4,
+      "decisions": 2005,
+      "l1HoldCount": 491,
+      "l1HoldPct": 24.49,
+      "l2HoldCount": 168,
+      "l2HoldPct": 8.38,
+      "failedOrders": 0,
+      "errors": 0,
+      "source": "PHASE36_ECONOMY_LARGE_BENCHMARK_REPORT.md"
+    }
+  },
+  "fisherOverall010vsCurrent": {
+    "decidedWinRate": 0.08009598635222881,
+    "winShare": 0.03315280769732562,
+    "durationMannWhitney": 0.08136522918426355
+  },
+  "comparisons": {
+    "fresh_0.1.0_vs_historical_0.1.0": {
+      "freshDecidedWinRatePct": 83.6734693877551,
+      "historicalDecidedWinRatePct": 89.8,
+      "decidedWinRateDeltaPp": -6.126530612244892,
+      "freshWinSharePct": 82.0,
+      "historicalWinSharePct": 88.0,
+      "winShareDeltaPp": -6.0,
+      "fisherPDecided": 0.29233360131306674,
+      "fisherPWinShare": 0.3221775737520418
+    },
+    "fresh_0.1.0_vs_historical_current": {
+      "freshDecidedWinRatePct": 83.6734693877551,
+      "historicalDecidedWinRatePct": 73.74,
+      "decidedWinRateDeltaPp": 9.93346938775511,
+      "freshWinSharePct": 82.0,
+      "historicalWinSharePct": 73.0,
+      "winShareDeltaPp": 9.0,
+      "fisherPDecided": 0.11703298582244198,
+      "fisherPWinShare": 0.17512947605074147
+    },
+    "fresh_current_vs_historical_0.1.0": {
+      "freshDecidedWinRatePct": 72.34042553191489,
+      "historicalDecidedWinRatePct": 89.8,
+      "decidedWinRateDeltaPp": -17.45957446808511,
+      "freshWinSharePct": 68.0,
+      "historicalWinSharePct": 88.0,
+      "winShareDeltaPp": -20.0,
+      "fisherPDecided": 0.0027624918613443463,
+      "fisherPWinShare": 0.001030082679813783
+    },
+    "fresh_current_vs_historical_current": {
+      "freshDecidedWinRatePct": 72.34042553191489,
+      "historicalDecidedWinRatePct": 73.74,
+      "decidedWinRateDeltaPp": -1.399574468085106,
+      "freshWinSharePct": 68.0,
+      "historicalWinSharePct": 73.0,
+      "winShareDeltaPp": -5.0,
+      "fisherPDecided": 0.8718720508074138,
+      "fisherPWinShare": 0.5353207226210706
+    }
+  },
+  "anomalies": {
+    "failedRuns": [],
+    "runsWithErrors": [],
+    "runsWithFailedOrders": [],
+    "jarHashMismatches": []
+  }
+}

@@ -17,8 +17,8 @@ import java.util.Map;
 /** Post-game (and periodic checkpoint) performance report, written to logs/report-<matchId>.txt. */
 public final class PerformanceReport {
     public static File write(String logDir, String matchId, MatchStats s, ObservationSnapshot snap,
-                              CommanderConfig cfg, DecisionJournal journal, DecisionEngine engine,
-                              boolean checkpoint) {
+                              CommanderConfig cfg, DecisionJournal journal,
+                              OrderPersistenceTracker orderPersistence, boolean checkpoint) {
         File dir = new File(logDir);
         dir.mkdirs();
         File file = new File(dir, "report-" + matchId + ".txt");
@@ -29,17 +29,9 @@ public final class PerformanceReport {
                 .append(checkpoint ? " (checkpoint - match still running)" : " (final)").append("\n");
         sb.append("journal: ").append(journal == null ? "n/a" : journal.file().getAbsolutePath()).append("\n");
         sb.append("config: deliver=").append(cfg.tickIntervalTicks).append(" ticks (")
-                .append(String.format(Locale.ROOT, "%.1f", cfg.tickIntervalTicks / 60.0)).append(" s), abstainMinProb=")
-                .append(cfg.abstainMinProb).append(", abstainMargin=").append(cfg.abstainMargin)
-                .append(", useClassifier=").append(cfg.useClassifier)
-                .append(", observeOnly=").append(cfg.observeOnly).append("\n");
-        if (engine != null) {
-            sb.append("classifier: ready=").append(engine.classifierReady())
-                    .append(", rulesOnlyForever=").append(engine.rulesOnlyForever())
-                    .append(", model=").append(engine.modelSource().isEmpty() ? "none" : engine.modelSource())
-                    .append(" (").append(engine.modelBytes()).append(" bytes)")
-                    .append(", unavailable=").append(engine.unavailableReason().isEmpty() ? "no" : engine.unavailableReason()).append("\n");
-        }
+                .append(String.format(Locale.ROOT, "%.1f", cfg.tickIntervalTicks / 60.0)).append(" s), observeOnly=")
+                .append(cfg.observeOnly).append("\n");
+        sb.append("local models: team_strategy.onnx + individual_tactic.onnx (focus ONNX, offline; MobileBERT NLI removed)\n");
         if (snap != null) {
             sb.append("\n== Discovered economy (runtime data only) ==").append("\n");
             sb.append("resources: ").append(Economy.formatMap(snap.balances())).append("\n");
@@ -54,23 +46,9 @@ public final class PerformanceReport {
         sb.append("\n");
         sb.append("== Decisions ==").append("\n");
         sb.append("decisions: ").append(s.decisions).append("\n");
-        sb.append("mode onnx: ").append(s.onnxDecisions).append(share(s.onnxDecisions, s.decisions)).append("\n");
-        sb.append("mode rules-only: ").append(s.rulesOnlyDecisions).append(share(s.rulesOnlyDecisions, s.decisions)).append("\n");
-        sb.append("mode fallback-error: ").append(s.fallbackErrorDecisions).append(share(s.fallbackErrorDecisions, s.decisions)).append("\n");
-        sb.append("abstentions: ").append(s.abstainedDecisions).append(share(s.abstainedDecisions, s.decisions)).append("\n");
-        sb.append("classifier decided (ONNX, not abstained): ").append(s.classifierDecidedDecisions).append(share(s.classifierDecidedDecisions, s.decisions)).append("\n");
-        sb.append("classifier differed from rules: ").append(s.classifierChangedRules).append("\n");
-        sb.append("classifier matched rules: ").append(s.classifierMatchedRules).append("\n");
-        sb.append("classifier influence: ")
-                .append(s.classifierChangedRules > 0
-                        ? "CHANGED decisions from rules (see log below)"
-                        : (s.classifierDecidedDecisions > 0
-                                ? "none yet - classifier picks matched rules on all " + s.classifierDecidedDecisions + " decided decisions"
-                                : "none yet - no decision with 2+ legal options where the classifier did not abstain"))
-                .append("\n");
-        if (!s.classifierChangeLog.isEmpty()) {
-            sb.append("classifier change log: ").append(join(s.classifierChangeLog, 30)).append("\n");
-        }
+        sb.append("selection mode architecture: ").append(s.architectureDecisions).append(share(s.architectureDecisions, s.decisions)).append("\n");
+        sb.append("selection mode architecture-emergency: ").append(s.emergencyDecisions).append(share(s.emergencyDecisions, s.decisions)).append("\n");
+        sb.append("selection mode rules fallback: ").append(s.rulesFallbackDecisions).append(share(s.rulesFallbackDecisions, s.decisions)).append("\n");
         sb.append("posture changes (command bundle to a different command bundle): ").append(s.postureChanges);
         double minutes = Math.max(1.0, (s.lastTick - s.startTick) / 3600.0);
         sb.append(" (").append(String.format(Locale.ROOT, "%.2f", s.postureChanges / minutes)).append(" per minute)").append("\n");
@@ -78,31 +56,69 @@ public final class PerformanceReport {
             sb.append("posture change log: ").append(join(s.postureChangeLog, 30)).append("\n");
         }
 
-        appendLatency(sb, "== Decision latency (ms, whole decision: observation + options + classifier) ==", s.latenciesMs);
-        appendLatency(sb, "== Classifier latency (ms, local ONNX inference only) ==", s.classifierLatenciesMs);
+        appendLatency(sb, "== Decision latency (ms, whole decision: observation + options + selection) ==", s.latenciesMs);
 
         sb.append("\n== Two-layer decision classifier ==").append("\n");
         sb.append("Layer 1 (Single AI Control) decisions: ").append(s.layer1Decisions).append("\n");
-        sb.append("Layer 1 mode onnx: ").append(s.layer1OnnxDecisions).append(share(s.layer1OnnxDecisions, s.layer1Decisions)).append("\n");
-        sb.append("Layer 1 mode rules-only: ").append(s.layer1RulesOnlyDecisions).append(share(s.layer1RulesOnlyDecisions, s.layer1Decisions)).append("\n");
-        sb.append("Layer 1 mode fallback-error: ").append(s.layer1FallbackErrorDecisions).append(share(s.layer1FallbackErrorDecisions, s.layer1Decisions)).append("\n");
-        sb.append("Layer 1 abstentions: ").append(s.layer1AbstainedDecisions).append(share(s.layer1AbstainedDecisions, s.layer1Decisions)).append("\n");
-        sb.append("Layer 1 classifier decided: ").append(s.layer1ClassifierDecidedDecisions).append(share(s.layer1ClassifierDecidedDecisions, s.layer1Decisions)).append("\n");
-        sb.append("Layer 1 classifier differed from rules: ").append(s.layer1ClassifierChangedRules).append("\n");
-        sb.append("Layer 1 classifier matched rules: ").append(s.layer1ClassifierMatchedRules).append("\n");
+        sb.append("Layer 1 selection mode architecture: ").append(s.layer1ArchitectureDecisions).append(share(s.layer1ArchitectureDecisions, s.layer1Decisions)).append("\n");
+        sb.append("Layer 1 selection mode architecture-emergency: ").append(s.layer1EmergencyDecisions).append(share(s.layer1EmergencyDecisions, s.layer1Decisions)).append("\n");
+        sb.append("Layer 1 selection mode rules fallback: ").append(s.layer1RulesFallbackDecisions).append(share(s.layer1RulesFallbackDecisions, s.layer1Decisions)).append("\n");
         sb.append("Layer 1 orders submitted: ").append(s.layer1OrdersSubmitted).append("\n");
         sb.append("Layer 1 orders failed: ").append(s.layer1OrdersFailed).append("\n");
         sb.append("Layer 1 orders vetoed at submit: ").append(s.layer1OrdersVetoedAtSubmit).append("\n");
-        if (!s.layer1ClassifierChangeLog.isEmpty()) {
-            sb.append("Layer 1 classifier change log: ").append(join(s.layer1ClassifierChangeLog, 30)).append("\n");
-        }
         appendLatency(sb, "== Layer 1 latency (ms, whole layer 1 cycle) ==", s.layer1LatenciesMs);
-        appendLatency(sb, "== Layer 1 classifier latency (ms, local ONNX inference only) ==", s.layer1ClassifierLatenciesMs);
         sb.append("Layer 1 bundles:").append("\n");
         if (s.layer1BundleCounts.isEmpty()) sb.append("(none)").append("\n");
         for (Map.Entry<String, Integer> e : s.layer1BundleCounts.entrySet()) {
             sb.append(e.getKey()).append(": ").append(e.getValue()).append("\n");
         }
+
+        sb.append("\n== Economy quality and reserve policy ==").append("\n");
+        sb.append("policy: ").append(rwcommander.engine.ScoringConfig.get().summary()).append("\n");
+        sb.append("assessments: ").append(s.economyQualitySamples).append("\n");
+        if (s.economyQualitySamples > 0) {
+            sb.append("quality mean: ").append(String.format(Locale.ROOT, "%.4f", s.economyQualitySum / s.economyQualitySamples))
+                    .append(" min: ").append(String.format(Locale.ROOT, "%.4f", s.economyQualityMin))
+                    .append(" max: ").append(String.format(Locale.ROOT, "%.4f", s.economyQualityMax)).append("\n");
+        } else {
+            sb.append("quality mean: n/a min: n/a max: n/a\n");
+        }
+        sb.append("healthy decisions: ").append(s.economyHealthyDecisions).append("\n");
+        sb.append("low decisions: ").append(s.economyLowDecisions).append("\n");
+        sb.append("critical decisions: ").append(s.economyCriticalDecisions).append("\n");
+        sb.append("deferred expansions: ").append(s.economyDeferredExpansions).append("\n");
+        sb.append("deferred production: ").append(s.economyDeferredProduction).append("\n");
+        sb.append("last quality: ").append(String.format(Locale.ROOT, "%.4f", s.lastEconomyQuality))
+                .append(" level: ").append(s.lastEconomyLevel.isEmpty() ? "n/a" : s.lastEconomyLevel).append("\n");
+        sb.append("last reserve: ").append(String.format(Locale.ROOT, "%.2f", s.lastEconomyReserve))
+                .append(" spendable: ").append(String.format(Locale.ROOT, "%.2f", s.lastEconomySpendable))
+                .append(" incomeRate: ").append(String.format(Locale.ROOT, "%.2f", s.lastEconomyIncomeRate))
+                .append(" burnRate: ").append(String.format(Locale.ROOT, "%.2f", s.lastEconomyBurnRate)).append("\n");
+        sb.append("last defer reason: ").append(s.lastEconomyDeferReason.isEmpty() ? "(none)" : s.lastEconomyDeferReason).append("\n");
+        if (rwcommander.engine.ScoringConfig.get().economyIncomeFirstEmergency
+                || s.incomeFirstTriggerDecisions > 0 || s.incomeFirstEmergencyDecisions > 0
+                || s.incomeFirstDefendPriorityDecisions > 0 || s.incomeFirstFallbackDecisions > 0) {
+            sb.append("income-first emergency triggers: ").append(s.incomeFirstTriggerDecisions).append("\n");
+            sb.append("income-first emergency accepted: ").append(s.incomeFirstEmergencyDecisions).append("\n");
+            sb.append("income-first defend priority: ").append(s.incomeFirstDefendPriorityDecisions).append("\n");
+            sb.append("income-first fallbacks: ").append(s.incomeFirstFallbackDecisions).append("\n");
+        }
+
+        sb.append("\n== HOLD reasons and local-order status ==").append("\n");
+        sb.append("Layer 2 HOLD reasons:").append("\n");
+        if (s.layer2HoldReasons.isEmpty()) sb.append("(none)").append("\n");
+        for (Map.Entry<String, Integer> e : s.layer2HoldReasons.entrySet()) {
+            sb.append("  ").append(e.getKey()).append(": ").append(e.getValue()).append("\n");
+        }
+        sb.append("Layer 1 HOLD reasons:").append("\n");
+        if (s.layer1HoldReasons.isEmpty()) sb.append("(none)").append("\n");
+        for (Map.Entry<String, Integer> e : s.layer1HoldReasons.entrySet()) {
+            sb.append("  ").append(e.getKey()).append(": ").append(e.getValue()).append("\n");
+        }
+        sb.append("local-order decisions with insufficient_contact options: ")
+                .append(s.localOrderInsufficientContact).append("\n");
+        sb.append("local-order decisions with insufficient_odds options: ")
+                .append(s.localOrderInsufficientOdds).append("\n");
 
         sb.append("\n== Enemy movement monitor (fog-legal: visible enemies only) ==").append("\n");
         sb.append("enemy samples logged: ").append(s.enemySamples).append("\n");
@@ -161,7 +177,20 @@ public final class PerformanceReport {
         sb.append("idle_combat_unit_ratio: ").append(String.format(Locale.ROOT, "%.3f", s.idleCombatUnitRatio))
                 .append(" (").append(String.format(Locale.ROOT, "%.1f", s.idleCombatUnitRatio * 100.0))
                 .append("%)").append("\n");
+        sb.append("idle_sweeper_fires: ").append(s.sweeperFireCount).append("\n");
+        sb.append("idle_sweeper_lease_skipped: ").append(s.leaseSkippedCount).append("\n");
         sb.append("catastrophic_aoe_threat: ").append(s.catastrophicAoeThreat).append("\n");
+
+        sb.append("\n== Order persistence (proxy: API exposes position + currentTargetId only) ==").append("\n");
+        if (orderPersistence == null || !orderPersistence.isEnabled()) {
+            sb.append("N/A (observeOnly=true or tracker not available)").append("\n");
+        } else if (orderPersistence.reportLines().isEmpty()) {
+            sb.append("(no non-HOLD accepted orders sampled)").append("\n");
+        } else {
+            for (String line : orderPersistence.reportLines()) {
+                sb.append(line).append("\n");
+            }
+        }
 
         sb.append("\n== Match outcome (end / last known) ==").append("\n");
         sb.append("ticks observed: ").append(s.startTick).append(" -> ").append(s.lastTick)
@@ -182,10 +211,6 @@ public final class PerformanceReport {
         sb.append("\n== Errors ==").append("\n");
         sb.append("error count: ").append(s.errors).append("\n");
         sb.append("last error: ").append(s.lastError.isEmpty() ? "(none)" : s.lastError).append("\n");
-        if (engine != null) {
-            sb.append("consecutive inference errors: ").append(engine.consecutiveErrors()).append("\n");
-            sb.append("last classifier error: ").append(engine.lastClassifierError().isEmpty() ? "(none)" : engine.lastClassifierError()).append("\n");
-        }
         if (journal != null && !journal.isEnabled()) {
             sb.append("journal disabled: ").append(journal.error()).append("\n");
         }

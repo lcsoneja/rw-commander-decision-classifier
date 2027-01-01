@@ -1,0 +1,342 @@
+diff -ru "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_ablation_tmp\\phase37-baseline-src\\src/rwcommander/CommanderMod.java" "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/CommanderMod.java"
+--- "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_ablation_tmp\\phase37-baseline-src\\src/rwcommander/CommanderMod.java"	2026-12-30 15:00:43.188275700 +0800
++++ "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/CommanderMod.java"	2026-12-30 15:08:35.760799400 +0800
+@@ -25,6 +25,7 @@
+ import io.github.rwx.mod.api.WorldPosition;
+ import kotlin.Unit;
+ import rwcommander.engine.CommanderArchitecture;
++import rwcommander.engine.EconomyQuality;
+ import rwcommander.engine.TacticalFocus;
+ import rwcommander.engine.TeamDirective;
+ import rwcommander.engine.TeamStrategyBoard;
+@@ -567,10 +568,11 @@
+             attachArchitectureScoring(options, architecture.lastTeamDirective());
+             attachArchitectureScoring(layer1Options, architecture.lastIndividualFocus());
+             emergencyDecisionActive = baseUnderAttack;
++            EconomyQuality.Assessment econ = optionGenerator == null ? null : optionGenerator.lastEconomyAssessment();
+             pendingJob = engine.startLayered(snap, layer1Options, options, baseUnderAttack,
+-                    architecture.focusHintOption(), architecture.layer1FocusHintOption());
++                    architecture.focusHintOption(), architecture.layer1FocusHintOption(), econ);
+             if (pendingJob != null && optionGenerator != null) {
+-                pendingJob.economyAssessment = optionGenerator.lastEconomyAssessment();
++                pendingJob.economyAssessment = econ;
+                 if (pendingJob.outcome != null && pendingJob.economyAssessment != null) {
+                     pendingJob.outcome.economyJson = pendingJob.economyAssessment.toJson();
+                 }
+@@ -912,6 +914,7 @@
+         // ---- statistics ----
+         stats.decisions++;
+         stats.lastTick = tick;
++        stats.recordIncomeFirst(out);
+         countAuthority(stats, out.authority, false);
+         stats.latenciesMs.add(out.totalLatencyMs);
+         for (DecisionOption o : job.options) {
+diff -ru "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_ablation_tmp\\phase37-baseline-src\\src/rwcommander/DecisionEngine.java" "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/DecisionEngine.java"
+--- "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_ablation_tmp\\phase37-baseline-src\\src/rwcommander/DecisionEngine.java"	2026-12-30 15:00:42.791968400 +0800
++++ "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/DecisionEngine.java"	2026-12-30 15:08:02.734797100 +0800
+@@ -3,8 +3,10 @@
+ import rwcommander.engine.EconomyQuality;
+ import rwcommander.engine.FeatureFlags;
+ import rwcommander.engine.HardFeasibilityGate;
++import rwcommander.engine.ScoringConfig;
+ 
+ import java.util.List;
++import java.util.Map;
+ 
+ /**
+  * Deterministic two-layer order selector:
+@@ -84,9 +86,17 @@
+     public Job startLayered(ObservationSnapshot snap, List<DecisionOption> layer1Options,
+                               List<DecisionOption> layer2Options, boolean baseUnderAttack, String focusHint,
+                               String layer1FocusHint) {
++        return startLayered(snap, layer1Options, layer2Options, baseUnderAttack, focusHint, layer1FocusHint, null);
++    }
++
++    public Job startLayered(ObservationSnapshot snap, List<DecisionOption> layer1Options,
++                              List<DecisionOption> layer2Options, boolean baseUnderAttack, String focusHint,
++                              String layer1FocusHint, EconomyQuality.Assessment economyAssessment) {
+         long start = System.nanoTime();
+         Job job = new Job(snap, layer1Options, layer2Options, baseUnderAttack, start,
+                 focusHint, layer1FocusHint);
++        job.economyAssessment = economyAssessment != null
++                ? economyAssessment : EconomyQuality.assess(snap, baseUnderAttack);
+         job.layer1Outcome = choose(job, job.layer1Options, DecisionJournal.LAYER_1, job.layer1FocusHint);
+         job.outcome = choose(job, job.options, DecisionJournal.LAYER_2, job.focusHint);
+         return job;
+@@ -106,18 +116,32 @@
+         applyHardGate(job == null ? null : job.snap, options);
+         out.legalOptions = countLegal(options);
+         out.rulesChoice = chooseByRules(options);
+-        AuthorityChoice authority = resolveAuthority(options, out.architectureHint,
+-                job != null && job.baseUnderAttack, layer);
+-        if (authority != null) {
+-            out.authority = authority.authority;
+-            out.authorityReason = authority.reason;
+-            out.chosenId = authority.optionId;
+-            out.mode = AUTHORITY_EMERGENCY.equals(authority.authority) ? "emergency" : "architecture";
++        String incomeFirst = applyIncomeFirst(job, options, layer, out);
++        if (!incomeFirst.isEmpty()) {
++            out.chosenId = incomeFirst;
++            if (out.incomeFirstEmergency) {
++                out.authority = AUTHORITY_EMERGENCY;
++                out.authorityReason = "income-first emergency: incomeRate<=0 and an affordable income-producing expand exists";
++                out.mode = "emergency";
++            } else {
++                out.authority = AUTHORITY_RULES;
++                out.authorityReason = "income-first fallback: " + out.incomeFirstFallbackReason;
++                out.mode = "rules";
++            }
+         } else {
+-            out.authority = AUTHORITY_RULES;
+-            out.authorityReason = "no architecture focus hint; deterministic rules fallback";
+-            out.chosenId = out.rulesChoice;
+-            out.mode = "rules";
++            AuthorityChoice authority = resolveAuthority(options, out.architectureHint,
++                    job != null && job.baseUnderAttack, layer);
++            if (authority != null) {
++                out.authority = authority.authority;
++                out.authorityReason = authority.reason;
++                out.chosenId = authority.optionId;
++                out.mode = AUTHORITY_EMERGENCY.equals(authority.authority) ? "emergency" : "architecture";
++            } else {
++                out.authority = AUTHORITY_RULES;
++                out.authorityReason = "no architecture focus hint; deterministic rules fallback";
++                out.chosenId = out.rulesChoice;
++                out.mode = "rules";
++            }
+         }
+         out.evidence = "authority=" + out.authority + " reason=" + out.authorityReason
+                 + " rules=" + out.rulesChoice + " legal=" + out.legalOptions;
+@@ -141,6 +165,59 @@
+         return out;
+     }
+ 
++    /**
++     * Income-first emergency override (Team Commander layer only). When enabled, incomeRate <= 0,
++     * and an income-producing expand is legal and affordable without breaching the normal reserve /
++     * minQuality, it outranks every non-defense option. Base-under-attack DEFEND still outranks it.
++     * If no eligible expand exists, it forces the HOLD fallback and records why. Never bypasses the
++     * raw affordability guardrail: the option must already carry its normal reserve stamp and pass
++     * snap.canAfford + EconomyQuality affordability.
++     */
++    private static String applyIncomeFirst(Job job, List<DecisionOption> options, String layer,
++                                            DecisionJournal.Outcome out) {
++        if (job == null || job.snap == null || !DecisionJournal.LAYER_2.equals(layer)) return "";
++        ScoringConfig cfg = ScoringConfig.get();
++        if (cfg == null || !cfg.economyIncomeFirstEmergency) return "";
++        EconomyQuality.Assessment econ = job.economyAssessment;
++        if (econ == null) econ = EconomyQuality.assess(job.snap, job.baseUnderAttack);
++        if (econ.incomeRate > 0.0) return "";
++
++        // Base-under-attack DEFEND keeps priority over the income-first expand.
++        if (job.baseUnderAttack && findLegal(options, OptionGenerator.DEFEND) != null) {
++            out.incomeFirstDefendPriority = true;
++            return "";
++        }
++
++        DecisionOption eligible = findIncomeFirstExpand(job.snap, options, econ);
++        if (eligible != null) {
++            eligible.incomeFirstEmergency = true;
++            out.incomeFirstEmergency = true;
++            out.incomeFirstFallbackReason = "";
++            return eligible.id;
++        }
++        String reason = "incomeRate=" + String.format(java.util.Locale.ROOT, "%.4f", econ.incomeRate)
++                + " <= 0 and no eligible income-producing expand (normal reserve/minQuality/affordability)";
++        DecisionOption hold = findLegal(options, OptionGenerator.HOLD);
++        out.incomeFirstFallbackReason = reason;
++        return hold == null ? "" : hold.id;
++    }
++
++    private static DecisionOption findIncomeFirstExpand(ObservationSnapshot snap, List<DecisionOption> options,
++                                                        EconomyQuality.Assessment econ) {
++        if (snap == null || options == null) return null;
++        DecisionOption best = null;
++        for (DecisionOption o : options) {
++            if (o == null || !OptionGenerator.EXPAND.equals(o.id) || !o.canBeChosen()) continue;
++            Map<String, Double> cost = EconomyQuality.effectiveCost(o.resourceCost, o.reserveCost, o.cost);
++            if (!snap.canAfford(cost)) continue;
++            if (!EconomyQuality.canAfford(snap, cost, econ, EconomyQuality.CATEGORY_EXPANSION)) continue;
++            if (o.reserveCost != null && !o.reserveCost.isEmpty()
++                    && !EconomyQuality.canAffordWithReserve(snap, cost, o.reserveCost)) continue;
++            if (best == null || o.cost < best.cost) best = o;
++        }
++        return best;
++    }
++
+     private static String buildCausalLine(DecisionJournal.Outcome out, DecisionOption chosen, String layer) {
+         String prefix = DecisionJournal.LAYER_1.equals(layer) ? "L1" : "L2";
+         StringBuilder sb = new StringBuilder();
+diff -ru "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_ablation_tmp\\phase37-baseline-src\\src/rwcommander/DecisionJournal.java" "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/DecisionJournal.java"
+--- "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_ablation_tmp\\phase37-baseline-src\\src/rwcommander/DecisionJournal.java"	2026-12-30 15:00:42.856150200 +0800
++++ "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/DecisionJournal.java"	2026-12-30 15:07:46.759388000 +0800
+@@ -41,6 +41,12 @@
+         public String vetoSummary = "";
+         public String holdReason = "";
+         public String localOrderStatus = "";
++        /** True when the income-first emergency override selected an expand order. */
++        public boolean incomeFirstEmergency;
++        /** True when income-first was armed but base-under-attack DEFEND outranked it. */
++        public boolean incomeFirstDefendPriority;
++        /** Non-empty when income-first was enabled but no eligible expand existed and it fell back. */
++        public String incomeFirstFallbackReason = "";
+         public double utilityScore = -1.0;
+         public String factorBreakdown = "";
+         /** One-line causal decision dump: chosen id, authority, utility, factors, hypothesis. */
+@@ -331,6 +337,12 @@
+         sb.append(",\"vetoSummary\":").append(str(out.vetoSummary));
+         sb.append(",\"holdReason\":").append(str(out.holdReason));
+         sb.append(",\"localOrderStatus\":").append(str(out.localOrderStatus));
++        if (out.incomeFirstEmergency || out.incomeFirstDefendPriority || (out.incomeFirstFallbackReason != null
++                && !out.incomeFirstFallbackReason.isEmpty())) {
++            sb.append(",\"incomeFirstEmergency\":").append(out.incomeFirstEmergency);
++            sb.append(",\"incomeFirstDefendPriority\":").append(out.incomeFirstDefendPriority);
++            sb.append(",\"incomeFirstFallbackReason\":").append(str(out.incomeFirstFallbackReason));
++        }
+         sb.append(",\"ordersSubmitted\":[");
+         for (int i = 0; i < out.ordersSubmitted.size(); i++) {
+             if (i > 0) sb.append(",");
+@@ -358,6 +370,13 @@
+             sb.append(",\"vetoSummary\":").append(str(layer1Out.vetoSummary));
+             sb.append(",\"holdReason\":").append(str(layer1Out.holdReason));
+             sb.append(",\"localOrderStatus\":").append(str(layer1Out.localOrderStatus));
++            if (layer1Out.incomeFirstEmergency || layer1Out.incomeFirstDefendPriority
++                    || (layer1Out.incomeFirstFallbackReason != null
++                    && !layer1Out.incomeFirstFallbackReason.isEmpty())) {
++                sb.append(",\"incomeFirstEmergency\":").append(layer1Out.incomeFirstEmergency);
++                sb.append(",\"incomeFirstDefendPriority\":").append(layer1Out.incomeFirstDefendPriority);
++                sb.append(",\"incomeFirstFallbackReason\":").append(str(layer1Out.incomeFirstFallbackReason));
++            }
+             sb.append(",\"ordersSubmitted\":[");
+             for (int i = 0; i < layer1Out.ordersSubmitted.size(); i++) {
+                 if (i > 0) sb.append(",");
+@@ -576,6 +595,7 @@
+                 ? "null" : num(o.momentumBonus));
+         sb.append(",\"switchMargin\":").append(o.switchMargin == null
+                 ? "null" : num(o.switchMargin));
++        if (o.incomeFirstEmergency) sb.append(",\"incomeFirstEmergency\":true");
+         sb.append(",\"note\":").append(o.note == null ? "null" : str(o.note));
+         sb.append("}");
+     }
+diff -ru "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_ablation_tmp\\phase37-baseline-src\\src/rwcommander/DecisionOption.java" "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/DecisionOption.java"
+--- "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_ablation_tmp\\phase37-baseline-src\\src/rwcommander/DecisionOption.java"	2026-12-30 15:00:42.844104500 +0800
++++ "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/DecisionOption.java"	2026-12-30 15:06:11.429087700 +0800
+@@ -22,6 +22,8 @@
+     public double economyQuality = -1.0;
+     public boolean economyDeferred;
+     public String economyDeferReason = "";
++    /** True when this option was selected by the income-first emergency override. */
++    public boolean incomeFirstEmergency;
+     public String targetTypeId;
+     public UnitAvailableAction action;
+     public List<Long> unitIds = new ArrayList<>();
+diff -ru "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_ablation_tmp\\phase37-baseline-src\\src/rwcommander/MatchStats.java" "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/MatchStats.java"
+--- "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_ablation_tmp\\phase37-baseline-src\\src/rwcommander/MatchStats.java"	2026-12-30 15:00:42.844104500 +0800
++++ "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/MatchStats.java"	2026-12-30 15:08:23.158122100 +0800
+@@ -89,6 +89,10 @@
+     public int economyCriticalDecisions;
+     public int economyDeferredExpansions;
+     public int economyDeferredProduction;
++    public int incomeFirstTriggerDecisions;
++    public int incomeFirstEmergencyDecisions;
++    public int incomeFirstDefendPriorityDecisions;
++    public int incomeFirstFallbackDecisions;
+     public double lastEconomyQuality;
+     public String lastEconomyLevel = "";
+     public double lastEconomyReserve;
+@@ -164,6 +168,16 @@
+         }
+     }
+ 
++    public void recordIncomeFirst(DecisionJournal.Outcome out) {
++        if (out == null) return;
++        boolean fallback = out.incomeFirstFallbackReason != null && !out.incomeFirstFallbackReason.isEmpty();
++        if (!out.incomeFirstEmergency && !out.incomeFirstDefendPriority && !fallback) return;
++        incomeFirstTriggerDecisions++;
++        if (out.incomeFirstEmergency) incomeFirstEmergencyDecisions++;
++        else if (out.incomeFirstDefendPriority) incomeFirstDefendPriorityDecisions++;
++        else incomeFirstFallbackDecisions++;
++    }
++
+     public void recordError(String message) {
+         errors++;
+         lastError = message == null ? "unknown error" : message;
+diff -ru "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_ablation_tmp\\phase37-baseline-src\\src/rwcommander/PerformanceReport.java" "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/PerformanceReport.java"
+--- "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_ablation_tmp\\phase37-baseline-src\\src/rwcommander/PerformanceReport.java"	2026-12-30 15:00:42.817504000 +0800
++++ "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/PerformanceReport.java"	2026-12-30 15:09:05.433808100 +0800
+@@ -95,6 +95,14 @@
+                 .append(" incomeRate: ").append(String.format(Locale.ROOT, "%.2f", s.lastEconomyIncomeRate))
+                 .append(" burnRate: ").append(String.format(Locale.ROOT, "%.2f", s.lastEconomyBurnRate)).append("\n");
+         sb.append("last defer reason: ").append(s.lastEconomyDeferReason.isEmpty() ? "(none)" : s.lastEconomyDeferReason).append("\n");
++        if (rwcommander.engine.ScoringConfig.get().economyIncomeFirstEmergency
++                || s.incomeFirstTriggerDecisions > 0 || s.incomeFirstEmergencyDecisions > 0
++                || s.incomeFirstDefendPriorityDecisions > 0 || s.incomeFirstFallbackDecisions > 0) {
++            sb.append("income-first emergency triggers: ").append(s.incomeFirstTriggerDecisions).append("\n");
++            sb.append("income-first emergency accepted: ").append(s.incomeFirstEmergencyDecisions).append("\n");
++            sb.append("income-first defend priority: ").append(s.incomeFirstDefendPriorityDecisions).append("\n");
++            sb.append("income-first fallbacks: ").append(s.incomeFirstFallbackDecisions).append("\n");
++        }
+ 
+         sb.append("\n== HOLD reasons and local-order status ==").append("\n");
+         sb.append("Layer 2 HOLD reasons:").append("\n");
+diff -ru "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_ablation_tmp\\phase37-baseline-src\\src/rwcommander/engine/ScoringConfig.java" "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/engine/ScoringConfig.java"
+--- "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_ablation_tmp\\phase37-baseline-src\\src/rwcommander/engine/ScoringConfig.java"	2026-12-30 15:00:42.950484900 +0800
++++ "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\src/rwcommander/engine/ScoringConfig.java"	2026-12-30 15:05:56.954105700 +0800
+@@ -38,6 +38,7 @@
+     public static final double DEFAULT_ECONOMY_MIN_QUALITY = 0.20;
+     public static final double DEFAULT_ECONOMY_REFERENCE_COST = 500.0;
+     public static final double DEFAULT_ECONOMY_MIN_SCORING_FACTOR = 0.35;
++    public static final boolean DEFAULT_ECONOMY_INCOME_FIRST_EMERGENCY = false;
+ 
+     private static final Map<String, String> DEFAULT_FACTOR_CURVES = new LinkedHashMap<>();
+     private static volatile ScoringConfig INSTANCE;
+@@ -89,6 +90,7 @@
+     public double economyMinQuality = DEFAULT_ECONOMY_MIN_QUALITY;
+     public double economyReferenceCost = DEFAULT_ECONOMY_REFERENCE_COST;
+     public double economyMinScoringFactor = DEFAULT_ECONOMY_MIN_SCORING_FACTOR;
++    public boolean economyIncomeFirstEmergency = DEFAULT_ECONOMY_INCOME_FIRST_EMERGENCY;
+     public String source = "defaults";
+ 
+     public ScoringConfig() {
+@@ -114,6 +116,7 @@
+         c.economyMinQuality = this.economyMinQuality;
+         c.economyReferenceCost = this.economyReferenceCost;
+         c.economyMinScoringFactor = this.economyMinScoringFactor;
++        c.economyIncomeFirstEmergency = this.economyIncomeFirstEmergency;
+         c.source = this.source;
+         return c;
+     }
+@@ -222,6 +225,8 @@
+                     economyReferenceCost = Math.max(1.0, Double.parseDouble(value));
+                 } else if ("economy.minScoringFactor".equals(k)) {
+                     economyMinScoringFactor = clamp(Double.parseDouble(value), 0.0, 1.0);
++                } else if ("economy.incomeFirstEmergency".equals(k)) {
++                    economyIncomeFirstEmergency = parseBoolean(value, DEFAULT_ECONOMY_INCOME_FIRST_EMERGENCY);
+                 } else if (k.startsWith("curve.")) {
+                     String factor = k.substring("curve.".length()).trim();
+                     if (!factor.isEmpty()) {
+@@ -304,6 +309,7 @@
+                 + " economyMinQuality=" + fmt(economyMinQuality)
+                 + " economyReferenceCost=" + fmt(economyReferenceCost)
+                 + " economyMinScoringFactor=" + fmt(economyMinScoringFactor)
++                + (economyIncomeFirstEmergency ? " economyIncomeFirstEmergency=true" : "")
+                 + " curves=" + curves.size()
+                 + " overrides=" + overrides.size();
+     }
+@@ -325,6 +331,7 @@
+         sb.append(",\"minQuality\":").append(num(economyMinQuality));
+         sb.append(",\"defaultReferenceCost\":").append(num(economyReferenceCost));
+         sb.append(",\"minScoringFactor\":").append(num(economyMinScoringFactor));
++        sb.append(",\"incomeFirstEmergency\":").append(economyIncomeFirstEmergency);
+         sb.append("}");
+         sb.append(",\"curves\":{");
+         boolean first = true;
+diff -ru "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_ablation_tmp\\phase37-baseline-src\\assets/rwcommander-scoring.properties" "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\assets/rwcommander-scoring.properties"
+--- "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\dev-tests\\_ablation_tmp\\phase37-baseline-src\\assets/rwcommander-scoring.properties"	2026-12-30 15:00:43.212855000 +0800
++++ "C:\\Users\\Leandro Soneja\\Desktop\\RW_Commander_DecisionClassifier\\rw-commander-mod\\assets/rwcommander-scoring.properties"	2026-12-30 15:09:23.609556100 +0800
+@@ -18,3 +18,5 @@
+ economy.minQuality=0.20
+ economy.defaultReferenceCost=500
+ economy.minScoringFactor=0.35
++# Phase 3.7 income-first emergency override (disabled by default; separate candidate override enables it).
++economy.incomeFirstEmergency=false

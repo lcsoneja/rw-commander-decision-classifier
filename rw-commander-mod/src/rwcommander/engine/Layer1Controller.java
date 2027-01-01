@@ -104,11 +104,12 @@ public final class Layer1Controller {
                 OpponentModel.BASE_ALERT_RADIUS, 0, 0, 0, 0, false, null, null, "no threat summary") : threat;
         String teamDirective = normalizeTeamDirective(layer2Focus);
 
-        double[] utility = UtilityAI.individualUtilities(snap, prof, t, map, baseUnderAttack,
-                baseHpFraction, tick, stalematePressure);
+        UtilityAI.ScoreSet focusScores = UtilityAI.individualScoreSet(snap, prof, t, map, baseUnderAttack,
+                baseHpFraction, tick, stalematePressure, cfg.savingsGoalCost);
+        double[] utility = focusScores.scores;
         // Belief-state scouting trigger and economy projection nudge only the utility prior;
         // legality and the ONNX blend are unchanged.
-        boolean scoutTrigger = beliefState != null && beliefState.shouldScout(tick);
+        boolean scoutTrigger = FeatureFlags.beliefVisibility() && beliefState != null && beliefState.shouldScout(tick);
         if (scoutTrigger) {
             int si = TacticalFocus.indexOf(TacticalFocus.SEND_SCOUT);
             utility[si] = Math.max(0.0, Math.min(1.0, utility[si] + 0.08));
@@ -242,6 +243,10 @@ public final class Layer1Controller {
 
         TacticalFocus focus = new TacticalFocus(chosen, targetType, tx, ty, hasT,
                 chosenScore, confidence, mode, evidence, option, tick);
+        focus.factorBreakdown = UtilityAI.chosenBreakdown(focusScores, chosen);
+        focus.momentumMultiplier = beat.momentumMultiplier;
+        focus.momentumBonus = beat.momentumBonus;
+        focus.switchMargin = beat.switchMargin;
         lastFocus = focus;
         return new Layer1Decision(true, tick, focus, teamDirective, emergency, emergencyReason);
     }

@@ -1,0 +1,79 @@
+== 1. Hard feasibility gate ==
+  PASS HOLD is always allowed
+  PASS null option is vetoed
+  PASS target outside observed map bounds is vetoed
+  PASS non-finite target coordinate is vetoed
+  PASS insufficient visible contact is a hard veto
+  PASS local odds below attackPowerRatio is a hard veto
+  PASS attack-move without an observed target is vetoed
+  PASS attack-move without a selected unit is vetoed
+  PASS valid observable attack-move is allowed
+== 2. Named response curves and configuration ==
+  PASS all 8 named curves map any input to a finite [0,1] value deterministically
+  PASS power:2 maps 0.5 -> 0.25
+  PASS smoothstep maps 0 -> 0, 0.5 -> 0.5, 1 -> 1
+  PASS inverse_linear maps 0.25 -> 0.75
+  PASS threshold:0.8 switches at the configured threshold
+  PASS commander.properties keys override named curves/thresholds and momentum
+  PASS standalone scoring properties file is loaded and named curves are configurable
+== 3. Multiplicative combine, compensation, tie-breaking ==
+  PASS two-factor product and compensation match Dave Mark formula
+  PASS single consideration is unchanged by compensation
+  PASS a zero factor stays exactly zero (never resurrected by compensation)
+  PASS compensation is bounded in [0,1] and strictly compensates product
+  PASS exact ties break deterministically to the lexicographically smaller name
+  PASS higher finite score wins over tie-break
+== 4. Momentum modifier in HysteresisLock/DecisionDecoder ==
+  PASS incumbent receives multiplicative momentum x1.25
+  PASS momentum keeps a 0.60 incumbent over a 0.70 challenger (0.60*1.25=0.75)
+  PASS a challenger that beats the momentum-adjusted incumbent still switches
+  PASS default scoring replaces the fixed 0.20 switch gap with margin 0
+  PASS DecisionDecoder equal-score tie picks the lexicographically smaller name
+  PASS configured switch margin is applied after momentum
+== 5. Local observation fields and journal exposure ==
+  PASS builderCount counts live non-building builders
+  PASS visibleAirCount counts visible air enemies only
+  PASS visibleAntiAirCount counts visible air-capable attackers only
+  PASS localOwnPower and localEnemyPower use visible units and profile costs
+  PASS localPowerRatio is 0 when no enemy is visible (no blind confidence)
+  PASS no visible enemy means air/AA/ratio are zero
+  PASS journal exposes localObservation ratio, builder/air/AA counts and savings goal
+== 6. Per-anchor vision staleness (ticks) ==
+  PASS visible enemy refreshes the pool anchor and creates a cluster anchor
+  PASS base anchor is not refreshed when no enemy is near base
+  PASS anchor ages increase using tick timestamps only when nothing is visible
+  PASS visible enemy near base refreshes base only; distant pool/cluster keep aging
+== 7. Explicit savings-goal flag and utility behavior ==
+  PASS default overload equals explicit savingsGoalCost=0
+  PASS savings goal adds explicit expand.savingsGoal factor and raises Expand score
+  PASS savings goal flag is true below goal and false at/above goal
+  PASS savings goal adds economy.savingsGoal factor and raises Economic_Boom score
+== 8. Role-requirement selection from UnitStatTable/capabilities ==
+  PASS missing builder makes a builder-capable production candidate BUILDER
+  PASS visible air enemy with no own anti-air makes an anti-air candidate ANTI_AIR
+  PASS own anti-air unit satisfies the anti-air requirement
+  PASS ownAntiAirCount uses UnitStatTable canHitAir capability and satisfies the requirement
+  PASS no owned combat unit makes a combat candidate COMBAT
+  PASS satisfied requirements leave the candidate as ARMY
+== 9. One-line causal decision dump ==
+  PASS Layer 2 causal line names chosen option, authority, utility, feasibility and hypothesis
+  PASS Layer 1 causal line is produced with the L1 prefix
+  PASS causal lines are single-line
+== 10. Deterministic same-tick Top-K fallback candidates ==
+  PASS fallback candidates exclude tried, vetoed, infeasible and HOLD
+  PASS fallback candidates follow deterministic rule priority (DEFEND, RETREAT, PRODUCE)
+  PASS fallback candidate order is stable across repeated calls
+== 11. Explicit lane ownership shared by economy/production/combat/scout/control ==
+  PASS ECONOMY BUILD/EXPAND/REPAIR and PRODUCTION options route to their lanes
+  PASS COMBAT and SCOUT/control options route to their lanes
+  PASS accepted economy lease records ECONOMY as the unit owner
+  PASS expired lease releases ownership and allows another lane
+  PASS accepted combat lease is owned by COMBAT and blocks CONTROL sweeper ownership
+== 12. Runtime multi-currency balances and costs ==
+  PASS custom resource map keeps every currency and adds no phantom credits/energy
+  PASS scalar fallback is used only when no resource map exists
+  PASS action cost keeps credits, custom resource and additional energy separately
+  PASS affordability fails when any single currency is short (minerals)
+  PASS affordability passes only when all currency buckets suffice
+  PASS custom-currency-only cost is accepted against custom-only balances
+RESULT: passed=66 failed=0

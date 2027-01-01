@@ -48,12 +48,10 @@ public final class FocusModelLoader {
         }
     }
 
-    public static Loaded load(Api api, String externalDir, String launchDir) {
+    public static Loaded load(Api api, String launchDir) {
         try {
             File dir = null;
-            if (externalDir != null && !externalDir.trim().isEmpty()) {
-                dir = new File(externalDir.trim());
-            } else if (launchDir != null && !launchDir.isEmpty()) {
+            if (launchDir != null && !launchDir.isEmpty()) {
                 File candidate = new File(launchDir, "rw-commander-model");
                 if (candidate.isDirectory()) dir = candidate;
             }

@@ -1,0 +1,2189 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.lwjgl.system.Library$$Lambda/0x00000000930642e0 in an unnamed module (file:/C:/Users/Leandro%20Soneja/Desktop/RW_Commander_Playtest/RWX-windows-x64-1.2.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.lwjgl.system.MemoryBackendUnsafeLegacy (file:/C:/Users/Leandro%20Soneja/Desktop/RW_Commander_Playtest/RWX-windows-x64-1.2.1.jar)
+WARNING: Please consider reporting this to the maintainers of class org.lwjgl.system.MemoryBackendUnsafeLegacy
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+Setting breakpad minidump AppID = 647960
+SteamInternal_SetMinidumpSteamID:  Caching Steam ID:  76561199275449487 [API loaded no]
+RustedWarfare: Created new gameEngine of:com.corrodinggames.rts.game.GameLogic
+RustedWarfare: Version:RAW - v1.15
+RustedWarfare: ------- createIndex -------
+RustedWarfare: densityScaleRaw*densityScaleMultiplier: 1.0
+RustedWarfare: c:
+RustedWarfare: c:builtin_mods/
+RustedWarfare: c:builtin_mods/mega_builders/
+RustedWarfare: c:builtin_mods/mega_builders/mega_builder/
+RustedWarfare: c:builtin_mods_enabled/
+RustedWarfare: c:drawable/
+RustedWarfare: c:font/
+RustedWarfare: c:i18n/
+RustedWarfare: c:maps/
+RustedWarfare: c:maps/challenge/
+RustedWarfare: c:maps/menu_background/
+RustedWarfare: c:maps/normal/
+RustedWarfare: slickToAndroidCodes: Could not find keycode for: NUMLOCK, RWIN, CONVERT, STOP, AX, UNDERLINE, DELETE, NOCONVERT, APPS, DECIMAL, SCROLL, END, KANJI, NUMPADDECIMAL, LWIN, CIRCUMFLEX, UNLABELED, F14, F13, COLON, F15, CAPITAL, 
+RustedWarfare: gdxToAndroidCodes: Could not find keycode for: END, META_ALT_LEFT_ON, COLON, ANY_KEY, META_SHIFT_RIGHT_ON, 
+RustedWarfare: gdxToSlickCodes: Could not find keycode for: MEDIA_REWIND, MEDIA_PLAY_PAUSE, BUTTON_SELECT, CENTER, BUTTON_X, BUTTON_Z, BUTTON_Y, MEDIA_PREVIOUS, SWITCH_CHARSET, SEARCH, META_ALT_ON, CAMERA, SHIFT_LEFT, BUTTON_START, MUTE, CALL, PICTSYMBOLS, FOCUS, VOLUME_DOWN, ENVELOPE, BUTTON_L2, BUTTON_L1, META_SHIFT_ON, NUM, SOFT_RIGHT, NOTIFICATION, STAR, MENU, DPAD_CENTER, BUTTON_R2, BUTTON_R1, BUTTON_THUMBL, MEDIA_FAST_FORWARD, BUTTON_THUMBR, EXPLORER, BACKSPACE, ENDCALL, FORWARD_DEL, BUTTON_MODE, SYM, SOFT_LEFT, PLUS, MEDIA_NEXT, META_ALT_LEFT_ON, MEDIA_STOP, VOLUME_UP, POUND, META_SHIFT_LEFT_ON, DEL, ANY_KEY, BUTTON_C, SHIFT_RIGHT, BUTTON_B, BUTTON_A, HEADSETHOOK, META_SHIFT_RIGHT_ON, UNKNOWN, CLEAR, 
+RustedWarfare: getControllerCount:0
+RustedWarfare: c:maps/skirmish/
+RustedWarfare: c:maps/skirmish/[p2]Fire Bridge (2p) [by uber]_demo/
+RustedWarfare: c:maps/skirmish/[p3]King of the Middle (3p)_demo/
+RustedWarfare: densityScale(): 1.0
+RustedWarfare: c:maps/skirmish/[p4]Lava Maze (4p)_demo/
+RustedWarfare: c:maps/skirmish/[p4]Magma Island (4p)_demo/
+RustedWarfare: c:maps/skirmish/[p8]Crossing Large (8p)_moved/
+RustedWarfare: c:maps/skirmish/[p8]Two Sides Remake (8p)_moved/
+RustedWarfare: Locale: default targetLocale:en
+RustedWarfare: Locale: default targetLocale ISO3:eng
+RustedWarfare: c:maps/survival/
+RustedWarfare: c:maps/testing/
+RustedWarfare: c:music/
+RustedWarfare: c:music/attacked/
+RustedWarfare: c:music/buildup/
+RustedWarfare: c:music/starting/
+RustedWarfare: c:shaders/
+RustedWarfare: c:sounds/
+RustedWarfare: c:tilesets/
+RustedWarfare: c:tilesets/bitmaps/
+RustedWarfare: c:tilesets/ridges/
+RustedWarfare: c:tilesets/terrain/
+RustedWarfare: c:translations/
+RustedWarfare: c:units/
+RustedWarfare: c:units/aa_beam_gunship/
+RustedWarfare: c:units/amphibious_jet/
+RustedWarfare: c:units/bomber/
+RustedWarfare: c:units/bug_base/
+RustedWarfare: c:units/bug_base/bug_generator/
+RustedWarfare: c:units/bug_melee/
+RustedWarfare: c:units/classic_bugs/
+RustedWarfare: c:units/classic_bugs/bug_bee/
+RustedWarfare: c:units/classic_bugs/bug_extractor/
+RustedWarfare: Locale: No locale for Strings_en.properties checking locale without variant 
+RustedWarfare: c:units/classic_bugs/bug_fly/
+RustedWarfare: Locale: No locale for Strings_en.properties checking locale without variant or country
+RustedWarfare: c:units/classic_bugs/bug_generator/
+RustedWarfare: Locale: No locale for Strings_en.properties using base locale
+RustedWarfare: c:units/classic_bugs/bug_melee/
+RustedWarfare: c:units/classic_bugs/bug_nest/
+RustedWarfare: c:units/classic_bugs/bug_ranged/
+RustedWarfare: c:units/classic_bugs/bug_spore/
+RustedWarfare: c:units/classic_bugs/bug_turret/
+RustedWarfare: c:units/classic_bugs/bugs/
+RustedWarfare: c:units/classic_bugs/bugs_t2/
+RustedWarfare: c:units/combat_engineer/
+RustedWarfare: c:units/experimental_carrier/
+RustedWarfare: c:units/experimental_dropship/
+RustedWarfare: c:units/experimental_gunship/
+RustedWarfare: c:units/experimental_spider/
+RustedWarfare: c:units/experimental_tank/
+RustedWarfare: c:units/extractor/
+RustedWarfare: c:units/fabricator/
+RustedWarfare: c:units/fire_bee/
+RustedWarfare: c:units/heavy_aa_ship/
+RustedWarfare: c:units/heavy_battleship/
+RustedWarfare: c:units/heavy_interceptor/
+RustedWarfare: c:units/heavy_missile_ship/
+RustedWarfare: c:units/heavy_sub/
+RustedWarfare: c:units/helicopter/
+RustedWarfare: Locale.init took:18.474ms
+RustedWarfare: c:units/interceptor/
+RustedWarfare: c:units/laboratory/
+RustedWarfare: c:units/laser_tank/
+RustedWarfare: c:units/light_gunship/
+RustedWarfare: c:units/light_sub/
+RustedWarfare: c:units/mammoth_tank/
+RustedWarfare: c:units/mech_engineer/
+RustedWarfare: c:units/mech_factory/
+RustedWarfare: c:units/mechs_large/
+RustedWarfare: c:units/mechs_small/
+RustedWarfare: c:units/miscellaneous/
+RustedWarfare: c:units/missile_airship/
+RustedWarfare: c:units/missile_tank/
+RustedWarfare: c:units/missing_unit/
+RustedWarfare: c:units/modular_spider/
+RustedWarfare: c:units/nautilus/
+RustedWarfare: c:units/nautilus/robotCrab/
+RustedWarfare: c:units/nukes/
+RustedWarfare: c:units/outpost/
+RustedWarfare: c:units/plasma_tank/
+RustedWarfare: c:units/resource_deposits/
+RustedWarfare: c:units/scout/
+RustedWarfare: c:units/shared/
+RustedWarfare: c:units/spy_drone/
+RustedWarfare: c:units/tanks/
+RustedWarfare: c:units/test_tank/
+RustedWarfare: c:units/turrets/
+RustedWarfare: AudioEngine took:324.537ms
+RustedWarfare: Exception loading:music/starting/Cont-Edgen-6084.ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@345daff4
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@345daff4
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:75)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.skia.SkiaGameSession.ensureStarted(SkiaGameSession.kt:255)
+	at io.github.rwx.skia.SkiaGameSession.renderInto(SkiaGameSession.kt:94)
+	at io.github.rwx.skia.SkiaGameViewKt.SkiaGameView$lambda$14$0(SkiaGameView.kt:103)
+	at androidx.compose.ui.draw.DrawBackgroundModifier.draw(DrawModifier.kt:127)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.drawDirect-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:132)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.draw-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:119)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:523)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$0(NodeCoordinator.kt:546)
+	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:853)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$1(NodeCoordinator.kt:2595)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.recordLambda$lambda$0(GraphicsLayerOwnerLayer.skiko.kt:271)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record_mL_hObY$lambda$0(GraphicsLayer.nonAndroid.kt:292)
+	at androidx.compose.ui.graphics.layer.SkikoGraphicsLayer.record(SkikoGraphicsLayer.nonAndroid.kt:458)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record-mL-hObY(GraphicsLayer.nonAndroid.kt:289)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.updateDisplayList(GraphicsLayerOwnerLayer.skiko.kt:264)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.drawLayer(GraphicsLayerOwnerLayer.skiko.kt:246)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:507)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.RootNodeOwner$OwnedLayerManagerImpl.draw(RootNodeOwner.skiko.kt:977)
+	at androidx.compose.ui.node.RootNodeOwner.draw(RootNodeOwner.skiko.kt:316)
+	at androidx.compose.ui.scene.CanvasLayersComposeSceneImpl.doDraw(CanvasLayersComposeScene.skiko.kt:309)
+	at androidx.compose.ui.scene.BaseComposeScene.draw(BaseComposeScene.skiko.kt:187)
+	at androidx.compose.ui.scene.SingleComposeSceneRenderingScope.render(SingleComposeSceneRenderingScope.kt:77)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender$lambda$0$0(ComposeSceneMediator.desktop.kt:765)
+	at androidx.compose.ui.viewinterop.SwingInteropContainer.postponingExecutingScheduledUpdates(SwingInteropContainer.desktop.kt:297)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender(ComposeSceneMediator.desktop.kt:761)
+	at org.jetbrains.skiko.SkiaLayer.update$org_jetbrains_skiko_skiko(SkiaLayer.awt.kt:687)
+	at org.jetbrains.skiko.renderer.FrameProducer.update(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameProducer.update$default(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameDriver.onLayerComponentResized(FrameDriver.kt:104)
+	at org.jetbrains.skiko.SkiaLayer$1.reshape(SkiaLayer.awt.kt:133)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at org.jetbrains.skiko.SkiaLayer.doLayout(SkiaLayer.awt.kt:454)
+	at androidx.compose.ui.scene.skia.SurfaceSkiaLayerComponent$hierarchyRoot$1.doLayout(SurfaceSkiaLayerComponent.desktop.kt:96)
+	at java.desktop/java.awt.Container.validateTree(Container.java:1719)
+	at java.desktop/java.awt.Container.validate(Container.java:1654)
+	at org.jetbrains.skiko.SkiaLayer.reshape(SkiaLayer.awt.kt:449)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at java.desktop/java.awt.Component.resize(Component.java:2216)
+	at java.desktop/java.awt.Component.setSize(Component.java:2201)
+	at androidx.compose.ui.scene.ComposeContainer.setBounds(ComposeContainer.desktop.kt:402)
+	at androidx.compose.ui.awt.ComposePanel.setBounds(ComposePanel.desktop.kt:222)
+	at io.github.rwx.SwingAppHost.resizeContent(SwingAppHost.kt:204)
+	at io.github.rwx.SwingAppHost.access$resizeContent(SwingAppHost.kt:44)
+	at io.github.rwx.SwingAppHost$Companion.create(SwingAppHost.kt:314)
+	at io.github.rwx.DesktopMain.main$lambda$5(DesktopMain.kt:81)
+	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:323)
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:723)
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:702)
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 87 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\starting\Cont-Edgen-6084.ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 90 more
+Caused by: java.io.FileNotFoundException: assets\music\starting\Cont-Edgen-6084.ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 92 more
+RustedWarfare: Skipping track:Cont-Edgen-6084.ogg
+RustedWarfare: Exception loading:music/starting/battletanks1B.ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@a3eb196
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@a3eb196
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:75)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.skia.SkiaGameSession.ensureStarted(SkiaGameSession.kt:255)
+	at io.github.rwx.skia.SkiaGameSession.renderInto(SkiaGameSession.kt:94)
+	at io.github.rwx.skia.SkiaGameViewKt.SkiaGameView$lambda$14$0(SkiaGameView.kt:103)
+	at androidx.compose.ui.draw.DrawBackgroundModifier.draw(DrawModifier.kt:127)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.drawDirect-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:132)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.draw-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:119)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:523)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$0(NodeCoordinator.kt:546)
+	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:853)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$1(NodeCoordinator.kt:2595)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.recordLambda$lambda$0(GraphicsLayerOwnerLayer.skiko.kt:271)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record_mL_hObY$lambda$0(GraphicsLayer.nonAndroid.kt:292)
+	at androidx.compose.ui.graphics.layer.SkikoGraphicsLayer.record(SkikoGraphicsLayer.nonAndroid.kt:458)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record-mL-hObY(GraphicsLayer.nonAndroid.kt:289)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.updateDisplayList(GraphicsLayerOwnerLayer.skiko.kt:264)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.drawLayer(GraphicsLayerOwnerLayer.skiko.kt:246)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:507)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.RootNodeOwner$OwnedLayerManagerImpl.draw(RootNodeOwner.skiko.kt:977)
+	at androidx.compose.ui.node.RootNodeOwner.draw(RootNodeOwner.skiko.kt:316)
+	at androidx.compose.ui.scene.CanvasLayersComposeSceneImpl.doDraw(CanvasLayersComposeScene.skiko.kt:309)
+	at androidx.compose.ui.scene.BaseComposeScene.draw(BaseComposeScene.skiko.kt:187)
+	at androidx.compose.ui.scene.SingleComposeSceneRenderingScope.render(SingleComposeSceneRenderingScope.kt:77)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender$lambda$0$0(ComposeSceneMediator.desktop.kt:765)
+	at androidx.compose.ui.viewinterop.SwingInteropContainer.postponingExecutingScheduledUpdates(SwingInteropContainer.desktop.kt:297)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender(ComposeSceneMediator.desktop.kt:761)
+	at org.jetbrains.skiko.SkiaLayer.update$org_jetbrains_skiko_skiko(SkiaLayer.awt.kt:687)
+	at org.jetbrains.skiko.renderer.FrameProducer.update(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameProducer.update$default(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameDriver.onLayerComponentResized(FrameDriver.kt:104)
+	at org.jetbrains.skiko.SkiaLayer$1.reshape(SkiaLayer.awt.kt:133)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at org.jetbrains.skiko.SkiaLayer.doLayout(SkiaLayer.awt.kt:454)
+	at androidx.compose.ui.scene.skia.SurfaceSkiaLayerComponent$hierarchyRoot$1.doLayout(SurfaceSkiaLayerComponent.desktop.kt:96)
+	at java.desktop/java.awt.Container.validateTree(Container.java:1719)
+	at java.desktop/java.awt.Container.validate(Container.java:1654)
+	at org.jetbrains.skiko.SkiaLayer.reshape(SkiaLayer.awt.kt:449)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at java.desktop/java.awt.Component.resize(Component.java:2216)
+	at java.desktop/java.awt.Component.setSize(Component.java:2201)
+	at androidx.compose.ui.scene.ComposeContainer.setBounds(ComposeContainer.desktop.kt:402)
+	at androidx.compose.ui.awt.ComposePanel.setBounds(ComposePanel.desktop.kt:222)
+	at io.github.rwx.SwingAppHost.resizeContent(SwingAppHost.kt:204)
+	at io.github.rwx.SwingAppHost.access$resizeContent(SwingAppHost.kt:44)
+	at io.github.rwx.SwingAppHost$Companion.create(SwingAppHost.kt:314)
+	at io.github.rwx.DesktopMain.main$lambda$5(DesktopMain.kt:81)
+	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:323)
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:723)
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:702)
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 87 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\starting\battletanks1B.ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 90 more
+Caused by: java.io.FileNotFoundException: assets\music\starting\battletanks1B.ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 92 more
+RustedWarfare: Skipping track:battletanks1B.ogg
+RustedWarfare: Exception loading:music/starting/sile-Justin_R-6891.ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@792bf7a3
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@792bf7a3
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:75)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.skia.SkiaGameSession.ensureStarted(SkiaGameSession.kt:255)
+	at io.github.rwx.skia.SkiaGameSession.renderInto(SkiaGameSession.kt:94)
+	at io.github.rwx.skia.SkiaGameViewKt.SkiaGameView$lambda$14$0(SkiaGameView.kt:103)
+	at androidx.compose.ui.draw.DrawBackgroundModifier.draw(DrawModifier.kt:127)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.drawDirect-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:132)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.draw-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:119)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:523)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$0(NodeCoordinator.kt:546)
+	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:853)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$1(NodeCoordinator.kt:2595)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.recordLambda$lambda$0(GraphicsLayerOwnerLayer.skiko.kt:271)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record_mL_hObY$lambda$0(GraphicsLayer.nonAndroid.kt:292)
+	at androidx.compose.ui.graphics.layer.SkikoGraphicsLayer.record(SkikoGraphicsLayer.nonAndroid.kt:458)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record-mL-hObY(GraphicsLayer.nonAndroid.kt:289)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.updateDisplayList(GraphicsLayerOwnerLayer.skiko.kt:264)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.drawLayer(GraphicsLayerOwnerLayer.skiko.kt:246)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:507)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.RootNodeOwner$OwnedLayerManagerImpl.draw(RootNodeOwner.skiko.kt:977)
+	at androidx.compose.ui.node.RootNodeOwner.draw(RootNodeOwner.skiko.kt:316)
+	at androidx.compose.ui.scene.CanvasLayersComposeSceneImpl.doDraw(CanvasLayersComposeScene.skiko.kt:309)
+	at androidx.compose.ui.scene.BaseComposeScene.draw(BaseComposeScene.skiko.kt:187)
+	at androidx.compose.ui.scene.SingleComposeSceneRenderingScope.render(SingleComposeSceneRenderingScope.kt:77)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender$lambda$0$0(ComposeSceneMediator.desktop.kt:765)
+	at androidx.compose.ui.viewinterop.SwingInteropContainer.postponingExecutingScheduledUpdates(SwingInteropContainer.desktop.kt:297)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender(ComposeSceneMediator.desktop.kt:761)
+	at org.jetbrains.skiko.SkiaLayer.update$org_jetbrains_skiko_skiko(SkiaLayer.awt.kt:687)
+	at org.jetbrains.skiko.renderer.FrameProducer.update(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameProducer.update$default(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameDriver.onLayerComponentResized(FrameDriver.kt:104)
+	at org.jetbrains.skiko.SkiaLayer$1.reshape(SkiaLayer.awt.kt:133)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at org.jetbrains.skiko.SkiaLayer.doLayout(SkiaLayer.awt.kt:454)
+	at androidx.compose.ui.scene.skia.SurfaceSkiaLayerComponent$hierarchyRoot$1.doLayout(SurfaceSkiaLayerComponent.desktop.kt:96)
+	at java.desktop/java.awt.Container.validateTree(Container.java:1719)
+	at java.desktop/java.awt.Container.validate(Container.java:1654)
+	at org.jetbrains.skiko.SkiaLayer.reshape(SkiaLayer.awt.kt:449)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at java.desktop/java.awt.Component.resize(Component.java:2216)
+	at java.desktop/java.awt.Component.setSize(Component.java:2201)
+	at androidx.compose.ui.scene.ComposeContainer.setBounds(ComposeContainer.desktop.kt:402)
+	at androidx.compose.ui.awt.ComposePanel.setBounds(ComposePanel.desktop.kt:222)
+	at io.github.rwx.SwingAppHost.resizeContent(SwingAppHost.kt:204)
+	at io.github.rwx.SwingAppHost.access$resizeContent(SwingAppHost.kt:44)
+	at io.github.rwx.SwingAppHost$Companion.create(SwingAppHost.kt:314)
+	at io.github.rwx.DesktopMain.main$lambda$5(DesktopMain.kt:81)
+	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:323)
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:723)
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:702)
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 87 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\starting\sile-Justin_R-6891.ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 90 more
+Caused by: java.io.FileNotFoundException: assets\music\starting\sile-Justin_R-6891.ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 92 more
+RustedWarfare: alert:Unknown error loading music track:music/starting/sile-Justin_R-6891.ogg. Music track skipped.
+RustedWarfare: Skipping track:sile-Justin_R-6891.ogg
+RustedWarfare: Exception loading:music/buildup/Acti-Rudy_Ves-8657.ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@30f3121c
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@30f3121c
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:76)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.skia.SkiaGameSession.ensureStarted(SkiaGameSession.kt:255)
+	at io.github.rwx.skia.SkiaGameSession.renderInto(SkiaGameSession.kt:94)
+	at io.github.rwx.skia.SkiaGameViewKt.SkiaGameView$lambda$14$0(SkiaGameView.kt:103)
+	at androidx.compose.ui.draw.DrawBackgroundModifier.draw(DrawModifier.kt:127)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.drawDirect-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:132)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.draw-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:119)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:523)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$0(NodeCoordinator.kt:546)
+	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:853)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$1(NodeCoordinator.kt:2595)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.recordLambda$lambda$0(GraphicsLayerOwnerLayer.skiko.kt:271)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record_mL_hObY$lambda$0(GraphicsLayer.nonAndroid.kt:292)
+	at androidx.compose.ui.graphics.layer.SkikoGraphicsLayer.record(SkikoGraphicsLayer.nonAndroid.kt:458)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record-mL-hObY(GraphicsLayer.nonAndroid.kt:289)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.updateDisplayList(GraphicsLayerOwnerLayer.skiko.kt:264)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.drawLayer(GraphicsLayerOwnerLayer.skiko.kt:246)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:507)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.RootNodeOwner$OwnedLayerManagerImpl.draw(RootNodeOwner.skiko.kt:977)
+	at androidx.compose.ui.node.RootNodeOwner.draw(RootNodeOwner.skiko.kt:316)
+	at androidx.compose.ui.scene.CanvasLayersComposeSceneImpl.doDraw(CanvasLayersComposeScene.skiko.kt:309)
+	at androidx.compose.ui.scene.BaseComposeScene.draw(BaseComposeScene.skiko.kt:187)
+	at androidx.compose.ui.scene.SingleComposeSceneRenderingScope.render(SingleComposeSceneRenderingScope.kt:77)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender$lambda$0$0(ComposeSceneMediator.desktop.kt:765)
+	at androidx.compose.ui.viewinterop.SwingInteropContainer.postponingExecutingScheduledUpdates(SwingInteropContainer.desktop.kt:297)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender(ComposeSceneMediator.desktop.kt:761)
+	at org.jetbrains.skiko.SkiaLayer.update$org_jetbrains_skiko_skiko(SkiaLayer.awt.kt:687)
+	at org.jetbrains.skiko.renderer.FrameProducer.update(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameProducer.update$default(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameDriver.onLayerComponentResized(FrameDriver.kt:104)
+	at org.jetbrains.skiko.SkiaLayer$1.reshape(SkiaLayer.awt.kt:133)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at org.jetbrains.skiko.SkiaLayer.doLayout(SkiaLayer.awt.kt:454)
+	at androidx.compose.ui.scene.skia.SurfaceSkiaLayerComponent$hierarchyRoot$1.doLayout(SurfaceSkiaLayerComponent.desktop.kt:96)
+	at java.desktop/java.awt.Container.validateTree(Container.java:1719)
+	at java.desktop/java.awt.Container.validate(Container.java:1654)
+	at org.jetbrains.skiko.SkiaLayer.reshape(SkiaLayer.awt.kt:449)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at java.desktop/java.awt.Component.resize(Component.java:2216)
+	at java.desktop/java.awt.Component.setSize(Component.java:2201)
+	at androidx.compose.ui.scene.ComposeContainer.setBounds(ComposeContainer.desktop.kt:402)
+	at androidx.compose.ui.awt.ComposePanel.setBounds(ComposePanel.desktop.kt:222)
+	at io.github.rwx.SwingAppHost.resizeContent(SwingAppHost.kt:204)
+	at io.github.rwx.SwingAppHost.access$resizeContent(SwingAppHost.kt:44)
+	at io.github.rwx.SwingAppHost$Companion.create(SwingAppHost.kt:314)
+	at io.github.rwx.DesktopMain.main$lambda$5(DesktopMain.kt:81)
+	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:323)
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:723)
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:702)
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 87 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\buildup\Acti-Rudy_Ves-8657.ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 90 more
+Caused by: java.io.FileNotFoundException: assets\music\buildup\Acti-Rudy_Ves-8657.ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 92 more
+RustedWarfare: alert:Unknown error loading music track:music/buildup/Acti-Rudy_Ves-8657.ogg. Music track skipped.
+RustedWarfare: Skipping track:Acti-Rudy_Ves-8657.ogg
+RustedWarfare: Exception loading:music/buildup/Ove - Earth Is All We Have.ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@4c49d5a
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@4c49d5a
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:76)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.skia.SkiaGameSession.ensureStarted(SkiaGameSession.kt:255)
+	at io.github.rwx.skia.SkiaGameSession.renderInto(SkiaGameSession.kt:94)
+	at io.github.rwx.skia.SkiaGameViewKt.SkiaGameView$lambda$14$0(SkiaGameView.kt:103)
+	at androidx.compose.ui.draw.DrawBackgroundModifier.draw(DrawModifier.kt:127)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.drawDirect-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:132)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.draw-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:119)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:523)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$0(NodeCoordinator.kt:546)
+	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:853)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$1(NodeCoordinator.kt:2595)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.recordLambda$lambda$0(GraphicsLayerOwnerLayer.skiko.kt:271)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record_mL_hObY$lambda$0(GraphicsLayer.nonAndroid.kt:292)
+	at androidx.compose.ui.graphics.layer.SkikoGraphicsLayer.record(SkikoGraphicsLayer.nonAndroid.kt:458)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record-mL-hObY(GraphicsLayer.nonAndroid.kt:289)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.updateDisplayList(GraphicsLayerOwnerLayer.skiko.kt:264)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.drawLayer(GraphicsLayerOwnerLayer.skiko.kt:246)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:507)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.RootNodeOwner$OwnedLayerManagerImpl.draw(RootNodeOwner.skiko.kt:977)
+	at androidx.compose.ui.node.RootNodeOwner.draw(RootNodeOwner.skiko.kt:316)
+	at androidx.compose.ui.scene.CanvasLayersComposeSceneImpl.doDraw(CanvasLayersComposeScene.skiko.kt:309)
+	at androidx.compose.ui.scene.BaseComposeScene.draw(BaseComposeScene.skiko.kt:187)
+	at androidx.compose.ui.scene.SingleComposeSceneRenderingScope.render(SingleComposeSceneRenderingScope.kt:77)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender$lambda$0$0(ComposeSceneMediator.desktop.kt:765)
+	at androidx.compose.ui.viewinterop.SwingInteropContainer.postponingExecutingScheduledUpdates(SwingInteropContainer.desktop.kt:297)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender(ComposeSceneMediator.desktop.kt:761)
+	at org.jetbrains.skiko.SkiaLayer.update$org_jetbrains_skiko_skiko(SkiaLayer.awt.kt:687)
+	at org.jetbrains.skiko.renderer.FrameProducer.update(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameProducer.update$default(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameDriver.onLayerComponentResized(FrameDriver.kt:104)
+	at org.jetbrains.skiko.SkiaLayer$1.reshape(SkiaLayer.awt.kt:133)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at org.jetbrains.skiko.SkiaLayer.doLayout(SkiaLayer.awt.kt:454)
+	at androidx.compose.ui.scene.skia.SurfaceSkiaLayerComponent$hierarchyRoot$1.doLayout(SurfaceSkiaLayerComponent.desktop.kt:96)
+	at java.desktop/java.awt.Container.validateTree(Container.java:1719)
+	at java.desktop/java.awt.Container.validate(Container.java:1654)
+	at org.jetbrains.skiko.SkiaLayer.reshape(SkiaLayer.awt.kt:449)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at java.desktop/java.awt.Component.resize(Component.java:2216)
+	at java.desktop/java.awt.Component.setSize(Component.java:2201)
+	at androidx.compose.ui.scene.ComposeContainer.setBounds(ComposeContainer.desktop.kt:402)
+	at androidx.compose.ui.awt.ComposePanel.setBounds(ComposePanel.desktop.kt:222)
+	at io.github.rwx.SwingAppHost.resizeContent(SwingAppHost.kt:204)
+	at io.github.rwx.SwingAppHost.access$resizeContent(SwingAppHost.kt:44)
+	at io.github.rwx.SwingAppHost$Companion.create(SwingAppHost.kt:314)
+	at io.github.rwx.DesktopMain.main$lambda$5(DesktopMain.kt:81)
+	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:323)
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:723)
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:702)
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 87 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\buildup\Ove - Earth Is All We Have.ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 90 more
+Caused by: java.io.FileNotFoundException: assets\music\buildup\Ove - Earth Is All We Have.ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 92 more
+RustedWarfare: Skipping track:Ove - Earth Is All We Have.ogg
+RustedWarfare: Exception loading:music/buildup/[noloop]Ove Melaa - Theme Crystalized.ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@2cddfcb8
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@2cddfcb8
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:76)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.skia.SkiaGameSession.ensureStarted(SkiaGameSession.kt:255)
+	at io.github.rwx.skia.SkiaGameSession.renderInto(SkiaGameSession.kt:94)
+	at io.github.rwx.skia.SkiaGameViewKt.SkiaGameView$lambda$14$0(SkiaGameView.kt:103)
+	at androidx.compose.ui.draw.DrawBackgroundModifier.draw(DrawModifier.kt:127)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.drawDirect-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:132)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.draw-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:119)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:523)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$0(NodeCoordinator.kt:546)
+	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:853)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$1(NodeCoordinator.kt:2595)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.recordLambda$lambda$0(GraphicsLayerOwnerLayer.skiko.kt:271)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record_mL_hObY$lambda$0(GraphicsLayer.nonAndroid.kt:292)
+	at androidx.compose.ui.graphics.layer.SkikoGraphicsLayer.record(SkikoGraphicsLayer.nonAndroid.kt:458)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record-mL-hObY(GraphicsLayer.nonAndroid.kt:289)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.updateDisplayList(GraphicsLayerOwnerLayer.skiko.kt:264)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.drawLayer(GraphicsLayerOwnerLayer.skiko.kt:246)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:507)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.RootNodeOwner$OwnedLayerManagerImpl.draw(RootNodeOwner.skiko.kt:977)
+	at androidx.compose.ui.node.RootNodeOwner.draw(RootNodeOwner.skiko.kt:316)
+	at androidx.compose.ui.scene.CanvasLayersComposeSceneImpl.doDraw(CanvasLayersComposeScene.skiko.kt:309)
+	at androidx.compose.ui.scene.BaseComposeScene.draw(BaseComposeScene.skiko.kt:187)
+	at androidx.compose.ui.scene.SingleComposeSceneRenderingScope.render(SingleComposeSceneRenderingScope.kt:77)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender$lambda$0$0(ComposeSceneMediator.desktop.kt:765)
+	at androidx.compose.ui.viewinterop.SwingInteropContainer.postponingExecutingScheduledUpdates(SwingInteropContainer.desktop.kt:297)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender(ComposeSceneMediator.desktop.kt:761)
+	at org.jetbrains.skiko.SkiaLayer.update$org_jetbrains_skiko_skiko(SkiaLayer.awt.kt:687)
+	at org.jetbrains.skiko.renderer.FrameProducer.update(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameProducer.update$default(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameDriver.onLayerComponentResized(FrameDriver.kt:104)
+	at org.jetbrains.skiko.SkiaLayer$1.reshape(SkiaLayer.awt.kt:133)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at org.jetbrains.skiko.SkiaLayer.doLayout(SkiaLayer.awt.kt:454)
+	at androidx.compose.ui.scene.skia.SurfaceSkiaLayerComponent$hierarchyRoot$1.doLayout(SurfaceSkiaLayerComponent.desktop.kt:96)
+	at java.desktop/java.awt.Container.validateTree(Container.java:1719)
+	at java.desktop/java.awt.Container.validate(Container.java:1654)
+	at org.jetbrains.skiko.SkiaLayer.reshape(SkiaLayer.awt.kt:449)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at java.desktop/java.awt.Component.resize(Component.java:2216)
+	at java.desktop/java.awt.Component.setSize(Component.java:2201)
+	at androidx.compose.ui.scene.ComposeContainer.setBounds(ComposeContainer.desktop.kt:402)
+	at androidx.compose.ui.awt.ComposePanel.setBounds(ComposePanel.desktop.kt:222)
+	at io.github.rwx.SwingAppHost.resizeContent(SwingAppHost.kt:204)
+	at io.github.rwx.SwingAppHost.access$resizeContent(SwingAppHost.kt:44)
+	at io.github.rwx.SwingAppHost$Companion.create(SwingAppHost.kt:314)
+	at io.github.rwx.DesktopMain.main$lambda$5(DesktopMain.kt:81)
+	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:323)
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:723)
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:702)
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 87 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\buildup\[noloop]Ove Melaa - Theme Crystalized.ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 90 more
+Caused by: java.io.FileNotFoundException: assets\music\buildup\[noloop]Ove Melaa - Theme Crystalized.ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 92 more
+RustedWarfare: Skipping track:[noloop]Ove Melaa - Theme Crystalized.ogg
+RustedWarfare: Exception loading:music/buildup/[noloop]The Planets - Mars (Part A).ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@7b7330e7
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@7b7330e7
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:76)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.skia.SkiaGameSession.ensureStarted(SkiaGameSession.kt:255)
+	at io.github.rwx.skia.SkiaGameSession.renderInto(SkiaGameSession.kt:94)
+	at io.github.rwx.skia.SkiaGameViewKt.SkiaGameView$lambda$14$0(SkiaGameView.kt:103)
+	at androidx.compose.ui.draw.DrawBackgroundModifier.draw(DrawModifier.kt:127)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.drawDirect-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:132)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.draw-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:119)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:523)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$0(NodeCoordinator.kt:546)
+	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:853)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$1(NodeCoordinator.kt:2595)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.recordLambda$lambda$0(GraphicsLayerOwnerLayer.skiko.kt:271)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record_mL_hObY$lambda$0(GraphicsLayer.nonAndroid.kt:292)
+	at androidx.compose.ui.graphics.layer.SkikoGraphicsLayer.record(SkikoGraphicsLayer.nonAndroid.kt:458)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record-mL-hObY(GraphicsLayer.nonAndroid.kt:289)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.updateDisplayList(GraphicsLayerOwnerLayer.skiko.kt:264)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.drawLayer(GraphicsLayerOwnerLayer.skiko.kt:246)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:507)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.RootNodeOwner$OwnedLayerManagerImpl.draw(RootNodeOwner.skiko.kt:977)
+	at androidx.compose.ui.node.RootNodeOwner.draw(RootNodeOwner.skiko.kt:316)
+	at androidx.compose.ui.scene.CanvasLayersComposeSceneImpl.doDraw(CanvasLayersComposeScene.skiko.kt:309)
+	at androidx.compose.ui.scene.BaseComposeScene.draw(BaseComposeScene.skiko.kt:187)
+	at androidx.compose.ui.scene.SingleComposeSceneRenderingScope.render(SingleComposeSceneRenderingScope.kt:77)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender$lambda$0$0(ComposeSceneMediator.desktop.kt:765)
+	at androidx.compose.ui.viewinterop.SwingInteropContainer.postponingExecutingScheduledUpdates(SwingInteropContainer.desktop.kt:297)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender(ComposeSceneMediator.desktop.kt:761)
+	at org.jetbrains.skiko.SkiaLayer.update$org_jetbrains_skiko_skiko(SkiaLayer.awt.kt:687)
+	at org.jetbrains.skiko.renderer.FrameProducer.update(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameProducer.update$default(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameDriver.onLayerComponentResized(FrameDriver.kt:104)
+	at org.jetbrains.skiko.SkiaLayer$1.reshape(SkiaLayer.awt.kt:133)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at org.jetbrains.skiko.SkiaLayer.doLayout(SkiaLayer.awt.kt:454)
+	at androidx.compose.ui.scene.skia.SurfaceSkiaLayerComponent$hierarchyRoot$1.doLayout(SurfaceSkiaLayerComponent.desktop.kt:96)
+	at java.desktop/java.awt.Container.validateTree(Container.java:1719)
+	at java.desktop/java.awt.Container.validate(Container.java:1654)
+	at org.jetbrains.skiko.SkiaLayer.reshape(SkiaLayer.awt.kt:449)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at java.desktop/java.awt.Component.resize(Component.java:2216)
+	at java.desktop/java.awt.Component.setSize(Component.java:2201)
+	at androidx.compose.ui.scene.ComposeContainer.setBounds(ComposeContainer.desktop.kt:402)
+	at androidx.compose.ui.awt.ComposePanel.setBounds(ComposePanel.desktop.kt:222)
+	at io.github.rwx.SwingAppHost.resizeContent(SwingAppHost.kt:204)
+	at io.github.rwx.SwingAppHost.access$resizeContent(SwingAppHost.kt:44)
+	at io.github.rwx.SwingAppHost$Companion.create(SwingAppHost.kt:314)
+	at io.github.rwx.DesktopMain.main$lambda$5(DesktopMain.kt:81)
+	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:323)
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:723)
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:702)
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 87 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\buildup\[noloop]The Planets - Mars (Part A).ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 90 more
+Caused by: java.io.FileNotFoundException: assets\music\buildup\[noloop]The Planets - Mars (Part A).ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 92 more
+RustedWarfare: Skipping track:[noloop]The Planets - Mars (Part A).ogg
+RustedWarfare: Exception loading:music/buildup/[noloop]The Planets - Mars (Part B).ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@7174c5f7
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@7174c5f7
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:76)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.skia.SkiaGameSession.ensureStarted(SkiaGameSession.kt:255)
+	at io.github.rwx.skia.SkiaGameSession.renderInto(SkiaGameSession.kt:94)
+	at io.github.rwx.skia.SkiaGameViewKt.SkiaGameView$lambda$14$0(SkiaGameView.kt:103)
+	at androidx.compose.ui.draw.DrawBackgroundModifier.draw(DrawModifier.kt:127)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.drawDirect-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:132)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.draw-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:119)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:523)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$0(NodeCoordinator.kt:546)
+	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:853)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$1(NodeCoordinator.kt:2595)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.recordLambda$lambda$0(GraphicsLayerOwnerLayer.skiko.kt:271)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record_mL_hObY$lambda$0(GraphicsLayer.nonAndroid.kt:292)
+	at androidx.compose.ui.graphics.layer.SkikoGraphicsLayer.record(SkikoGraphicsLayer.nonAndroid.kt:458)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record-mL-hObY(GraphicsLayer.nonAndroid.kt:289)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.updateDisplayList(GraphicsLayerOwnerLayer.skiko.kt:264)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.drawLayer(GraphicsLayerOwnerLayer.skiko.kt:246)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:507)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.RootNodeOwner$OwnedLayerManagerImpl.draw(RootNodeOwner.skiko.kt:977)
+	at androidx.compose.ui.node.RootNodeOwner.draw(RootNodeOwner.skiko.kt:316)
+	at androidx.compose.ui.scene.CanvasLayersComposeSceneImpl.doDraw(CanvasLayersComposeScene.skiko.kt:309)
+	at androidx.compose.ui.scene.BaseComposeScene.draw(BaseComposeScene.skiko.kt:187)
+	at androidx.compose.ui.scene.SingleComposeSceneRenderingScope.render(SingleComposeSceneRenderingScope.kt:77)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender$lambda$0$0(ComposeSceneMediator.desktop.kt:765)
+	at androidx.compose.ui.viewinterop.SwingInteropContainer.postponingExecutingScheduledUpdates(SwingInteropContainer.desktop.kt:297)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender(ComposeSceneMediator.desktop.kt:761)
+	at org.jetbrains.skiko.SkiaLayer.update$org_jetbrains_skiko_skiko(SkiaLayer.awt.kt:687)
+	at org.jetbrains.skiko.renderer.FrameProducer.update(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameProducer.update$default(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameDriver.onLayerComponentResized(FrameDriver.kt:104)
+	at org.jetbrains.skiko.SkiaLayer$1.reshape(SkiaLayer.awt.kt:133)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at org.jetbrains.skiko.SkiaLayer.doLayout(SkiaLayer.awt.kt:454)
+	at androidx.compose.ui.scene.skia.SurfaceSkiaLayerComponent$hierarchyRoot$1.doLayout(SurfaceSkiaLayerComponent.desktop.kt:96)
+	at java.desktop/java.awt.Container.validateTree(Container.java:1719)
+	at java.desktop/java.awt.Container.validate(Container.java:1654)
+	at org.jetbrains.skiko.SkiaLayer.reshape(SkiaLayer.awt.kt:449)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at java.desktop/java.awt.Component.resize(Component.java:2216)
+	at java.desktop/java.awt.Component.setSize(Component.java:2201)
+	at androidx.compose.ui.scene.ComposeContainer.setBounds(ComposeContainer.desktop.kt:402)
+	at androidx.compose.ui.awt.ComposePanel.setBounds(ComposePanel.desktop.kt:222)
+	at io.github.rwx.SwingAppHost.resizeContent(SwingAppHost.kt:204)
+	at io.github.rwx.SwingAppHost.access$resizeContent(SwingAppHost.kt:44)
+	at io.github.rwx.SwingAppHost$Companion.create(SwingAppHost.kt:314)
+	at io.github.rwx.DesktopMain.main$lambda$5(DesktopMain.kt:81)
+	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:323)
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:723)
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:702)
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 87 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\buildup\[noloop]The Planets - Mars (Part B).ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 90 more
+Caused by: java.io.FileNotFoundException: assets\music\buildup\[noloop]The Planets - Mars (Part B).ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 92 more
+RustedWarfare: Skipping track:[noloop]The Planets - Mars (Part B).ogg
+RustedWarfare: Exception loading:music/attacked/Adama-Bobthede-11966.ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@21dbe816
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@21dbe816
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:77)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.skia.SkiaGameSession.ensureStarted(SkiaGameSession.kt:255)
+	at io.github.rwx.skia.SkiaGameSession.renderInto(SkiaGameSession.kt:94)
+	at io.github.rwx.skia.SkiaGameViewKt.SkiaGameView$lambda$14$0(SkiaGameView.kt:103)
+	at androidx.compose.ui.draw.DrawBackgroundModifier.draw(DrawModifier.kt:127)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.drawDirect-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:132)
+	at androidx.compose.ui.node.LayoutNodeDrawScope.draw-eZhPAX0$org_jetbrains_compose_ui_ui(LayoutNodeDrawScope.kt:119)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:523)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$0(NodeCoordinator.kt:546)
+	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:853)
+	at androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$1(NodeCoordinator.kt:2595)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.recordLambda$lambda$0(GraphicsLayerOwnerLayer.skiko.kt:271)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record_mL_hObY$lambda$0(GraphicsLayer.nonAndroid.kt:292)
+	at androidx.compose.ui.graphics.layer.SkikoGraphicsLayer.record(SkikoGraphicsLayer.nonAndroid.kt:458)
+	at androidx.compose.ui.graphics.layer.GraphicsLayer.record-mL-hObY(GraphicsLayer.nonAndroid.kt:289)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.updateDisplayList(GraphicsLayerOwnerLayer.skiko.kt:264)
+	at androidx.compose.ui.node.GraphicsLayerOwnerLayer.drawLayer(GraphicsLayerOwnerLayer.skiko.kt:246)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:507)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.InnerNodeCoordinator.performDraw(InnerNodeCoordinator.kt:179)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw(LayoutModifierNodeCoordinator.kt:275)
+	at androidx.compose.ui.node.NodeCoordinator.drawContainedDrawModifiers(NodeCoordinator.kt:520)
+	at androidx.compose.ui.node.NodeCoordinator.draw(NodeCoordinator.kt:512)
+	at androidx.compose.ui.node.LayoutNode.draw$org_jetbrains_compose_ui_ui(LayoutNode.kt:1040)
+	at androidx.compose.ui.node.RootNodeOwner$OwnedLayerManagerImpl.draw(RootNodeOwner.skiko.kt:977)
+	at androidx.compose.ui.node.RootNodeOwner.draw(RootNodeOwner.skiko.kt:316)
+	at androidx.compose.ui.scene.CanvasLayersComposeSceneImpl.doDraw(CanvasLayersComposeScene.skiko.kt:309)
+	at androidx.compose.ui.scene.BaseComposeScene.draw(BaseComposeScene.skiko.kt:187)
+	at androidx.compose.ui.scene.SingleComposeSceneRenderingScope.render(SingleComposeSceneRenderingScope.kt:77)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender$lambda$0$0(ComposeSceneMediator.desktop.kt:765)
+	at androidx.compose.ui.viewinterop.SwingInteropContainer.postponingExecutingScheduledUpdates(SwingInteropContainer.desktop.kt:297)
+	at androidx.compose.ui.scene.ComposeSceneMediator.onRender(ComposeSceneMediator.desktop.kt:761)
+	at org.jetbrains.skiko.SkiaLayer.update$org_jetbrains_skiko_skiko(SkiaLayer.awt.kt:687)
+	at org.jetbrains.skiko.renderer.FrameProducer.update(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameProducer.update$default(FrameProducer.kt:25)
+	at org.jetbrains.skiko.renderer.FrameDriver.onLayerComponentResized(FrameDriver.kt:104)
+	at org.jetbrains.skiko.SkiaLayer$1.reshape(SkiaLayer.awt.kt:133)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at org.jetbrains.skiko.SkiaLayer.doLayout(SkiaLayer.awt.kt:454)
+	at androidx.compose.ui.scene.skia.SurfaceSkiaLayerComponent$hierarchyRoot$1.doLayout(SurfaceSkiaLayerComponent.desktop.kt:96)
+	at java.desktop/java.awt.Container.validateTree(Container.java:1719)
+	at java.desktop/java.awt.Container.validate(Container.java:1654)
+	at org.jetbrains.skiko.SkiaLayer.reshape(SkiaLayer.awt.kt:449)
+	at java.desktop/java.awt.Component.setBounds(Component.java:2301)
+	at java.desktop/java.awt.Component.resize(Component.java:2216)
+	at java.desktop/java.awt.Component.setSize(Component.java:2201)
+	at androidx.compose.ui.scene.ComposeContainer.setBounds(ComposeContainer.desktop.kt:402)
+	at androidx.compose.ui.awt.ComposePanel.setBounds(ComposePanel.desktop.kt:222)
+	at io.github.rwx.SwingAppHost.resizeContent(SwingAppHost.kt:204)
+	at io.github.rwx.SwingAppHost.access$resizeContent(SwingAppHost.kt:44)
+	at io.github.rwx.SwingAppHost$Companion.create(SwingAppHost.kt:314)
+	at io.github.rwx.DesktopMain.main$lambda$5(DesktopMain.kt:81)
+	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:323)
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:723)
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:702)
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 87 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\attacked\Adama-Bobthede-11966.ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 90 more
+Caused by: java.io.FileNotFoundException: assets\music\attacked\Adama-Bobthede-11966.ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 92 more
+RustedWarfare: Skipping track:Adama-Bobthede-11966.ogg
+RustedWarfare: init(): using Graphics instance
+RustedWarfare: We have an initial screen size, can do early setup of image buffers
+RustedWarfare: Density size changed now: 1.0, refreshing fonts
+RustedWarfare: map:setupLayerBuffers for size:1674
+RustedWarfare: layerBufferSize:340
+RustedWarfare: layerBuffer:7x7 = 49
+RustedWarfare: ----- layerBuffers create in:2.1338 ms
+RustedWarfare: Creating minimap image buffers..
+RustedWarfare: PathEngine:We have 16 cores, creating extra solvers
+RustedWarfare: smallTextPaint size: 12.0
+RustedWarfare: disabledSteam - loadWorkshopMods
+RustedWarfare: loading mod custom units at:/SD/mods/units
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/1284801238/mod-info.txt
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/1314921003/mod-info.txt
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/1474414933/mod-info.txt
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/1521492146/mod-info.txt
+RustedWarfare: Loading music for: AVP 1.4.1
+RustedWarfare: Found music track: ALIMUS1_00000-01.ogg
+RustedWarfare: Music system crashed
+RustedWarfare: java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+RustedWarfare: Found music track: ALIMUS1_00000-02.ogg
+RustedWarfare: cause:null
+RustedWarfare: Found music track: ALIMUS1_00000-03.ogg
+java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at com.corrodinggames.rts.gameFramework.MusicManager.getRandomMusicPath(MusicManager.java:250)
+	at com.corrodinggames.rts.gameFramework.MusicManager.updateMusicInner(MusicManager.java:460)
+	at com.corrodinggames.rts.gameFramework.MusicManager.updateMusic(MusicManager.java:338)
+	at com.corrodinggames.rts.gameFramework.MusicUpdateThread.run(MusicUpdateThread.java:30)
+RustedWarfare: Found music track: ALIMUS1_00000-04.ogg
+RustedWarfare: Stopping music
+RustedWarfare: Found music track: ALIMUS1_00000-05.ogg
+RustedWarfare: Found music track: ALIMUS1_00000-06.ogg
+RustedWarfare: Found music track: ALIMUS1_00000-07.ogg
+RustedWarfare: Found music track: ALIMUS1_00000-08.ogg
+RustedWarfare: Found music track: ALIMUS1_00000-09.ogg
+RustedWarfare: Found music track: ALIMUS1_00000-10.ogg
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/1620429423/mod-info.txt
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/1677062363/mod-info.txt
+RustedWarfare: Loading music for: WarRust "Chaos & Order" 1.6.4
+RustedWarfare: Found music track: 1.ogg
+RustedWarfare: Found music track: 2.ogg
+RustedWarfare: Found music track: 3.ogg
+RustedWarfare: Found music track: 4.ogg
+RustedWarfare: Found music track: 5.ogg
+RustedWarfare: Found music track: 6.ogg
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/1743452871/mod-info.txt
+RustedWarfare: Loading music for: Zombie Survival | v2.1.2 Rebirth
+RustedWarfare: Found music track: I Don't Think They're Dead.ogg
+RustedWarfare: Found music track: No Escape.ogg
+RustedWarfare: Found music track: Slight Miscalculation.ogg
+RustedWarfare: Found music track: The Dread.ogg
+RustedWarfare: Found music track: Town Square.ogg
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/1745502709/mod-info.txt
+RustedWarfare: Loading music for: Modern Warfare: Cold Strike
+RustedWarfare: Found music track: Theme 1 - (MGS1).ogg
+RustedWarfare: Found music track: Theme 3 - (MGS1).ogg
+RustedWarfare: Found music track: Theme 4 - (C&CG).ogg
+RustedWarfare: Found music track: Theme2 - (C&CG).ogg
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/1748003476/mod-info.txt
+RustedWarfare: Loading music for: Rusted Metal 1.4.1
+RustedWarfare: Found music track: 1.ogg
+RustedWarfare: Found music track: 2.ogg
+RustedWarfare: Found music track: 3.ogg
+RustedWarfare: Found music track: 4.ogg
+RustedWarfare: Found music track: 5.ogg
+RustedWarfare: Found music track: 6.ogg
+RustedWarfare: Found music track: 7.ogg
+RustedWarfare: Found music track: 8.ogg
+RustedWarfare: Found music track: 9.ogg
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/1857293239/mod-info.txt
+RustedWarfare: Loading music for: AEA Mod Pack 1.6
+RustedWarfare: Found music track: 1.ogg
+RustedWarfare: Found music track: 4.ogg
+RustedWarfare: Found music track: 8.ogg
+RustedWarfare: Found music track: Dragon Ball Z - Perfect Cell Theme (Hip Hop Remix).ogg
+RustedWarfare: Found music track: Level13 - Unreal Tournament 2004 Soundtrack.ogg
+RustedWarfare: Found music track: Level8 - Unreal Tournament 2004 Soundtrack.ogg
+RustedWarfare: Found music track: SDG ONS08 - Unreal Tournament 2004 Soundtrack.ogg
+RustedWarfare: Found music track: Zenitsu Theme (from Demon Slayer).ogg
+RustedWarfare: Found music track: [PC] Unreal Tournament - Foregone Destruction (remix).ogg
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/1927443609/mod-info.txt
+RustedWarfare: Loading music for: Galactic civil war
+RustedWarfare: Found music track: gcw1.ogg
+RustedWarfare: Found music track: gcw2.ogg
+RustedWarfare: Found music track: gcw3.ogg
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/1988573595/mod-info.txt
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/2271319582/mod-info.txt
+RustedWarfare: Loading music for: Miniature Wars World At War 2020(#BY GANDALF... FLY YOU FOOLS!!!)
+RustedWarfare: Found music track: 1.ogg
+RustedWarfare: Found music track: 2.ogg
+RustedWarfare: Found music track: 3.ogg
+RustedWarfare: Found music track: 4.ogg
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/2585122844/mod-info.txt
+RustedWarfare: Loading music for: MajorExperimentals ?????? V271.7
+RustedWarfare: Found music track: 1 Supreme Commander - Bellum Infinitus (Main Theme).ogg
+RustedWarfare: Found music track: 11 Supreme Commander - One Planet at a Time.ogg
+RustedWarfare: Found music track: 14 Supreme Commander - Clash of the Champions.ogg
+RustedWarfare: Found music track: 17 Supreme Commander - Massive Attack.ogg
+RustedWarfare: Found music track: 20 Supreme Commander - The Future Battlefield (E3 Trailer).ogg
+RustedWarfare: Found music track: 21 Supreme Commander - Build Music.ogg
+RustedWarfare: Found music track: 26 Supreme Commander_ Forged Alliance - The Art of War.ogg
+RustedWarfare: Found music track: 3 Supreme Commander - An Old Idea Made New.ogg
+RustedWarfare: Found music track: 39 Supreme Commander_ Forged Alliance - Super Supreme Commander (No Guitar).ogg
+RustedWarfare: Found music track: 4 Supreme Commander - United Earth Federation.ogg
+RustedWarfare: Found music track: 5 Supreme Commander - Risk, Relief and Victory.ogg
+RustedWarfare: Found music track: PA01. Destiny into Darkness.ogg
+RustedWarfare: Found music track: PA02. Preservation.ogg
+RustedWarfare: Found music track: PA03. What We Built.ogg
+RustedWarfare: Found music track: PA05. Towards the Stars.ogg
+RustedWarfare: Found music track: PA11. A Strange New World.ogg
+RustedWarfare: Found music track: PA14. Tides of Steel.ogg
+RustedWarfare: Found music track: PA17. Prepare for War.ogg
+RustedWarfare: Found music track: PA22. Dawn of Battle.ogg
+RustedWarfare: Found music track: PA23. Ageless Struggle.ogg
+RustedWarfare: Found music track: PA26. Mechanisms of War.ogg
+RustedWarfare: Found music track: Supreme Commander 2 Main Menu.ogg
+RustedWarfare: Found music track: Supreme Commander 2 OST  Illuminate 1.ogg
+RustedWarfare: Found music track: Supreme Commander 2 OST  Illuminate 2.ogg
+RustedWarfare: Found music track: Supreme Commander 2 OST Base 1.ogg
+RustedWarfare: Found music track: Supreme Commander 2 OST UEF 1.ogg
+RustedWarfare: Found music track: Supreme Commander 2 OST UEF 2.ogg
+RustedWarfare: Found music track: Supreme Commander 2 OST UEF 3.ogg
+RustedWarfare: Found music track: Supreme Commander 2 UEF Battle 1.ogg
+RustedWarfare: Found music track: Supreme Commander 2 UEF Battle 3.ogg
+RustedWarfare: Found music track: TA_Attack!!!.ogg
+RustedWarfare: Found music track: TA_Brutal Battle.ogg
+RustedWarfare: Found music track: TA_Fire And Ice.ogg
+RustedWarfare: Found music track: TA_Forest Green.ogg
+RustedWarfare: Found music track: TA_The March Unto Death.ogg
+RustedWarfare: Found music track: TA_Total Annihilation Intro Theme (Inst_).ogg
+RustedWarfare: Found music track: TA_Warpath.ogg
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/2637313569/mod-info.txt
+RustedWarfare: /SD/mods/units/2637313569/mod-info.txt: Unexpected format on line:4: 'Featuring several large units, a bunch of particle effects and a lot of micromanagement, this mod is best experienced on PC and on a large map, although it should be perfectly playable on mobile.' in ini file
+RustedWarfare: Loading music for: WW1: To end all Wars 2.01
+RustedWarfare: Found music track: Army Men - Bayou theme.ogg
+RustedWarfare: Found music track: Battle (Valkyria Chronicles).ogg
+RustedWarfare: Found music track: Company of Heroes Music - A Stormy Night.ogg
+RustedWarfare: Found music track: Company of Heroes Soundtrack - A Storms Brewing.ogg
+RustedWarfare: Found music track: Day of Infamy - Main Menu Theme 1.ogg
+RustedWarfare: Found music track: Day of Infamy - Main Menu Theme 2.ogg
+RustedWarfare: Found music track: Day of Infamy - Main Menu Theme 3.ogg
+RustedWarfare: Found music track: Ep1_4093_short.ogg
+RustedWarfare: Found music track: Fierce Combat (Valkyria Chronicles).ogg
+RustedWarfare: Found music track: For King and Country (Company of Heroes).ogg
+RustedWarfare: Found music track: Freedom, Glory on the March (War Thunder).ogg
+RustedWarfare: Found music track: Hard Fight (Valkyria Chronicles).ogg
+RustedWarfare: Found music track: Naval Battle At St Vincent.ogg
+RustedWarfare: Found music track: Storming the headquarters.ogg
+RustedWarfare: Found music track: Street Fighting (Valkyria Chronicles).ogg
+RustedWarfare: Found music track: WhenJohnnyComesMarchingHome.ogg
+RustedWarfare: Found music track: active_in the trench.ogg
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/2749712324/mod-info.txt
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/2755299831/mod-info.txt
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/2859059857/mod-info.txt
+RustedWarfare: Loading music for: Supremacy War v1.3
+RustedWarfare: Found music track: Acheron.ogg
+RustedWarfare: Found music track: EDDAY_1.ogg
+RustedWarfare: Found music track: EDDAY_2.ogg
+RustedWarfare: Found music track: EDday_3.ogg
+RustedWarfare: Found music track: Fight_For_Power.ogg
+RustedWarfare: Found music track: Katabatic.ogg
+RustedWarfare: Found music track: LCday_3.ogg
+RustedWarfare: Found music track: Lcnight_1.ogg
+RustedWarfare: Found music track: Rise_of_Harkonnen.ogg
+RustedWarfare: Found music track: Rush.ogg
+RustedWarfare: Found music track: The_Fremen.ogg
+RustedWarfare: Found music track: The_Waiting_Game.ogg
+RustedWarfare: Found music track: UCSday_3.ogg
+RustedWarfare: Found music track: Under_Construction.ogg
+RustedWarfare: Found music track: descent.ogg
+RustedWarfare: Found music track: gunk.ogg
+RustedWarfare: Found music track: thor.ogg
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/2980240332/mod-info.txt
+RustedWarfare: Loading music for: WW2 Realism
+RustedWarfare: Found music track: An Upsetting Theme.ogg
+RustedWarfare: Found music track: Blitzkrieg Exploring Theme 2.ogg
+RustedWarfare: Found music track: Blitzkrieg Exploring Theme 3.ogg
+RustedWarfare: Found music track: Blitzkrieg Exploring Theme 4.ogg
+RustedWarfare: Found music track: Crusade - Heavy Industry.ogg
+RustedWarfare: Found music track: Five Armies.ogg
+RustedWarfare: Found music track: Hero Down.ogg
+RustedWarfare: Found music track: Hitman.ogg
+RustedWarfare: Found music track: Men of War Theme 1.ogg
+RustedWarfare: Found music track: Men of War Theme 2.ogg
+RustedWarfare: Found music track: Men of War Theme 3.ogg
+RustedWarfare: Found music track: Men of War Theme 4.ogg
+RustedWarfare: Found music track: Men of War Theme 5.ogg
+RustedWarfare: Found music track: The Descent.ogg
+RustedWarfare: Found music track: The Pyre.ogg
+RustedWarfare: openAssetCached: Cache hit for: /SD/mods/units/3199403846/mod-info.txt
+RustedWarfare: Loading music for: VGR 1.2.0
+RustedWarfare: Found music track: 08. Federational Headquarters.ogg
+RustedWarfare: Found music track: 1-02. Main Theme.ogg
+RustedWarfare: Found music track: 1-06. Everyday Training.ogg
+RustedWarfare: Found music track: 1-10. The Field.ogg
+RustedWarfare: Found music track: 1-12. Strategy Instructions.ogg
+RustedWarfare: Found music track: 1-14. Hard Fight.ogg
+RustedWarfare: Found music track: 1-17. The Gallian War.ogg
+RustedWarfare: Found music track: 1-18. Battle.ogg
+RustedWarfare: Found music track: 1-20. War in the Empire.ogg
+RustedWarfare: Found music track: 1-22. Maximilian.ogg
+RustedWarfare: Found music track: 1-23. Close Combat.ogg
+RustedWarfare: Found music track: 1-25. Resistance.ogg
+RustedWarfare: Found music track: 1-26. Valkyria's Awakening.ogg
+RustedWarfare: Found music track: 1-27. Difficult Battle.ogg
+RustedWarfare: Found music track: 12. Federal Offensive.ogg
+RustedWarfare: Found music track: 13. Conspiracy.ogg
+RustedWarfare: Found music track: 14. The Empire retreats.ogg
+RustedWarfare: Found music track: 16. Imperial Strike Force.ogg
+RustedWarfare: Found music track: 17. Desparate Stand.ogg
+RustedWarfare: Found music track: 2-07. Fierce Combat.ogg
+RustedWarfare: Found music track: 2-10. Decisive Battle.ogg
+RustedWarfare: Found music track: 2-17. Ground Battleship Marmot.ogg
+RustedWarfare: Found music track: 2-19. End of the Ambitions.ogg
+RustedWarfare: Found music track: 2-22. Conclusion.ogg
+RustedWarfare: Found music track: 21. Field of Death.ogg
+RustedWarfare: Found music track: 25. The Imperial Capital.ogg
+RustedWarfare: Found music track: 26. Imperial Guard.ogg
+RustedWarfare: Found music track: 28. Imperial Deadnaught.ogg
+RustedWarfare: Found music track: COH_commandoAssault.ogg
+RustedWarfare: Found music track: COH_fatherland.ogg
+RustedWarfare: Found music track: COH_findEnemy.ogg
+RustedWarfare: Found music track: COH_ironMight.ogg
+RustedWarfare: loading mod custom units at:builtin_mods
+RustedWarfare: openAssetCached: Cache miss for: builtin_mods/mega_builders/mod-info.txt
+RustedWarfare: openAssetCached: Reading: builtin_mods/mega_builders/mod-info.txt
+RustedWarfare: openAssetCached: Got 0 timestamp for: builtin_mods/mega_builders/mod-info.txt cannot cache
+RustedWarfare: Registered JVM mod with engine: Area Control (area-control)
+RustedWarfare: Registered JVM mod with engine: RW Commander Decision Classifier (rw-commander-classifier)
+RustedWarfare: Discovered 2 JVM mods
+RustedWarfare: ========= Mods ===========
+RustedWarfare: Number of mods:23
+RustedWarfare: Mod: 'AEA Mod Pack 1.6
+RustedWarfare: Mod: 'AVP 1.4.1
+RustedWarfare: Mod: 'Area Control
+RustedWarfare: Mod: 'EK - Sylvian Mettle v1.1.1 Armageddon [By Videogames]
+RustedWarfare: Mod: 'EK_Definitive_Edition_2026h59
+RustedWarfare: Mod: 'Fabricator Extreme
+RustedWarfare: Mod: 'Galactic civil war
+RustedWarfare: Mod: 'MajorExperimentals ?????? V271.7
+RustedWarfare: Mod: 'Mega Builders
+RustedWarfare: Mod: 'Miniature Wars World At War 2020(#BY GANDALF... FLY YOU FOOLS!!!)
+RustedWarfare: Mod: 'Modern Warfare: Cold Strike
+RustedWarfare: Mod: 'Moo's Defence Agency v3.1
+RustedWarfare: Mod: 'RW Commander Decision Classifier
+RustedWarfare: Mod: 'Rusted Metal 1.4.1
+RustedWarfare: Mod: 'Rusted Warfare: Combat Expanded
+RustedWarfare: Mod: 'Supremacy War v1.3
+RustedWarfare: Mod: 'Uber's Mechs 6.1
+RustedWarfare: Mod: 'VGR 1.2.0
+RustedWarfare: Mod: 'WARHAMMER 40K CRUSIDE (build 139)
+RustedWarfare: Mod: 'WW1: To end all Wars 2.01
+RustedWarfare: Mod: 'WW2 Realism
+RustedWarfare: Mod: 'WarRust "Chaos & Order" 1.6.4
+RustedWarfare: Mod: 'Zombie Survival | v2.1.2 Rebirth
+RustedWarfare: ================================
+RustedWarfare: Loading mod selection
+RustedWarfare: Activated 1 enabled JVM mods
+RustedWarfare: smoothFog load took:10.715ms
+RustedWarfare: loadAllUnits took:87.482ms
+RustedWarfare: disabledSteam - loadWorkshopMods
+RustedWarfare: loading mod custom units at:/SD/mods/units
+RustedWarfare: Loading music for: AVP 1.4.1
+RustedWarfare: Loading music for: AEA Mod Pack 1.6
+RustedWarfare: /SD/mods/units/2637313569/mod-info.txt: Unexpected format on line:4: 'Featuring several large units, a bunch of particle effects and a lot of micromanagement, this mod is best experienced on PC and on a large map, although it should be perfectly playable on mobile.' in ini file
+RustedWarfare: loading mod custom units at:builtin_mods
+RustedWarfare: JVM mod sources unchanged, keeping 2 loaded JVM mods
+RustedWarfare: ========= Mods ===========
+RustedWarfare: Number of mods:23
+RustedWarfare: Mod: 'AEA Mod Pack 1.6
+RustedWarfare: Mod: 'AVP 1.4.1
+RustedWarfare: Mod: 'Area Control
+RustedWarfare: Mod: 'EK - Sylvian Mettle v1.1.1 Armageddon [By Videogames]
+RustedWarfare: Mod: 'EK_Definitive_Edition_2026h59
+RustedWarfare: Mod: 'Fabricator Extreme
+RustedWarfare: Mod: 'Galactic civil war
+RustedWarfare: Mod: 'MajorExperimentals ?????? V271.7
+RustedWarfare: Mod: 'Mega Builders
+RustedWarfare: Mod: 'Miniature Wars World At War 2020(#BY GANDALF... FLY YOU FOOLS!!!)
+RustedWarfare: Mod: 'Modern Warfare: Cold Strike
+RustedWarfare: Mod: 'Moo's Defence Agency v3.1
+RustedWarfare: Mod: 'RW Commander Decision Classifier
+RustedWarfare: Mod: 'Rusted Metal 1.4.1
+RustedWarfare: Mod: 'Rusted Warfare: Combat Expanded
+RustedWarfare: Mod: 'Supremacy War v1.3
+RustedWarfare: Mod: 'Uber's Mechs 6.1
+RustedWarfare: Mod: 'VGR 1.2.0
+RustedWarfare: Mod: 'WARHAMMER 40K CRUSIDE (build 139)
+RustedWarfare: Mod: 'WW1: To end all Wars 2.01
+RustedWarfare: Mod: 'WW2 Realism
+RustedWarfare: Mod: 'WarRust "Chaos & Order" 1.6.4
+RustedWarfare: Mod: 'Zombie Survival | v2.1.2 Rebirth
+RustedWarfare: ================================
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/aa_beam_gunship/aa_beam_gunship.ini
+RustedWarfare: Failed to watch: assets/units/aa_beam_gunship/aa_beam_gunship.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/aa_beam_gunship/aa_beam_gunship_afterburn.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/amphibious_jet/amphibious_jet.ini
+RustedWarfare: Failed to watch: assets/units/amphibious_jet/amphibious_jet.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/amphibious_jet/amphibious_jet_transition.ini
+RustedWarfare: Failed to watch: assets/units/amphibious_jet/amphibious_jet.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/amphibious_jet/amphibious_jet_underwater.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/bomber/bomber.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/bug_base/bug_generator/bug_generator.ini
+RustedWarfare: Loading team shaders...
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/bug_base/bug_generator/bug_generatorT2.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/bug_melee/bug_melee_t31.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_bee/bug_bee.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_extractor/bug_extractor.ini
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_extractor/bug_extractor.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_extractor/bug_extractorT2.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_fly/bug_fly.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_generator/bug_generator.ini
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_generator/bug_generator.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_generator/bug_generatorT2.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_melee/bug_melee.ini
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_melee/bug_melee.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_melee/bug_melee_large.ini
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_melee/bug_melee.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_melee/bug_melee_small.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_nest/bug_nest.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_ranged/bug_ranged.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_spore/bug_spore.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_turret/bug_turret.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bugs/bug_pickup.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bugs/bug_wasp.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bugs_t2/bug_ranged_t2.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/combat_engineer/combat_engineer.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/experimental_carrier/Experiemental_carrier.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/experimental_dropship/experimental_dropship.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/experimental_gunship/experimental_gunship.ini
+RustedWarfare: Failed to watch: assets/units/experimental_gunship/experimental_gunship.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/experimental_gunship/experimental_gunship_landed.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/experimental_spider/experimental_spider.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/experimental_tank/experimental_tank.ini
+RustedWarfare: Failed to watch: assets/units/extractor/extractor_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/extractor/extractor.ini
+RustedWarfare: Failed to watch: assets/units/extractor/extractor_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/extractor/extractorT2.ini
+RustedWarfare: Failed to watch: assets/units/extractor/extractor_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/extractor/extractorT3.ini
+RustedWarfare: Failed to watch: assets/units/extractor/extractor_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/extractor/extractorT3_overclocked.ini
+RustedWarfare: Failed to watch: assets/units/extractor/extractor_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/extractor/extractorT3_reinforced.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/fabricator/fabricatorT1.ini
+RustedWarfare: Failed to watch: assets/units/fabricator/fabricatorT1.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/fabricator/fabricatorT2.ini
+RustedWarfare: Failed to watch: assets/units/fabricator/fabricatorT1.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/fabricator/fabricatorT3.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/fire_bee/fire_bee.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/heavy_aa_ship/heavy_aa_ship.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/heavy_battleship/heavy_battleship.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/heavy_interceptor/heavyInterceptor.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/heavy_missile_ship/heavy_missile_ship.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/heavy_sub/heavy_sub.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/helicopter/helicopter.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/interceptor/interceptor.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/laboratory/laboratory.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/laser_tank/laser_tank.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/light_gunship/light_gunship.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/light_sub/light_sub.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mammoth_tank/mammoth_tank.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mech_engineer/mech_engineer.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mech_factory/mechFactory.ini
+RustedWarfare: Failed to watch: assets/units/mech_factory/mechFactory.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mech_factory/mechFactoryT2.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_med_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_artillery.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_large_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_bunker.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_bunker.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_large_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_bunker_deployed.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_large_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_flame.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_med_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_flying_landed.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_flying_landed.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_med_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_flying_takeoff.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_heavyMissile.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_large_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_laser.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_large_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_lightning.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_med_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_minigun.ini
+RustedWarfare: Failed to watch: assets/units/mechs_small/mechs_small_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_small/mech_gun.ini
+RustedWarfare: Failed to watch: assets/units/mechs_small/mechs_small_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_small/mech_missile.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/miscellaneous/flare_10s.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/missile_airship/missile_airship.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/missile_tank/missile_tank.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/missing_unit/missing.ini
+RustedWarfare: Setting missingPlaceHolder
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/antiair.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/antiairFlak.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/antiairT2.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/antinuke.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/artillery.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/blink.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/emptySlot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/fabricator.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/fabricator.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/fabricatorT2.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/gunturret.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/gunturretT2.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/laser_defense.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/lightning.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/modular_spider.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/modular_spider.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/modular_spider_nonEmpty.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/shieldGen.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/smallgun.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/smallgunT2.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/speed.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/speed.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/speed_incomplete.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/nautilus/nautilus.ini
+RustedWarfare: Failed to watch: assets/units/nautilus/nautilus.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/nautilus/nautilusLand.ini
+RustedWarfare: Failed to watch: assets/units/nautilus/nautilus.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/nautilus/nautilusSurface.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/nautilus/robotCrab/robotCrab.ini
+RustedWarfare: Failed to watch: assets/units/nautilus/robotCrab/robotCrab.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/nautilus/robotCrab/robotCrabWater.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/nukes/antinuke_launcher.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/nukes/nuke_launcher.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/outpost/outpost.ini
+RustedWarfare: Failed to watch: assets/units/outpost/outpost.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/outpost/outpostT2.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/plasma_tank/plasma_tank.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/resource_deposits/creditsCrate.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/resource_deposits/crystal_mid.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/scout/scout.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/spy_drone/spy_drone.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/tanks/artillery.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/tanks/heavy_artillery.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/tanks/tank.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_antiair.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_antiair_flakgun.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_antiair_t2.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_antiair_t3.ini
+RustedWarfare: Failed to watch: assets/units/turrets/turret_common_land.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_t1.ini
+RustedWarfare: Failed to watch: assets/units/turrets/turret_common_land.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_t1_artillery.ini
+RustedWarfare: Failed to watch: assets/units/turrets/turret_common_land.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_t1_lightning.ini
+RustedWarfare: Failed to watch: assets/units/turrets/turret_common_land.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_t2_artillery.ini
+RustedWarfare: Failed to watch: assets/units/turrets/turret_common_land.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_t2_flame.ini
+RustedWarfare: Failed to watch: assets/units/turrets/turret_common_land.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_t2_gun.ini
+RustedWarfare: Failed to watch: assets/units/turrets/turret_common_land.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_t2_lightning.ini
+RustedWarfare: Failed to watch: assets/units/turrets/turret_common_land.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_t3_gun.ini
+RustedWarfare: Loading mod at:/SD/mods/units/1857293239 (name:AEA Mod Pack 1.6)
+RustedWarfare: ==Timing==
+RustedWarfare: imageLoad: 47.064ms
+RustedWarfare: imageLoadOrGet: 174.038ms
+RustedWarfare: soundLoad: 0ms
+RustedWarfare: soundLoadOrGet: 0.219ms
+RustedWarfare: iniParse: 23.441ms
+RustedWarfare: unitParse: 872.046ms
+RustedWarfare: iniOpen: 311.479ms
+RustedWarfare: iniClose: 0.188ms
+RustedWarfare: iniSetup: 127.526ms
+RustedWarfare: actionParse: 50.624ms
+RustedWarfare: unitParsePartA: 432.449ms
+RustedWarfare: unitParsePartB: 466.297ms
+RustedWarfare: unitParsePartC: 547.468ms
+RustedWarfare: unitParsePartD: 550.969ms
+RustedWarfare: Loading units from mod: 1857293239
+RustedWarfare: \SD\mods\units\1857293239/statusEffect.template: Unexpected format on line:364: '10 second debuff' in ini file
+RustedWarfare: IniFile: \SD\mods\units\1857293239\2. Buildings\Extractor/extractor-healing.template  line 5 is not in a [section]:'autoTriggerCooldownTime: 2s'
+RustedWarfare: IniFile: \SD\mods\units\1857293239\4. Infantry\Barracks/command.template  line 2 is not in a [section]:'@global BT1: false'
+RustedWarfare: IniFile: \SD\mods\units\1857293239\4. Infantry\Barracks/command.template  line 3 is not in a [section]:'@global BT2: false'
+RustedWarfare: IniFile: \SD\mods\units\1857293239\4. Infantry\Barracks/command.template  line 4 is not in a [section]:'@global BT3: false'
+RustedWarfare: \SD\mods\units\1857293239/statuseffect.template: Unexpected format on line:364: '10 second debuff' in ini file
+RustedWarfare: Loading mod at:/SD/mods/units/1521492146 (name:AVP 1.4.1)
+RustedWarfare: ==Timing==
+RustedWarfare: imageLoad: 207.739ms
+RustedWarfare: imageLoadOrGet: 483.578ms
+RustedWarfare: soundLoad: 313.193ms
+RustedWarfare: soundLoadOrGet: 327.179ms
+RustedWarfare: iniParse: 48.675ms
+RustedWarfare: unitParse: 1738.849ms
+RustedWarfare: iniOpen: 71.663ms
+RustedWarfare: iniClose: 0.328ms
+RustedWarfare: iniSetup: 144.105ms
+RustedWarfare: actionParse: 533.743ms
+RustedWarfare: unitParsePartA: 849.236ms
+RustedWarfare: unitParsePartB: 984.925ms
+RustedWarfare: unitParsePartC: 1616.687ms
+RustedWarfare: unitParsePartD: 1651.064ms
+RustedWarfare: Loading units from mod: 1521492146
+RustedWarfare: Disabled mod at:C:\Users\Leandro Soneja\AppData\Roaming\rwx\cache\jvm-mod-api\area-control (name:Area Control)
+RustedWarfare: Disabled mod at:/SD/mods/units/1474414933 (name:EK - Sylvian Mettle v1.1.1 Armageddon [By Videogames])
+RustedWarfare: Disabled mod at:/SD/mods/units/2749712324 (name:EK_Definitive_Edition_2026h59)
+RustedWarfare: Disabled mod at:/SD/mods/units/1620429423 (name:Fabricator Extreme)
+RustedWarfare: Disabled mod at:/SD/mods/units/1927443609 (name:Galactic civil war)
+RustedWarfare: Disabled mod at:/SD/mods/units/2585122844 (name:MajorExperimentals ?????? V271.7)
+RustedWarfare: Disabled mod at:builtin_mods/mega_builders (name:Mega Builders)
+RustedWarfare: Disabled mod at:/SD/mods/units/2271319582 (name:Miniature Wars World At War 2020(#BY GANDALF... FLY YOU FOOLS!!!))
+RustedWarfare: Disabled mod at:/SD/mods/units/1745502709 (name:Modern Warfare: Cold Strike)
+RustedWarfare: Disabled mod at:/SD/mods/units/1284801238 (name:Moo's Defence Agency v3.1)
+RustedWarfare: Loading mod at:C:\Users\Leandro Soneja\AppData\Roaming\rwx\cache\jvm-mod-api\rw-commander-classifier (name:RW Commander Decision Classifier)
+RustedWarfare: Disabled mod at:/SD/mods/units/1748003476 (name:Rusted Metal 1.4.1)
+RustedWarfare: Disabled mod at:/SD/mods/units/1988573595 (name:Rusted Warfare: Combat Expanded)
+RustedWarfare: Disabled mod at:/SD/mods/units/2859059857 (name:Supremacy War v1.3)
+RustedWarfare: Disabled mod at:/SD/mods/units/1314921003 (name:Uber's Mechs 6.1)
+RustedWarfare: Disabled mod at:/SD/mods/units/3199403846 (name:VGR 1.2.0)
+RustedWarfare: Disabled mod at:/SD/mods/units/2755299831 (name:WARHAMMER 40K CRUSIDE (build 139))
+RustedWarfare: Disabled mod at:/SD/mods/units/2637313569 (name:WW1: To end all Wars 2.01)
+RustedWarfare: Disabled mod at:/SD/mods/units/2980240332 (name:WW2 Realism)
+RustedWarfare: Disabled mod at:/SD/mods/units/1677062363 (name:WarRust "Chaos & Order" 1.6.4)
+RustedWarfare: Disabled mod at:/SD/mods/units/1743452871 (name:Zombie Survival | v2.1.2 Rebirth)
+RustedWarfare: ==Timing==
+RustedWarfare: imageLoad: 70.319ms
+RustedWarfare: imageLoadOrGet: 176.587ms
+RustedWarfare: soundLoad: 183.931ms
+RustedWarfare: soundLoadOrGet: 199.191ms
+RustedWarfare: iniParse: 19.257ms
+RustedWarfare: unitParse: 527.495ms
+RustedWarfare: iniOpen: 32.346ms
+RustedWarfare: iniClose: 0.050ms
+RustedWarfare: iniSetup: 18.829ms
+RustedWarfare: actionParse: 32.559ms
+RustedWarfare: unitParsePartA: 329.221ms
+RustedWarfare: unitParsePartB: 436.212ms
+RustedWarfare: unitParsePartC: 486.653ms
+RustedWarfare: unitParsePartD: 488.637ms
+RustedWarfare: enableAll: AEA Mod Pack 1.6(unitCount: 258), AVP 1.4.1(unitCount: 161), 
+RustedWarfare: Replacing:aaBeamGunship with apacheHelicopter
+RustedWarfare: Replacing:bomber with c_bomber
+RustedWarfare: Replacing:heavyInterceptor with c_heavyInterceptor
+RustedWarfare: Replacing:c_helicopter with c_helicopter12
+RustedWarfare: Replacing:lightGunship with c_lightGunship
+RustedWarfare: Replacing:missileAirship with c_missileAirship
+RustedWarfare: Replacing:T2landFactory with T2landFactory
+RustedWarfare: Replacing:c_antiAirTurret with c_antiAirTurret12
+RustedWarfare: Replacing:antiAirTurretFlak with c_antiAirTurretFlak
+RustedWarfare: Replacing:c_antiAirTurretT2 with c_antiAirTurretT212
+RustedWarfare: Replacing:c_antiAirTurretT3 with c_antiAirTurretT312
+RustedWarfare: Replacing:antiAirTurretFlak with antiAirTurretFlak
+RustedWarfare: Replacing:c_turret_t1 with AEAc_turret_t1
+RustedWarfare: Replacing:c_turret_t1_artillery with AEAc_turret_t1_artillery
+RustedWarfare: Replacing:c_turret_t1_lightning with c_turret_t1_lightningAEA
+RustedWarfare: Replacing:c_turret_t2_flame with AEAc_turret_t2_flame
+RustedWarfare: Replacing:c_turret_t2_gun with AEAc_turret_t2_gun
+RustedWarfare: Replacing:c_turret_t2_lightning with c_turret_t2_lightningAEA
+RustedWarfare: Replacing:c_turret_t3_gun with AEAc_turret_t3_gun
+RustedWarfare: Replacing:fabricatorT2 with c_fabricatorT2
+RustedWarfare: Replacing:fabricatorT3 with c_fabricatorT3
+RustedWarfare: Replacing:experimentalDropship with c_experimentalDropship
+RustedWarfare: Replacing:fireBee with c_fireBee
+RustedWarfare: Replacing:experimentalSpider with c_experimentalSpider
+RustedWarfare: Replacing:missileTank with missileTank
+RustedWarfare: Replacing:c_artillery with c_artillery
+RustedWarfare: Replacing:heavyArtillery with heavyArtilleryAEA
+RustedWarfare: Replacing:c_tank with c_tank
+RustedWarfare: Replacing:c_mammothTank with Tesla Tank
+RustedWarfare: Replacing:plasmaTank with plasmaTankA
+RustedWarfare: Replacing:scout with c_scout
+RustedWarfare: Replacing:mechEngineer with c_mechEngineer
+RustedWarfare: Replacing:mechHeavyMissile with c_mechHeavyMissile
+RustedWarfare: Replacing:mechFactory with mechFactory
+RustedWarfare: Replacing:mechMissile with antiAirMech
+RustedWarfare: Replacing:mechArtillery with artilleryMech
+RustedWarfare: Replacing:mechGun with basicMech
+RustedWarfare: Replacing:mechFlame with flameMech
+RustedWarfare: Replacing:mechMinigun with minigunMech
+RustedWarfare: Replacing:mechBunker with mobileTurret
+RustedWarfare: Replacing:mechBunkerDeployed with mobileTurretDeployed
+RustedWarfare: Replacing:mechLaser with plasmaMech
+RustedWarfare: Replacing:mechLightning with teslaMech
+RustedWarfare: Replacing:experiementalCarrier with navalCarrier
+RustedWarfare: Replacing:heavyAAShip with Frigate
+RustedWarfare: Replacing:heavyBattleship with c_heavyBattleship
+RustedWarfare: Replacing:heavyMissileShip with c_heavyMissileShip
+RustedWarfare: Replacing:heavySub with c_heavySub
+RustedWarfare: Replacing:lightSub with lightSubAEA
+RustedWarfare: Replacing:nautilusSubmarine with c_nautilusSubmarine
+RustedWarfare: Replacing:nautilusSubmarineLand with c_nautilusSubmarineLand
+RustedWarfare: Replacing:nautilusSubmarineSurface with c_nautilusSubmarineSurface
+RustedWarfare: Replacing:combatEngineer with CombatOff
+RustedWarfare: Replacing:combatEngineer with combatEngineerX
+RustedWarfare: Replacing:robotCrab with scoutBot
+RustedWarfare: Replacing:robotCrabWater with scoutbotwater
+RustedWarfare: Done loading custom units. image cacheHits:8105 image cacheMisses:1818 (in: 3554.1755ms)
+RustedWarfare: ========= Mods data loaded ===========
+RustedWarfare: Number of mods:23
+RustedWarfare: Mod: 'AEA Mod Pack 1.6' - Memory use:66.40 mb 
+RustedWarfare: Mod: 'AVP 1.4.1' - Memory use:22.74 mb 
+RustedWarfare: Mod: 'Area Control' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'EK - Sylvian Mettle v1.1.1 Armageddon [By Videogames]' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'EK_Definitive_Edition_2026h59' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'Fabricator Extreme' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'Galactic civil war' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'MajorExperimentals ?????? V271.7' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'Mega Builders' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'Miniature Wars World At War 2020(#BY GANDALF... FLY YOU FOOLS!!!)' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'Modern Warfare: Cold Strike' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'Moo's Defence Agency v3.1' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'RW Commander Decision Classifier' - Memory use:0.00 mb 
+RustedWarfare: Mod: 'Rusted Metal 1.4.1' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'Rusted Warfare: Combat Expanded' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'Supremacy War v1.3' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'Uber's Mechs 6.1' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'VGR 1.2.0' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'WARHAMMER 40K CRUSIDE (build 139)' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'WW1: To end all Wars 2.01' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'WW2 Realism' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'WarRust "Chaos & Order" 1.6.4' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'Zombie Survival | v2.1.2 Rebirth' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: ================================
+RustedWarfare: CustomUnits took:3643.290ms
+RustedWarfare: isOverLiquid called without map loaded
+RustedWarfare: isOverLiquid called without map loaded
+RustedWarfare: isOverLiquid called without map loaded
+RustedWarfare: isOverLiquid called without map loaded
+RustedWarfare: allUnitsChecksum took:0.815ms
+RustedWarfare: Init completed
+RustedWarfare: Loading took:5950.239ms
+RustedWarfare: loadAMenuMap took:0.012ms
+RustedWarfare: --- setRunning ---
+RustedWarfare: GameThread disabled: external game loop driver is active
+RustedWarfare: reportProblem: Music subsystem crashed, music has been disabled to keep your game running. Please send your logs.
+RustedWarfare: alert:Music subsystem crashed, music has been disabled to keep your game running. Please send your logs.
+RustedWarfare: --- setStoppedIfNotInGameThread ---
+RustedWarfare: --- setStopped ---
+RustedWarfare: enableAll: AEA Mod Pack 1.6(unitCount: 258), AVP 1.4.1(unitCount: 161), 
+RustedWarfare: Replacing:aaBeamGunship with apacheHelicopter
+RustedWarfare: Replacing:bomber with c_bomber
+RustedWarfare: Replacing:heavyInterceptor with c_heavyInterceptor
+RustedWarfare: Replacing:c_helicopter with c_helicopter12
+RustedWarfare: Replacing:lightGunship with c_lightGunship
+RustedWarfare: Replacing:missileAirship with c_missileAirship
+RustedWarfare: Replacing:T2landFactory with T2landFactory
+RustedWarfare: Replacing:c_antiAirTurret with c_antiAirTurret12
+RustedWarfare: Replacing:antiAirTurretFlak with c_antiAirTurretFlak
+RustedWarfare: Replacing:c_antiAirTurretT2 with c_antiAirTurretT212
+RustedWarfare: Replacing:c_antiAirTurretT3 with c_antiAirTurretT312
+RustedWarfare: Replacing:antiAirTurretFlak with antiAirTurretFlak
+RustedWarfare: Replacing:c_turret_t1 with AEAc_turret_t1
+RustedWarfare: Replacing:c_turret_t1_artillery with AEAc_turret_t1_artillery
+RustedWarfare: Replacing:c_turret_t1_lightning with c_turret_t1_lightningAEA
+RustedWarfare: Replacing:c_turret_t2_flame with AEAc_turret_t2_flame
+RustedWarfare: Replacing:c_turret_t2_gun with AEAc_turret_t2_gun
+RustedWarfare: Replacing:c_turret_t2_lightning with c_turret_t2_lightningAEA
+RustedWarfare: Replacing:c_turret_t3_gun with AEAc_turret_t3_gun
+RustedWarfare: Replacing:fabricatorT2 with c_fabricatorT2
+RustedWarfare: Replacing:fabricatorT3 with c_fabricatorT3
+RustedWarfare: Replacing:experimentalDropship with c_experimentalDropship
+RustedWarfare: Replacing:fireBee with c_fireBee
+RustedWarfare: Replacing:experimentalSpider with c_experimentalSpider
+RustedWarfare: Replacing:missileTank with missileTank
+RustedWarfare: Replacing:c_artillery with c_artillery
+RustedWarfare: Replacing:heavyArtillery with heavyArtilleryAEA
+RustedWarfare: Replacing:c_tank with c_tank
+RustedWarfare: Replacing:c_mammothTank with Tesla Tank
+RustedWarfare: Replacing:plasmaTank with plasmaTankA
+RustedWarfare: Replacing:scout with c_scout
+RustedWarfare: Replacing:mechEngineer with c_mechEngineer
+RustedWarfare: Replacing:mechHeavyMissile with c_mechHeavyMissile
+RustedWarfare: Replacing:mechFactory with mechFactory
+RustedWarfare: Replacing:mechMissile with antiAirMech
+RustedWarfare: Replacing:mechArtillery with artilleryMech
+RustedWarfare: Replacing:mechGun with basicMech
+RustedWarfare: Replacing:mechFlame with flameMech
+RustedWarfare: Replacing:mechMinigun with minigunMech
+RustedWarfare: Replacing:mechBunker with mobileTurret
+RustedWarfare: Replacing:mechBunkerDeployed with mobileTurretDeployed
+RustedWarfare: Replacing:mechLaser with plasmaMech
+RustedWarfare: Replacing:mechLightning with teslaMech
+RustedWarfare: Replacing:experiementalCarrier with navalCarrier
+RustedWarfare: Replacing:heavyAAShip with Frigate
+RustedWarfare: Replacing:heavyBattleship with c_heavyBattleship
+RustedWarfare: Replacing:heavyMissileShip with c_heavyMissileShip
+RustedWarfare: Replacing:heavySub with c_heavySub
+RustedWarfare: Replacing:lightSub with lightSubAEA
+RustedWarfare: Replacing:nautilusSubmarine with c_nautilusSubmarine
+RustedWarfare: Replacing:nautilusSubmarineLand with c_nautilusSubmarineLand
+RustedWarfare: Replacing:nautilusSubmarineSurface with c_nautilusSubmarineSurface
+RustedWarfare: Replacing:combatEngineer with CombatOff
+RustedWarfare: Replacing:combatEngineer with combatEngineerX
+RustedWarfare: Replacing:robotCrab with scoutBot
+RustedWarfare: Replacing:robotCrabWater with scoutbotwater
+RustedWarfare:  --- Loading map ---
+RustedWarfare: Mapfile: assets/maps/menu_background/menu2.tmx
+RustedWarfare: ---- Loading map data ----
+RustedWarfare: Map size: 170, 170
+RustedWarfare: Setting up team fog..
+RustedWarfare: Map type: mission
+RustedWarfare: Found 6 map triggers
+RustedWarfare: global Seed: 589403270
+RustedWarfare: getMapLevel for :maps/menu_background/menu2.tmx file:menu2.tmx
+RustedWarfare: PathEngine: Setting up map costs
+RustedWarfare: PathEngine: Ready
+RustedWarfare: selectAnyOnScreenBuilder: no builder found
+RustedWarfare: ai_debug(2):firstRun: no command center found
+RustedWarfare: ai_debug(3):firstRun: no command center found
+RustedWarfare: Not showing defeated message: Player - 4 had no starting units (Team: A)
+RustedWarfare: ai_debug(4):firstRun: no command center found
+RustedWarfare: Not showing defeated message: Player - 5 had no starting units (Team: E)
+RustedWarfare: ai_debug(5):firstRun: no command center found
+RustedWarfare: Not showing defeated message: Player - 6 had no starting units (Team: F)
+RustedWarfare: ai_debug(6):firstRun: no command center found
+RustedWarfare: Not showing defeated message: Player - 7 had no starting units (Team: G)
+RustedWarfare: ai_debug(7):firstRun: no command center found
+RustedWarfare: Not showing defeated message: Player - 8 had no starting units (Team: H)
+RustedWarfare: ai_debug(8):firstRun: no command center found
+RustedWarfare: Not showing defeated message: Player - 9 had no starting units (Team: I)
+RustedWarfare: ai_debug(9):firstRun: no command center found
+RustedWarfare: Not showing defeated message: Player - 10 had no starting units (Team: J)
+RustedWarfare: MissionEngine:triggerLog:firstActivation: move at:7 for teamId:0 to targetId:2 (#units:4)
+RustedWarfare: MissionEngine:triggerLog:firstActivation: move at:7 for teamId:0 to targetId:3 (#units:3)
+RustedWarfare: MissionEngine:triggerLog:firstActivation: move at:7 for teamId:0 to targetId:5 (#units:7)
+RustedWarfare: MissionEngine:triggerLog:firstActivation: move at:7 for teamId:0 to targetId:5 (#units:2)
+RustedWarfare: --setting up minimap--
+RustedWarfare: Creating minimap image buffers..
+RustedWarfare: Building smoothFog_cache
+RustedWarfare: Minimap map render took:43.200ms
+RustedWarfare: MissionEngine:triggerLog:firstActivation: move at:2056 for teamId:1 to targetId:6 (#units:5)
+RustedWarfare: MissionEngine:triggerLog:firstActivation: move at:8143 for teamId:1 to targetId:6 (#units:4)
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Big Island (2p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Ice Island (2p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Lake (2p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Small_Island (2p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Two_cold_sides (2p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p3]King of the Middle (3p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Circle Control (4p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Desert (4p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Islands (4p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Lava Maze (4p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Lava Vortex (4p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Magma Island (4p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p6]Crossing (6p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p6]Shore to Shore (6p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p6]Valley Pass (6p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Bridges Over Lava (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Huge Subdivide (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Interlocked (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Interlocked Large (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Isle Ring (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Large Ice Outcrop (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Lava Bio-grid(8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Lava Divide(8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Many Islands (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Random Islands (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Tornado eye (8p) [by hxyy].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Two Sides (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Volcano (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Volcano Crater(8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Crossing Large (10p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Enclosed Island (10p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Kingdoms (10p) [by Vulkan].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Large Lava Divide (10p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Many Islands Large (10p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Two Sides Remake (10p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Two_Large_Islands_(10p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Valley Arena (10p) [by_uber].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Wetlands (10p).tmx
+RustedWarfare: enableAll: AEA Mod Pack 1.6(unitCount: 258), AVP 1.4.1(unitCount: 161), 
+RustedWarfare: Replacing:aaBeamGunship with apacheHelicopter
+RustedWarfare: Replacing:bomber with c_bomber
+RustedWarfare: Replacing:heavyInterceptor with c_heavyInterceptor
+RustedWarfare: Replacing:c_helicopter with c_helicopter12
+RustedWarfare: Replacing:lightGunship with c_lightGunship
+RustedWarfare: Replacing:missileAirship with c_missileAirship
+RustedWarfare: Replacing:T2landFactory with T2landFactory
+RustedWarfare: Replacing:c_antiAirTurret with c_antiAirTurret12
+RustedWarfare: Replacing:antiAirTurretFlak with c_antiAirTurretFlak
+RustedWarfare: Replacing:c_antiAirTurretT2 with c_antiAirTurretT212
+RustedWarfare: Replacing:c_antiAirTurretT3 with c_antiAirTurretT312
+RustedWarfare: Replacing:antiAirTurretFlak with antiAirTurretFlak
+RustedWarfare: Replacing:c_turret_t1 with AEAc_turret_t1
+RustedWarfare: Replacing:c_turret_t1_artillery with AEAc_turret_t1_artillery
+RustedWarfare: Replacing:c_turret_t1_lightning with c_turret_t1_lightningAEA
+RustedWarfare: Replacing:c_turret_t2_flame with AEAc_turret_t2_flame
+RustedWarfare: Replacing:c_turret_t2_gun with AEAc_turret_t2_gun
+RustedWarfare: Replacing:c_turret_t2_lightning with c_turret_t2_lightningAEA
+RustedWarfare: Replacing:c_turret_t3_gun with AEAc_turret_t3_gun
+RustedWarfare: Replacing:fabricatorT2 with c_fabricatorT2
+RustedWarfare: Replacing:fabricatorT3 with c_fabricatorT3
+RustedWarfare: Replacing:experimentalDropship with c_experimentalDropship
+RustedWarfare: Replacing:fireBee with c_fireBee
+RustedWarfare: Replacing:experimentalSpider with c_experimentalSpider
+RustedWarfare: Replacing:missileTank with missileTank
+RustedWarfare: Replacing:c_artillery with c_artillery
+RustedWarfare: Replacing:heavyArtillery with heavyArtilleryAEA
+RustedWarfare: Replacing:c_tank with c_tank
+RustedWarfare: Replacing:c_mammothTank with Tesla Tank
+RustedWarfare: Replacing:plasmaTank with plasmaTankA
+RustedWarfare: Replacing:scout with c_scout
+RustedWarfare: Replacing:mechEngineer with c_mechEngineer
+RustedWarfare: Replacing:mechHeavyMissile with c_mechHeavyMissile
+RustedWarfare: Replacing:mechFactory with mechFactory
+RustedWarfare: Replacing:mechMissile with antiAirMech
+RustedWarfare: Replacing:mechArtillery with artilleryMech
+RustedWarfare: Replacing:mechGun with basicMech
+RustedWarfare: Replacing:mechFlame with flameMech
+RustedWarfare: Replacing:mechMinigun with minigunMech
+RustedWarfare: Replacing:mechBunker with mobileTurret
+RustedWarfare: Replacing:mechBunkerDeployed with mobileTurretDeployed
+RustedWarfare: Replacing:mechLaser with plasmaMech
+RustedWarfare: Replacing:mechLightning with teslaMech
+RustedWarfare: Replacing:experiementalCarrier with navalCarrier
+RustedWarfare: Replacing:heavyAAShip with Frigate
+RustedWarfare: Replacing:heavyBattleship with c_heavyBattleship
+RustedWarfare: Replacing:heavyMissileShip with c_heavyMissileShip
+RustedWarfare: Replacing:heavySub with c_heavySub
+RustedWarfare: Replacing:lightSub with lightSubAEA
+RustedWarfare: Replacing:nautilusSubmarine with c_nautilusSubmarine
+RustedWarfare: Replacing:nautilusSubmarineLand with c_nautilusSubmarineLand
+RustedWarfare: Replacing:nautilusSubmarineSurface with c_nautilusSubmarineSurface
+RustedWarfare: Replacing:combatEngineer with CombatOff
+RustedWarfare: Replacing:combatEngineer with combatEngineerX
+RustedWarfare: Replacing:robotCrab with scoutBot
+RustedWarfare: Replacing:robotCrabWater with scoutbotwater
+RustedWarfare: network:singleplayer server started
+RustedWarfare: Sending start game....
+RustedWarfare: Starting new network game (6438b819-72c9-4a55-949b-8206f0f848ea)
+RustedWarfare: NetworkCallbacks:startGameEvent()
+RustedWarfare: --- setStoppedIfNotInGameThread ---
+RustedWarfare: --- setStopped ---
+RustedWarfare: applyPendingNetworkUnits: no server units list found
+RustedWarfare:  --- Loading map ---
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Big Island (2p).tmx
+RustedWarfare: ---- Loading map data ----
+RustedWarfare: Map size: 180, 180
+RustedWarfare: Setting up team fog..
+RustedWarfare: Map type: skirmish
+RustedWarfare: Found 0 map triggers
+RustedWarfare: global Seed: 0
+RustedWarfare: Unit cap is now: 1000
+RustedWarfare: there are 5 units on this map and 196 trees
+RustedWarfare: getMapLevel for :maps/skirmish/[p2]Big Island (2p).tmx file:[p2]Big Island (2p).tmx
+RustedWarfare: PathEngine: Setting up map costs
+RustedWarfare: PathEngine: Ready
+RustedWarfare: selectAnyOnScreenBuilder: found builder
+RustedWarfare: Building smoothFog_cache
+RustedWarfare: Disabling network for singleplayer
+RustedWarfare: --setting up minimap--
+RustedWarfare: Creating minimap image buffers..
+RustedWarfare: Minimap map render took:33.771ms
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true

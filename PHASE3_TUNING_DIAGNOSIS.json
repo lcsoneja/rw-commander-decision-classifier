@@ -1,0 +1,1213 @@
+[
+  {
+    "seed": 20261228,
+    "targetTeam": 1,
+    "observeOnly": true,
+    "outcome": "UNKNOWN",
+    "ticks": 36000,
+    "decisions": 76,
+    "l1_hold": 16,
+    "l2_hold": 2,
+    "causes": {
+      "local_odds_insufficient": 1,
+      "no_combat_units": 13,
+      "engage_feasible_but_vetoed": 2
+    },
+    "l2_hold_causes": {
+      "other_legal:expand,hold": 2
+    },
+    "baseUnderAttack_l1hold": 7,
+    "no_visible_contact": 0,
+    "no_combat": 13,
+    "hints": {
+      "L1_DEFEND": 7,
+      "L1_ENGAGE": 9
+    },
+    "locked": {
+      "locked=false,held=1170": 1,
+      "locked=false,held=30": 5,
+      "locked=false,held=60": 1,
+      "locked=false,held=360": 1,
+      "locked=false,held=840": 1,
+      "locked=false,held=1320": 1,
+      "locked=false,held=1800": 1,
+      "locked=false,held=2280": 1,
+      "locked=false,held=2760": 1,
+      "locked=false,held=3240": 1,
+      "locked=false,held=18240": 1,
+      "locked=false,held=18720": 1
+    },
+    "first_hold": {
+      "tick": 3360,
+      "credits": 5050.9499,
+      "ownPower": 1050.0,
+      "enemies": 7,
+      "l2": "produce"
+    },
+    "last_hold": {
+      "tick": 36000,
+      "credits": 3241.9526,
+      "ownPower": 30600.0,
+      "enemies": 5,
+      "l2": "produce"
+    },
+    "end": {
+      "credits": 3241.9526,
+      "ownPower": 30600.0
+    }
+  },
+  {
+    "seed": 20261228,
+    "targetTeam": 2,
+    "observeOnly": true,
+    "outcome": "UNKNOWN",
+    "ticks": 36000,
+    "decisions": 83,
+    "l1_hold": 18,
+    "l2_hold": 1,
+    "causes": {
+      "local_odds_insufficient": 13,
+      "engage_feasible_unvetoed_hint_hold": 3,
+      "engage_feasible_but_vetoed": 2
+    },
+    "l2_hold_causes": {
+      "only_hold_legal": 1
+    },
+    "baseUnderAttack_l1hold": 1,
+    "no_visible_contact": 0,
+    "no_combat": 0,
+    "hints": {
+      "L1_HOLD": 17,
+      "L1_DEFEND": 1
+    },
+    "locked": {
+      "locked=true,held=120": 1,
+      "locked=false,held=600": 1,
+      "locked=false,held=1080": 1,
+      "locked=false,held=1560": 1,
+      "locked=false,held=2040": 1,
+      "locked=false,held=2520": 1,
+      "locked=false,held=3000": 1,
+      "locked=false,held=3480": 1,
+      "locked=false,held=3960": 1,
+      "locked=false,held=4440": 1,
+      "locked=false,held=4920": 1,
+      "locked=false,held=5400": 1,
+      "locked=false,held=5880": 1,
+      "locked=false,held=6360": 1,
+      "locked=false,held=4140": 1,
+      "locked=true,held=480": 1,
+      "locked=false,held=960": 1,
+      "locked=false,held=120": 1
+    },
+    "first_hold": {
+      "tick": 12000,
+      "credits": 1518.9999,
+      "ownPower": 5350.0,
+      "enemies": 12,
+      "l2": "produce"
+    },
+    "last_hold": {
+      "tick": 30240,
+      "credits": 139.0006,
+      "ownPower": 6850.0,
+      "enemies": 89,
+      "l2": "hold"
+    },
+    "end": {
+      "credits": 249.0007,
+      "ownPower": 4500.0
+    }
+  },
+  {
+    "seed": 20261229,
+    "targetTeam": 1,
+    "observeOnly": true,
+    "outcome": "UNKNOWN",
+    "ticks": 36000,
+    "decisions": 87,
+    "l1_hold": 46,
+    "l2_hold": 6,
+    "causes": {
+      "no_combat_units": 14,
+      "local_odds_insufficient": 10,
+      "engage_feasible_unvetoed_hint_hold": 10,
+      "engage_feasible_but_vetoed": 12
+    },
+    "l2_hold_causes": {
+      "other_legal:expand,hold": 6
+    },
+    "baseUnderAttack_l1hold": 11,
+    "no_visible_contact": 0,
+    "no_combat": 14,
+    "hints": {
+      "L1_DEFEND": 16,
+      "L1_SCOUT": 8,
+      "L1_HOLD": 22
+    },
+    "locked": {
+      "locked=false,held=30": 3,
+      "locked=false,held=60": 2,
+      "locked=true,held=120": 1,
+      "locked=true,held=600": 1,
+      "locked=true,held=1080": 1,
+      "locked=false,held=360": 3,
+      "locked=false,held=840": 3,
+      "locked=false,held=1320": 3,
+      "locked=false,held=1800": 3,
+      "locked=false,held=2280": 3,
+      "locked=false,held=2760": 1,
+      "locked=false,held=3240": 1,
+      "locked=false,held=3720": 1,
+      "locked=true,held=240": 1,
+      "locked=true,held=720": 1,
+      "locked=false,held=1200": 1,
+      "locked=false,held=1680": 1,
+      "locked=false,held=2160": 1,
+      "locked=false,held=2640": 1,
+      "locked=false,held=3120": 1,
+      "locked=false,held=3600": 1,
+      "locked=false,held=4080": 1,
+      "locked=false,held=4560": 1,
+      "locked=false,held=5040": 1,
+      "locked=false,held=5520": 1,
+      "locked=false,held=5880": 1,
+      "locked=false,held=480": 1,
+      "locked=false,held=720": 1,
+      "locked=false,held=90": 1,
+      "locked=false,held=180": 1,
+      "locked=false,held=240": 1,
+      "locked=false,held=300": 1,
+      "locked=false,held=330": 1
+    },
+    "first_hold": {
+      "tick": 3840,
+      "credits": 1663.2999,
+      "ownPower": 0.0,
+      "enemies": 8,
+      "l2": "produce"
+    },
+    "last_hold": {
+      "tick": 36000,
+      "credits": 1499.0017,
+      "ownPower": 32850.0,
+      "enemies": 38,
+      "l2": "produce"
+    },
+    "end": {
+      "credits": 1499.0017,
+      "ownPower": 32850.0
+    }
+  },
+  {
+    "seed": 20261229,
+    "targetTeam": 1,
+    "observeOnly": false,
+    "outcome": "WON",
+    "ticks": 29760,
+    "decisions": 63,
+    "l1_hold": 46,
+    "l2_hold": 5,
+    "causes": {
+      "no_combat_units": 40,
+      "local_odds_insufficient": 3,
+      "engage_feasible_but_vetoed": 2,
+      "engage_feasible_unvetoed_hint_hold": 1
+    },
+    "l2_hold_causes": {
+      "other_legal:expand,hold": 2,
+      "only_hold_legal": 3
+    },
+    "baseUnderAttack_l1hold": 10,
+    "no_visible_contact": 0,
+    "no_combat": 40,
+    "hints": {
+      "L1_DEFEND": 13,
+      "L1_SCOUT": 15,
+      "L1_ENGAGE": 15,
+      "L1_HOLD": 3
+    },
+    "locked": {
+      "locked=false,held=420": 1,
+      "locked=false,held=900": 1,
+      "locked=false,held=180": 1,
+      "locked=false,held=30": 3,
+      "locked=true,held=480": 1,
+      "locked=true,held=960": 1,
+      "locked=false,held=240": 1,
+      "locked=false,held=720": 1,
+      "locked=false,held=1200": 1,
+      "locked=false,held=1680": 1,
+      "locked=false,held=2160": 1,
+      "locked=false,held=2640": 1,
+      "locked=false,held=3120": 1,
+      "locked=false,held=3600": 1,
+      "locked=false,held=4080": 1,
+      "locked=false,held=4560": 1,
+      "locked=false,held=5040": 1,
+      "locked=false,held=5520": 1,
+      "locked=false,held=6000": 1,
+      "locked=false,held=6480": 1,
+      "locked=false,held=6960": 1,
+      "locked=true,held=360": 1,
+      "locked=false,held=840": 2,
+      "locked=false,held=1320": 1,
+      "locked=false,held=1800": 1,
+      "locked=false,held=2280": 1,
+      "locked=false,held=2760": 1,
+      "locked=false,held=3240": 1,
+      "locked=false,held=3720": 1,
+      "locked=false,held=4200": 1,
+      "locked=false,held=4680": 1,
+      "locked=false,held=5160": 1,
+      "locked=false,held=5640": 1,
+      "locked=false,held=6120": 1,
+      "locked=false,held=6600": 1,
+      "locked=false,held=7080": 1,
+      "locked=false,held=7260": 1,
+      "locked=false,held=360": 1,
+      "locked=false,held=510": 1,
+      "locked=false,held=270": 1,
+      "locked=true,held=120": 1,
+      "locked=true,held=600": 1,
+      "locked=true,held=1080": 1
+    },
+    "first_hold": {
+      "tick": 4320,
+      "credits": 1629.1,
+      "ownPower": 0.0,
+      "enemies": 3,
+      "l2": "produce"
+    },
+    "last_hold": {
+      "tick": 29280,
+      "credits": 12737.5008,
+      "ownPower": 2200.0,
+      "enemies": 1,
+      "l2": "expand"
+    },
+    "end": {
+      "credits": 12737.5008,
+      "ownPower": 2200.0
+    }
+  },
+  {
+    "seed": 20261229,
+    "targetTeam": 2,
+    "observeOnly": true,
+    "outcome": "UNKNOWN",
+    "ticks": 36000,
+    "decisions": 82,
+    "l1_hold": 15,
+    "l2_hold": 3,
+    "causes": {
+      "local_odds_insufficient": 8,
+      "engage_feasible_but_vetoed": 7
+    },
+    "l2_hold_causes": {
+      "only_hold_legal": 2
+    },
+    "baseUnderAttack_l1hold": 2,
+    "no_visible_contact": 0,
+    "no_combat": 0,
+    "hints": {
+      "L1_ENGAGE": 11,
+      "L1_HOLD": 2,
+      "L1_DEFEND": 2
+    },
+    "locked": {
+      "locked=false,held=10680": 1,
+      "locked=false,held=11160": 1,
+      "locked=false,held=11640": 1,
+      "locked=false,held=12600": 1,
+      "locked=false,held=13080": 1,
+      "locked=false,held=14040": 1,
+      "locked=false,held=1440": 1,
+      "locked=false,held=3360": 1,
+      "locked=false,held=3840": 1,
+      "locked=false,held=4320": 1,
+      "locked=true,held=240": 1,
+      "locked=true,held=720": 1,
+      "locked=false,held=600": 1,
+      "locked=false,held=900": 1,
+      "locked=false,held=30": 1
+    },
+    "first_hold": {
+      "tick": 15360,
+      "credits": 16635.3494,
+      "ownPower": 10150.0,
+      "enemies": 23,
+      "l2": "produce"
+    },
+    "last_hold": {
+      "tick": 30720,
+      "credits": 2839.549,
+      "ownPower": 19300.0,
+      "enemies": 80,
+      "l2": "hold"
+    },
+    "end": {
+      "credits": 12054.1488,
+      "ownPower": 12600.0
+    }
+  },
+  {
+    "seed": 20261229,
+    "targetTeam": 2,
+    "observeOnly": false,
+    "outcome": "UNKNOWN",
+    "ticks": 36000,
+    "decisions": 80,
+    "l1_hold": 11,
+    "l2_hold": 1,
+    "causes": {
+      "local_odds_insufficient": 4,
+      "engage_feasible_but_vetoed": 7
+    },
+    "l2_hold_causes": {
+      "only_hold_legal": 1
+    },
+    "baseUnderAttack_l1hold": 2,
+    "no_visible_contact": 0,
+    "no_combat": 0,
+    "hints": {
+      "L1_ENGAGE": 9,
+      "L1_DEFEND": 2
+    },
+    "locked": {
+      "locked=false,held=7200": 1,
+      "locked=false,held=8160": 1,
+      "locked=false,held=30": 1,
+      "locked=false,held=480": 1,
+      "locked=false,held=900": 1,
+      "locked=false,held=3330": 1,
+      "locked=false,held=3810": 1,
+      "locked=false,held=4770": 1,
+      "locked=false,held=5730": 1,
+      "locked=false,held=6210": 1,
+      "locked=false,held=1320": 1
+    },
+    "first_hold": {
+      "tick": 13440,
+      "credits": 668.9001,
+      "ownPower": 4650.0,
+      "enemies": 6,
+      "l2": "produce"
+    },
+    "last_hold": {
+      "tick": 33600,
+      "credits": 1116.7024,
+      "ownPower": 27000.0,
+      "enemies": 20,
+      "l2": "produce"
+    },
+    "end": {
+      "credits": 4719.5029,
+      "ownPower": 31650.0
+    }
+  },
+  {
+    "seed": 20261230,
+    "targetTeam": 1,
+    "observeOnly": true,
+    "outcome": "UNKNOWN",
+    "ticks": 36000,
+    "decisions": 82,
+    "l1_hold": 38,
+    "l2_hold": 15,
+    "causes": {
+      "no_combat_units": 13,
+      "local_odds_insufficient": 18,
+      "engage_feasible_but_vetoed": 7
+    },
+    "l2_hold_causes": {
+      "other_legal:expand,hold": 2,
+      "only_hold_legal": 11
+    },
+    "baseUnderAttack_l1hold": 14,
+    "no_visible_contact": 0,
+    "no_combat": 13,
+    "hints": {
+      "L1_DEFEND": 17,
+      "L1_ENGAGE": 9,
+      "L1_HOLD": 12
+    },
+    "locked": {
+      "locked=false,held=120": 1,
+      "locked=false,held=30": 3,
+      "locked=false,held=60": 1,
+      "locked=false,held=180": 1,
+      "locked=false,held=270": 1,
+      "locked=true,held=750": 1,
+      "locked=false,held=1230": 1,
+      "locked=false,held=480": 2,
+      "locked=false,held=960": 2,
+      "locked=false,held=1440": 2,
+      "locked=true,held=240": 1,
+      "locked=false,held=720": 1,
+      "locked=false,held=1200": 1,
+      "locked=false,held=1680": 1,
+      "locked=false,held=2160": 1,
+      "locked=false,held=2640": 1,
+      "locked=false,held=3120": 1,
+      "locked=false,held=3600": 1,
+      "locked=false,held=4080": 1,
+      "locked=false,held=4560": 1,
+      "locked=false,held=5040": 1,
+      "locked=false,held=5520": 1,
+      "locked=false,held=240": 1,
+      "locked=false,held=360": 1,
+      "locked=true,held=840": 1,
+      "locked=false,held=1320": 1,
+      "locked=false,held=660": 1,
+      "locked=false,held=1140": 1,
+      "locked=false,held=1560": 1,
+      "locked=false,held=390": 1,
+      "locked=false,held=420": 1,
+      "locked=false,held=1920": 1,
+      "locked=true,held=480": 1
+    },
+    "first_hold": {
+      "tick": 3840,
+      "credits": 5306.2499,
+      "ownPower": 0.0,
+      "enemies": 7,
+      "l2": "expand"
+    },
+    "last_hold": {
+      "tick": 34560,
+      "credits": 1227.051,
+      "ownPower": 13000.0,
+      "enemies": 108,
+      "l2": "hold"
+    },
+    "end": {
+      "credits": 1237.8511,
+      "ownPower": 11450.0
+    }
+  },
+  {
+    "seed": 20261231,
+    "targetTeam": 1,
+    "observeOnly": true,
+    "outcome": "UNKNOWN",
+    "ticks": 36000,
+    "decisions": 83,
+    "l1_hold": 23,
+    "l2_hold": 2,
+    "causes": {
+      "local_odds_insufficient": 2,
+      "no_combat_units": 16,
+      "engage_feasible_unvetoed_hint_hold": 2,
+      "engage_feasible_but_vetoed": 3
+    },
+    "l2_hold_causes": {
+      "other_legal:expand,hold": 2
+    },
+    "baseUnderAttack_l1hold": 7,
+    "no_visible_contact": 0,
+    "no_combat": 16,
+    "hints": {
+      "L1_DEFEND": 7,
+      "L1_SCOUT": 12,
+      "L1_HOLD": 2,
+      "L1_ENGAGE": 2
+    },
+    "locked": {
+      "locked=false,held=3780": 1,
+      "locked=false,held=30": 4,
+      "locked=false,held=60": 1,
+      "locked=true,held=120": 1,
+      "locked=false,held=600": 1,
+      "locked=false,held=1080": 1,
+      "locked=false,held=1560": 1,
+      "locked=false,held=2040": 1,
+      "locked=false,held=2520": 1,
+      "locked=false,held=3000": 1,
+      "locked=false,held=3480": 1,
+      "locked=false,held=3960": 1,
+      "locked=false,held=4440": 1,
+      "locked=false,held=4920": 1,
+      "locked=false,held=5400": 1,
+      "locked=true,held=240": 1,
+      "locked=true,held=720": 1,
+      "locked=false,held=8520": 1,
+      "locked=false,held=630": 1,
+      "locked=false,held=780": 1
+    },
+    "first_hold": {
+      "tick": 3840,
+      "credits": 1537.4999,
+      "ownPower": 700.0,
+      "enemies": 5,
+      "l2": "expand"
+    },
+    "last_hold": {
+      "tick": 35610,
+      "credits": 2238.5016,
+      "ownPower": 47700.0,
+      "enemies": 5,
+      "l2": "produce"
+    },
+    "end": {
+      "credits": 5260.1017,
+      "ownPower": 49300.0
+    }
+  },
+  {
+    "seed": 20261231,
+    "targetTeam": 2,
+    "observeOnly": true,
+    "outcome": "UNKNOWN",
+    "ticks": 36000,
+    "decisions": 82,
+    "l1_hold": 18,
+    "l2_hold": 3,
+    "causes": {
+      "local_odds_insufficient": 11,
+      "engage_feasible_unvetoed_hint_hold": 3,
+      "engage_feasible_but_vetoed": 4
+    },
+    "l2_hold_causes": {
+      "only_hold_legal": 3
+    },
+    "baseUnderAttack_l1hold": 4,
+    "no_visible_contact": 0,
+    "no_combat": 0,
+    "hints": {
+      "L1_HOLD": 12,
+      "L1_DEFEND": 5,
+      "L1_REGROUP": 1
+    },
+    "locked": {
+      "locked=false,held=4800": 1,
+      "locked=true,held=480": 1,
+      "locked=false,held=30": 1,
+      "locked=false,held=90": 1,
+      "locked=false,held=120": 1,
+      "locked=false,held=600": 1,
+      "locked=true,held=1080": 1,
+      "locked=false,held=360": 1,
+      "locked=false,held=840": 1,
+      "locked=false,held=1320": 1,
+      "locked=false,held=1800": 1,
+      "locked=false,held=2280": 1,
+      "locked=false,held=2760": 1,
+      "locked=false,held=3240": 1,
+      "locked=false,held=420": 1,
+      "locked=true,held=1020": 1,
+      "locked=false,held=240": 1,
+      "locked=false,held=990": 1
+    },
+    "first_hold": {
+      "tick": 10560,
+      "credits": 1099.1499,
+      "ownPower": 3750.0,
+      "enemies": 7,
+      "l2": "produce"
+    },
+    "last_hold": {
+      "tick": 35520,
+      "credits": 82.3507,
+      "ownPower": 7250.0,
+      "enemies": 85,
+      "l2": "hold"
+    },
+    "end": {
+      "credits": 82.3507,
+      "ownPower": 7000.0
+    }
+  },
+  {
+    "seed": 20261232,
+    "targetTeam": 1,
+    "observeOnly": true,
+    "outcome": "UNKNOWN",
+    "ticks": 36000,
+    "decisions": 84,
+    "l1_hold": 38,
+    "l2_hold": 2,
+    "causes": {
+      "no_combat_units": 10,
+      "local_odds_insufficient": 3,
+      "engage_feasible_unvetoed_hint_hold": 19,
+      "engage_feasible_but_vetoed": 6
+    },
+    "l2_hold_causes": {
+      "other_legal:expand,hold": 2
+    },
+    "baseUnderAttack_l1hold": 5,
+    "no_visible_contact": 0,
+    "no_combat": 10,
+    "hints": {
+      "L1_DEFEND": 5,
+      "L1_SCOUT": 6,
+      "L1_HOLD": 27
+    },
+    "locked": {
+      "locked=false,held=30": 3,
+      "locked=false,held=150": 1,
+      "locked=true,held=420": 1,
+      "locked=false,held=900": 1,
+      "locked=false,held=1380": 1,
+      "locked=false,held=1860": 1,
+      "locked=false,held=2340": 1,
+      "locked=false,held=2820": 1,
+      "locked=false,held=1890": 1,
+      "locked=true,held=480": 1,
+      "locked=false,held=960": 1,
+      "locked=false,held=120": 2,
+      "locked=true,held=600": 2,
+      "locked=true,held=1080": 1,
+      "locked=false,held=1560": 2,
+      "locked=false,held=2040": 2,
+      "locked=false,held=2520": 1,
+      "locked=true,held=120": 1,
+      "locked=false,held=1080": 1,
+      "locked=false,held=480": 1,
+      "locked=true,held=960": 1,
+      "locked=false,held=1440": 1,
+      "locked=false,held=1920": 1,
+      "locked=false,held=2400": 1,
+      "locked=false,held=2880": 1,
+      "locked=false,held=3360": 1,
+      "locked=false,held=3840": 1,
+      "locked=false,held=4320": 1,
+      "locked=false,held=4800": 1,
+      "locked=false,held=5280": 1,
+      "locked=false,held=5760": 1,
+      "locked=false,held=6240": 1
+    },
+    "first_hold": {
+      "tick": 3840,
+      "credits": 5574.4999,
+      "ownPower": 0.0,
+      "enemies": 8,
+      "l2": "expand"
+    },
+    "last_hold": {
+      "tick": 36000,
+      "credits": 12511.3019,
+      "ownPower": 37500.0,
+      "enemies": 52,
+      "l2": "produce"
+    },
+    "end": {
+      "credits": 12511.3019,
+      "ownPower": 37500.0
+    }
+  },
+  {
+    "seed": 20261234,
+    "targetTeam": 2,
+    "observeOnly": true,
+    "outcome": "UNKNOWN",
+    "ticks": 36000,
+    "decisions": 81,
+    "l1_hold": 27,
+    "l2_hold": 0,
+    "causes": {
+      "engage_feasible_unvetoed_hint_hold": 13,
+      "engage_feasible_but_vetoed": 7,
+      "local_odds_insufficient": 7
+    },
+    "l2_hold_causes": {},
+    "baseUnderAttack_l1hold": 2,
+    "no_visible_contact": 0,
+    "no_combat": 0,
+    "hints": {
+      "L1_HOLD": 25,
+      "L1_DEFEND": 2
+    },
+    "locked": {
+      "locked=false,held=360": 1,
+      "locked=true,held=840": 1,
+      "locked=false,held=1320": 1,
+      "locked=false,held=1800": 1,
+      "locked=false,held=2280": 1,
+      "locked=false,held=2760": 1,
+      "locked=false,held=3240": 1,
+      "locked=false,held=3720": 1,
+      "locked=false,held=4200": 1,
+      "locked=false,held=4680": 1,
+      "locked=true,held=240": 2,
+      "locked=true,held=720": 2,
+      "locked=false,held=30": 1,
+      "locked=false,held=210": 1,
+      "locked=true,held=150": 1,
+      "locked=false,held=240": 1,
+      "locked=false,held=1200": 2,
+      "locked=false,held=1680": 2,
+      "locked=false,held=2160": 2,
+      "locked=false,held=2640": 2,
+      "locked=false,held=720": 1
+    },
+    "first_hold": {
+      "tick": 22080,
+      "credits": 2887.8507,
+      "ownPower": 6050.0,
+      "enemies": 29,
+      "l2": "attack"
+    },
+    "last_hold": {
+      "tick": 36000,
+      "credits": 2435.4531,
+      "ownPower": 16950.0,
+      "enemies": 62,
+      "l2": "produce"
+    },
+    "end": {
+      "credits": 2435.4531,
+      "ownPower": 16950.0
+    }
+  },
+  {
+    "seed": 20261235,
+    "targetTeam": 2,
+    "observeOnly": true,
+    "outcome": "UNKNOWN",
+    "ticks": 36000,
+    "decisions": 80,
+    "l1_hold": 29,
+    "l2_hold": 1,
+    "causes": {
+      "local_odds_insufficient": 8,
+      "engage_feasible_but_vetoed": 8,
+      "engage_feasible_unvetoed_hint_hold": 13
+    },
+    "l2_hold_causes": {
+      "other_legal:expand,hold": 1
+    },
+    "baseUnderAttack_l1hold": 1,
+    "no_visible_contact": 0,
+    "no_combat": 0,
+    "hints": {
+      "L1_DEFEND": 1,
+      "L1_ENGAGE": 10,
+      "L1_HOLD": 18
+    },
+    "locked": {
+      "locked=false,held=540": 1,
+      "locked=false,held=600": 1,
+      "locked=false,held=9720": 1,
+      "locked=false,held=10200": 1,
+      "locked=false,held=10680": 1,
+      "locked=false,held=11160": 1,
+      "locked=false,held=11640": 1,
+      "locked=false,held=12120": 1,
+      "locked=false,held=12600": 1,
+      "locked=false,held=13080": 1,
+      "locked=false,held=120": 1,
+      "locked=true,held=600": 1,
+      "locked=true,held=1080": 1,
+      "locked=false,held=1560": 1,
+      "locked=false,held=2040": 1,
+      "locked=false,held=2520": 1,
+      "locked=true,held=360": 1,
+      "locked=true,held=840": 1,
+      "locked=false,held=1320": 1,
+      "locked=false,held=1800": 1,
+      "locked=false,held=2280": 1,
+      "locked=false,held=2760": 1,
+      "locked=false,held=3240": 1,
+      "locked=false,held=3720": 1,
+      "locked=false,held=4200": 1,
+      "locked=false,held=4680": 1,
+      "locked=false,held=5160": 1,
+      "locked=false,held=5640": 1,
+      "locked=false,held=480": 1
+    },
+    "first_hold": {
+      "tick": 3360,
+      "credits": 6277.7499,
+      "ownPower": 1750.0,
+      "enemies": 6,
+      "l2": "expand"
+    },
+    "last_hold": {
+      "tick": 29280,
+      "credits": 4436.9491,
+      "ownPower": 15800.0,
+      "enemies": 71,
+      "l2": "produce"
+    },
+    "end": {
+      "credits": 10573.7488,
+      "ownPower": 20550.0
+    }
+  },
+  {
+    "seed": 20261235,
+    "targetTeam": 2,
+    "observeOnly": false,
+    "outcome": "LOST",
+    "ticks": 26410,
+    "decisions": 57,
+    "l1_hold": 34,
+    "l2_hold": 33,
+    "causes": {
+      "local_odds_insufficient": 20,
+      "no_combat_units": 14
+    },
+    "l2_hold_causes": {
+      "only_hold_legal": 33
+    },
+    "baseUnderAttack_l1hold": 16,
+    "no_visible_contact": 0,
+    "no_combat": 14,
+    "hints": {
+      "L1_DEFEND": 17,
+      "L1_ENGAGE": 17
+    },
+    "locked": {
+      "locked=false,held=1020": 1,
+      "locked=false,held=60": 1,
+      "locked=false,held=3360": 1,
+      "locked=false,held=3840": 1,
+      "locked=false,held=4320": 1,
+      "locked=false,held=4800": 1,
+      "locked=false,held=5280": 1,
+      "locked=false,held=5760": 1,
+      "locked=false,held=6240": 1,
+      "locked=false,held=6720": 1,
+      "locked=false,held=7200": 1,
+      "locked=false,held=7680": 1,
+      "locked=false,held=8160": 1,
+      "locked=false,held=8640": 1,
+      "locked=false,held=9120": 1,
+      "locked=false,held=9600": 1,
+      "locked=false,held=10080": 1,
+      "locked=false,held=10560": 1,
+      "locked=false,held=11040": 1,
+      "locked=false,held=11520": 1,
+      "locked=false,held=480": 1,
+      "locked=false,held=960": 1,
+      "locked=false,held=1440": 1,
+      "locked=false,held=1920": 1,
+      "locked=false,held=2400": 1,
+      "locked=false,held=2880": 1,
+      "locked=false,held=270": 1,
+      "locked=false,held=750": 1,
+      "locked=false,held=1230": 1,
+      "locked=false,held=1710": 1,
+      "locked=false,held=2190": 1,
+      "locked=false,held=390": 2,
+      "locked=false,held=870": 1
+    },
+    "first_hold": {
+      "tick": 3840,
+      "credits": 361.6999,
+      "ownPower": 1050.0,
+      "enemies": 6,
+      "l2": "produce"
+    },
+    "last_hold": {
+      "tick": 26400,
+      "credits": 11.6999,
+      "ownPower": 0.0,
+      "enemies": 53,
+      "l2": "hold"
+    },
+    "end": {
+      "credits": 11.6999,
+      "ownPower": 0.0
+    }
+  },
+  {
+    "seed": 20261236,
+    "targetTeam": 1,
+    "observeOnly": true,
+    "outcome": "UNKNOWN",
+    "ticks": 36000,
+    "decisions": 80,
+    "l1_hold": 45,
+    "l2_hold": 6,
+    "causes": {
+      "no_combat_units": 13,
+      "local_odds_insufficient": 8,
+      "engage_feasible_but_vetoed": 5,
+      "engage_feasible_unvetoed_hint_hold": 19
+    },
+    "l2_hold_causes": {
+      "other_legal:expand,hold": 6
+    },
+    "baseUnderAttack_l1hold": 6,
+    "no_visible_contact": 0,
+    "no_combat": 13,
+    "hints": {
+      "L1_DEFEND": 10,
+      "L1_SCOUT": 9,
+      "L1_HOLD": 25,
+      "L1_ENGAGE": 1
+    },
+    "locked": {
+      "locked=false,held=30": 4,
+      "locked=false,held=60": 2,
+      "locked=true,held=270": 1,
+      "locked=true,held=750": 1,
+      "locked=false,held=1230": 1,
+      "locked=false,held=1710": 1,
+      "locked=false,held=2190": 1,
+      "locked=false,held=2670": 1,
+      "locked=false,held=3150": 1,
+      "locked=false,held=3630": 1,
+      "locked=false,held=4110": 1,
+      "locked=false,held=240": 1,
+      "locked=true,held=720": 3,
+      "locked=false,held=1200": 2,
+      "locked=true,held=1020": 1,
+      "locked=true,held=240": 2,
+      "locked=false,held=840": 1,
+      "locked=false,held=1350": 1,
+      "locked=true,held=600": 1,
+      "locked=false,held=1080": 1,
+      "locked=false,held=360": 1,
+      "locked=true,held=840": 1,
+      "locked=false,held=1320": 1,
+      "locked=false,held=1800": 1,
+      "locked=false,held=2280": 1,
+      "locked=false,held=2760": 1,
+      "locked=false,held=3240": 1,
+      "locked=false,held=3720": 1,
+      "locked=false,held=4200": 1,
+      "locked=false,held=4680": 1,
+      "locked=false,held=5160": 1,
+      "locked=false,held=5640": 1,
+      "locked=false,held=6120": 1,
+      "locked=false,held=6600": 1,
+      "locked=false,held=7080": 1,
+      "locked=false,held=7560": 1,
+      "locked=false,held=8040": 1
+    },
+    "first_hold": {
+      "tick": 3840,
+      "credits": 1382.0999,
+      "ownPower": 0.0,
+      "enemies": 8,
+      "l2": "expand"
+    },
+    "last_hold": {
+      "tick": 36000,
+      "credits": 5152.5017,
+      "ownPower": 35100.0,
+      "enemies": 55,
+      "l2": "produce"
+    },
+    "end": {
+      "credits": 5152.5017,
+      "ownPower": 35100.0
+    }
+  },
+  {
+    "seed": 20261236,
+    "targetTeam": 2,
+    "observeOnly": true,
+    "outcome": "UNKNOWN",
+    "ticks": 36000,
+    "decisions": 81,
+    "l1_hold": 34,
+    "l2_hold": 2,
+    "causes": {
+      "local_odds_insufficient": 10,
+      "engage_feasible_unvetoed_hint_hold": 3,
+      "engage_feasible_but_vetoed": 21
+    },
+    "l2_hold_causes": {
+      "only_hold_legal": 2
+    },
+    "baseUnderAttack_l1hold": 17,
+    "no_visible_contact": 0,
+    "no_combat": 0,
+    "hints": {
+      "L1_DEFEND": 21,
+      "L1_HOLD": 12,
+      "L1_ENGAGE": 1
+    },
+    "locked": {
+      "locked=false,held=30": 5,
+      "locked=true,held=570": 1,
+      "locked=true,held=1050": 1,
+      "locked=false,held=240": 1,
+      "locked=false,held=720": 1,
+      "locked=false,held=1200": 2,
+      "locked=false,held=1680": 1,
+      "locked=false,held=360": 1,
+      "locked=true,held=120": 1,
+      "locked=true,held=600": 1,
+      "locked=true,held=1080": 1,
+      "locked=false,held=1560": 1,
+      "locked=false,held=2040": 1,
+      "locked=false,held=2520": 1,
+      "locked=false,held=3000": 1,
+      "locked=false,held=210": 1,
+      "locked=false,held=60": 4,
+      "locked=false,held=420": 1,
+      "locked=false,held=450": 1,
+      "locked=false,held=930": 1,
+      "locked=false,held=510": 1,
+      "locked=true,held=240": 1,
+      "locked=true,held=720": 1,
+      "locked=false,held=480": 1,
+      "locked=false,held=600": 1,
+      "locked=false,held=90": 1
+    },
+    "first_hold": {
+      "tick": 11520,
+      "credits": 2210.9,
+      "ownPower": 5800.0,
+      "enemies": 10,
+      "l2": "produce"
+    },
+    "last_hold": {
+      "tick": 36000,
+      "credits": 1174.5011,
+      "ownPower": 6450.0,
+      "enemies": 121,
+      "l2": "produce"
+    },
+    "end": {
+      "credits": 1174.5011,
+      "ownPower": 6450.0
+    }
+  },
+  {
+    "seed": 20261236,
+    "targetTeam": 2,
+    "observeOnly": false,
+    "outcome": "LOST",
+    "ticks": 26270,
+    "decisions": 56,
+    "l1_hold": 34,
+    "l2_hold": 35,
+    "causes": {
+      "local_odds_insufficient": 20,
+      "no_combat_units": 14
+    },
+    "l2_hold_causes": {
+      "only_hold_legal": 34
+    },
+    "baseUnderAttack_l1hold": 11,
+    "no_visible_contact": 0,
+    "no_combat": 14,
+    "hints": {
+      "L1_ENGAGE": 23,
+      "L1_DEFEND": 11
+    },
+    "locked": {
+      "locked=false,held=3240": 1,
+      "locked=false,held=960": 2,
+      "locked=false,held=1440": 2,
+      "locked=false,held=1920": 2,
+      "locked=false,held=2400": 2,
+      "locked=false,held=2880": 2,
+      "locked=false,held=3360": 2,
+      "locked=false,held=3840": 2,
+      "locked=false,held=4320": 1,
+      "locked=false,held=4800": 1,
+      "locked=false,held=5280": 1,
+      "locked=false,held=5760": 1,
+      "locked=false,held=6240": 1,
+      "locked=false,held=6720": 1,
+      "locked=false,held=7200": 1,
+      "locked=false,held=7680": 1,
+      "locked=false,held=8160": 1,
+      "locked=false,held=8640": 1,
+      "locked=false,held=9120": 1,
+      "locked=false,held=9600": 1,
+      "locked=false,held=10080": 1,
+      "locked=false,held=10560": 1,
+      "locked=false,held=11040": 1,
+      "locked=false,held=11430": 1,
+      "locked=false,held=120": 1,
+      "locked=false,held=600": 1,
+      "locked=false,held=480": 1
+    },
+    "first_hold": {
+      "tick": 10080,
+      "credits": 144.8499,
+      "ownPower": 600.0,
+      "enemies": 5,
+      "l2": "hold"
+    },
+    "last_hold": {
+      "tick": 25920,
+      "credits": 144.8499,
+      "ownPower": 0.0,
+      "enemies": 39,
+      "l2": "hold"
+    },
+    "end": {
+      "credits": 144.8499,
+      "ownPower": 0.0
+    }
+  },
+  {
+    "seed": 20261238,
+    "targetTeam": 1,
+    "observeOnly": true,
+    "outcome": "UNKNOWN",
+    "ticks": 36000,
+    "decisions": 80,
+    "l1_hold": 25,
+    "l2_hold": 15,
+    "causes": {
+      "no_combat_units": 9,
+      "local_odds_insufficient": 3,
+      "engage_feasible_but_vetoed": 12,
+      "engage_feasible_unvetoed_hint_hold": 1
+    },
+    "l2_hold_causes": {
+      "only_hold_legal": 1,
+      "other_legal:expand,hold": 6
+    },
+    "baseUnderAttack_l1hold": 6,
+    "no_visible_contact": 0,
+    "no_combat": 9,
+    "hints": {
+      "L1_DEFEND": 7,
+      "L1_SCOUT": 6,
+      "L1_HOLD": 5,
+      "L1_ENGAGE": 7
+    },
+    "locked": {
+      "locked=false,held=30": 4,
+      "locked=false,held=90": 1,
+      "locked=true,held=420": 1,
+      "locked=false,held=900": 1,
+      "locked=false,held=1380": 1,
+      "locked=false,held=1860": 1,
+      "locked=false,held=2340": 1,
+      "locked=false,held=2820": 1,
+      "locked=false,held=840": 1,
+      "locked=false,held=120": 2,
+      "locked=true,held=600": 1,
+      "locked=true,held=1080": 1,
+      "locked=false,held=870": 2,
+      "locked=false,held=1350": 1,
+      "locked=false,held=600": 1,
+      "locked=false,held=210": 1,
+      "locked=false,held=5190": 1,
+      "locked=false,held=6630": 1,
+      "locked=false,held=7110": 1,
+      "locked=false,held=7590": 1
+    },
+    "first_hold": {
+      "tick": 3840,
+      "credits": 1663.2999,
+      "ownPower": 0.0,
+      "enemies": 8,
+      "l2": "expand"
+    },
+    "last_hold": {
+      "tick": 33600,
+      "credits": 8228.7019,
+      "ownPower": 22800.0,
+      "enemies": 71,
+      "l2": "hold"
+    },
+    "end": {
+      "credits": 1287.902,
+      "ownPower": 25950.0
+    }
+  }
+]

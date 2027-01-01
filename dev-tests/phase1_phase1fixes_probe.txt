@@ -1,0 +1,42 @@
+== 1. DEFEND repeat cap under base attack ==
+  PASS sustained siege repeats=3: DEFEND still legal under base attack
+  PASS sustained siege repeats=4: DEFEND still legal under base attack
+  PASS sustained siege repeats=5: DEFEND still legal under base attack
+  PASS sustained siege repeats=6: DEFEND still legal under base attack
+  PASS non-emergency repeat cap still blocks repeated DEFEND after the limit
+== 2. Dwell bypasses ==
+  PASS dwell bypass: previous EXPAND absent -> PRODUCE unblocked
+  PASS dwell bypass absent: aligned fallback picks PRODUCE
+  PASS dwell bypass: previous EXPAND infeasible -> PRODUCE unblocked
+  PASS dwell bypass infeasible: aligned fallback picks PRODUCE
+  PASS dwell bypass: previous EXPAND on cooldown -> PRODUCE unblocked
+  PASS tick-240 EXPAND cooldown: PRODUCE chosen immediately instead of HOLD via aligned fallback
+  PASS dwell guard: ordinary feasible posture switch still blocked
+  PASS dwell guard: engine cannot select dwell-blocked PRODUCE
+== 3. Assignment leases and idle sweeper ==
+  PASS rejected order does not create a lease
+  PASS accepted defend order creates a role-aware bounded lease
+  PASS defending unit standing still beyond 180 ticks within its lease is not swept
+  PASS same unit can be swept once the lease expires
+  PASS sweeper summary exposes both counters
+  PASS lease TTLs are per-role: defend/guard > scout/engage > hold-like/rally > build
+  PASS accepted SET_RALLY order creates a hold-like staging lease
+  PASS staged unit standing still beyond 180 ticks within its lease is not swept
+  PASS staged unit can be swept after its lease expires
+  PASS repeated leases cannot exceed the hard max from first command
+  PASS lease map is bounded
+== 4. Order-persistence sampling (logging only) ==
+  PASS accepted non-HOLD submission logs submit and marks both lags pending
+  PASS +30 sample resolves moving-closer proxy and logs
+  PASS +120 sample resolves moving-closer proxy and logs
+  PASS already-at-target counts as persistent; retained targetId counted
+  PASS targetId change is reported as not retained at +120
+  PASS dead and missing units are counted separately from non-persistent units
+  PASS non-positional action skips the distance proxy
+  PASS live factory/builder with building alive=false is not dead at +30/+120
+  PASS produce persistence is reported as non-positional, not dead/N/A
+  PASS destroyed factory is still counted as dead
+  PASS report lines break down by option id and include proxy labels
+  PASS observeOnly=true disables sampling
+
+RESULT: 36/36 checks passed

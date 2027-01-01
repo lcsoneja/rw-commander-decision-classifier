@@ -1,0 +1,1114 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.lwjgl.system.Library$$Lambda/0x00000000360642e0 in an unnamed module (file:/C:/Users/Leandro%20Soneja/Desktop/RW_Commander_Playtest/RWX-windows-x64-1.2.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.lwjgl.system.MemoryBackendUnsafeLegacy (file:/C:/Users/Leandro%20Soneja/Desktop/RW_Commander_Playtest/RWX-windows-x64-1.2.1.jar)
+WARNING: Please consider reporting this to the maintainers of class org.lwjgl.system.MemoryBackendUnsafeLegacy
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+Setting breakpad minidump AppID = 647960
+SteamInternal_SetMinidumpSteamID:  Caching Steam ID:  76561199275449487 [API loaded no]
+RustedWarfare: Created new gameEngine of:com.corrodinggames.rts.game.GameLogic
+RustedWarfare: Version:RAW - v1.15
+RustedWarfare: ------- createIndex -------
+RustedWarfare: densityScaleRaw*densityScaleMultiplier: 1.0
+RustedWarfare: c:
+RustedWarfare: c:builtin_mods/
+RustedWarfare: c:builtin_mods/mega_builders/
+RustedWarfare: c:builtin_mods/mega_builders/mega_builder/
+RustedWarfare: c:builtin_mods_enabled/
+RustedWarfare: c:drawable/
+RustedWarfare: c:font/
+RustedWarfare: c:i18n/
+RustedWarfare: c:maps/
+RustedWarfare: c:maps/challenge/
+RustedWarfare: c:maps/menu_background/
+RustedWarfare: c:maps/normal/
+RustedWarfare: slickToAndroidCodes: Could not find keycode for: NUMLOCK, RWIN, CONVERT, STOP, AX, UNDERLINE, DELETE, NOCONVERT, APPS, DECIMAL, SCROLL, END, KANJI, NUMPADDECIMAL, LWIN, CIRCUMFLEX, UNLABELED, F14, F13, COLON, F15, CAPITAL, 
+RustedWarfare: c:maps/skirmish/
+RustedWarfare: gdxToAndroidCodes: Could not find keycode for: END, META_ALT_LEFT_ON, COLON, ANY_KEY, META_SHIFT_RIGHT_ON, 
+RustedWarfare: gdxToSlickCodes: Could not find keycode for: MEDIA_REWIND, MEDIA_PLAY_PAUSE, BUTTON_SELECT, CENTER, BUTTON_X, BUTTON_Z, BUTTON_Y, MEDIA_PREVIOUS, SWITCH_CHARSET, SEARCH, META_ALT_ON, CAMERA, SHIFT_LEFT, BUTTON_START, MUTE, CALL, PICTSYMBOLS, FOCUS, VOLUME_DOWN, ENVELOPE, BUTTON_L2, BUTTON_L1, META_SHIFT_ON, NUM, SOFT_RIGHT, NOTIFICATION, STAR, MENU, DPAD_CENTER, BUTTON_R2, BUTTON_R1, BUTTON_THUMBL, MEDIA_FAST_FORWARD, BUTTON_THUMBR, EXPLORER, BACKSPACE, ENDCALL, FORWARD_DEL, BUTTON_MODE, SYM, SOFT_LEFT, PLUS, MEDIA_NEXT, META_ALT_LEFT_ON, MEDIA_STOP, VOLUME_UP, POUND, META_SHIFT_LEFT_ON, DEL, ANY_KEY, BUTTON_C, SHIFT_RIGHT, BUTTON_B, BUTTON_A, HEADSETHOOK, META_SHIFT_RIGHT_ON, UNKNOWN, CLEAR, 
+RustedWarfare: c:maps/skirmish/[p2]Fire Bridge (2p) [by uber]_demo/
+RustedWarfare: c:maps/skirmish/[p3]King of the Middle (3p)_demo/
+RustedWarfare: getControllerCount:0
+RustedWarfare: c:maps/skirmish/[p4]Lava Maze (4p)_demo/
+RustedWarfare: c:maps/skirmish/[p4]Magma Island (4p)_demo/
+RustedWarfare: c:maps/skirmish/[p8]Crossing Large (8p)_moved/
+RustedWarfare: c:maps/skirmish/[p8]Two Sides Remake (8p)_moved/
+RustedWarfare: c:maps/survival/
+RustedWarfare: c:maps/testing/
+RustedWarfare: c:music/
+RustedWarfare: c:music/attacked/
+RustedWarfare: c:music/buildup/
+RustedWarfare: c:music/starting/
+RustedWarfare: c:shaders/
+RustedWarfare: c:sounds/
+RustedWarfare: c:tilesets/
+RustedWarfare: c:tilesets/bitmaps/
+RustedWarfare: c:tilesets/ridges/
+RustedWarfare: densityScale(): 1.0
+RustedWarfare: c:tilesets/terrain/
+RustedWarfare: c:translations/
+RustedWarfare: c:units/
+RustedWarfare: Locale: default targetLocale:en
+RustedWarfare: c:units/aa_beam_gunship/
+RustedWarfare: Locale: default targetLocale ISO3:eng
+RustedWarfare: c:units/amphibious_jet/
+RustedWarfare: c:units/bomber/
+RustedWarfare: c:units/bug_base/
+RustedWarfare: c:units/bug_base/bug_generator/
+RustedWarfare: c:units/bug_melee/
+RustedWarfare: c:units/classic_bugs/
+RustedWarfare: c:units/classic_bugs/bug_bee/
+RustedWarfare: c:units/classic_bugs/bug_extractor/
+RustedWarfare: c:units/classic_bugs/bug_fly/
+RustedWarfare: c:units/classic_bugs/bug_generator/
+RustedWarfare: c:units/classic_bugs/bug_melee/
+RustedWarfare: c:units/classic_bugs/bug_nest/
+RustedWarfare: c:units/classic_bugs/bug_ranged/
+RustedWarfare: c:units/classic_bugs/bug_spore/
+RustedWarfare: c:units/classic_bugs/bug_turret/
+RustedWarfare: c:units/classic_bugs/bugs/
+RustedWarfare: c:units/classic_bugs/bugs_t2/
+RustedWarfare: c:units/combat_engineer/
+RustedWarfare: c:units/experimental_carrier/
+RustedWarfare: c:units/experimental_dropship/
+RustedWarfare: c:units/experimental_gunship/
+RustedWarfare: c:units/experimental_spider/
+RustedWarfare: c:units/experimental_tank/
+RustedWarfare: c:units/extractor/
+RustedWarfare: c:units/fabricator/
+RustedWarfare: c:units/fire_bee/
+RustedWarfare: c:units/heavy_aa_ship/
+RustedWarfare: c:units/heavy_battleship/
+RustedWarfare: c:units/heavy_interceptor/
+RustedWarfare: Locale: No locale for Strings_en.properties checking locale without variant 
+RustedWarfare: c:units/heavy_missile_ship/
+RustedWarfare: Locale: No locale for Strings_en.properties checking locale without variant or country
+RustedWarfare: c:units/heavy_sub/
+RustedWarfare: Locale: No locale for Strings_en.properties using base locale
+RustedWarfare: c:units/helicopter/
+RustedWarfare: c:units/interceptor/
+RustedWarfare: c:units/laboratory/
+RustedWarfare: c:units/laser_tank/
+RustedWarfare: c:units/light_gunship/
+RustedWarfare: c:units/light_sub/
+RustedWarfare: c:units/mammoth_tank/
+RustedWarfare: c:units/mech_engineer/
+RustedWarfare: c:units/mech_factory/
+RustedWarfare: c:units/mechs_large/
+RustedWarfare: c:units/mechs_small/
+RustedWarfare: c:units/miscellaneous/
+RustedWarfare: c:units/missile_airship/
+RustedWarfare: c:units/missile_tank/
+RustedWarfare: c:units/missing_unit/
+RustedWarfare: c:units/modular_spider/
+RustedWarfare: c:units/nautilus/
+RustedWarfare: c:units/nautilus/robotCrab/
+RustedWarfare: c:units/nukes/
+RustedWarfare: c:units/outpost/
+RustedWarfare: c:units/plasma_tank/
+RustedWarfare: c:units/resource_deposits/
+RustedWarfare: c:units/scout/
+RustedWarfare: c:units/shared/
+RustedWarfare: c:units/spy_drone/
+RustedWarfare: c:units/tanks/
+RustedWarfare: c:units/test_tank/
+RustedWarfare: c:units/turrets/
+RustedWarfare: Locale.init took:26.448ms
+RustedWarfare: AudioEngine took:581.296ms
+RustedWarfare: Exception loading:music/starting/Cont-Edgen-6084.ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@516e4484
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@516e4484
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:75)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.slick.SlickGameSession.ensureRendererEngine(SlickGameSession.kt:233)
+	at io.github.rwx.slick.SlickGame.init(SlickGame.kt:261)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame$lambda$0(EmbeddedSlickGameContainer.kt:147)
+	at org.lwjgl.opengl.awt.AWTGLCanvas.runInContext(AWTGLCanvas.java:294)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame(EmbeddedSlickGameContainer.kt:133)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.start(EmbeddedSlickGameContainer.kt:98)
+	at io.github.rwx.slick.SlickGameSession.start$lambda$2(SlickGameSession.kt:136)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 19 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\starting\Cont-Edgen-6084.ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 22 more
+Caused by: java.io.FileNotFoundException: assets\music\starting\Cont-Edgen-6084.ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 24 more
+RustedWarfare: Skipping track:Cont-Edgen-6084.ogg
+RustedWarfare: Exception loading:music/starting/battletanks1B.ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@45e76d0e
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@45e76d0e
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:75)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.slick.SlickGameSession.ensureRendererEngine(SlickGameSession.kt:233)
+	at io.github.rwx.slick.SlickGame.init(SlickGame.kt:261)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame$lambda$0(EmbeddedSlickGameContainer.kt:147)
+	at org.lwjgl.opengl.awt.AWTGLCanvas.runInContext(AWTGLCanvas.java:294)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame(EmbeddedSlickGameContainer.kt:133)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.start(EmbeddedSlickGameContainer.kt:98)
+	at io.github.rwx.slick.SlickGameSession.start$lambda$2(SlickGameSession.kt:136)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 19 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\starting\battletanks1B.ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 22 more
+Caused by: java.io.FileNotFoundException: assets\music\starting\battletanks1B.ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 24 more
+RustedWarfare: Skipping track:battletanks1B.ogg
+RustedWarfare: Exception loading:music/starting/sile-Justin_R-6891.ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@1bc6bf19
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@1bc6bf19
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:75)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.slick.SlickGameSession.ensureRendererEngine(SlickGameSession.kt:233)
+	at io.github.rwx.slick.SlickGame.init(SlickGame.kt:261)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame$lambda$0(EmbeddedSlickGameContainer.kt:147)
+	at org.lwjgl.opengl.awt.AWTGLCanvas.runInContext(AWTGLCanvas.java:294)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame(EmbeddedSlickGameContainer.kt:133)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.start(EmbeddedSlickGameContainer.kt:98)
+	at io.github.rwx.slick.SlickGameSession.start$lambda$2(SlickGameSession.kt:136)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 19 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\starting\sile-Justin_R-6891.ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 22 more
+Caused by: java.io.FileNotFoundException: assets\music\starting\sile-Justin_R-6891.ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 24 more
+RustedWarfare: alert:Unknown error loading music track:music/starting/sile-Justin_R-6891.ogg. Music track skipped.
+RustedWarfare: Skipping track:sile-Justin_R-6891.ogg
+RustedWarfare: Exception loading:music/buildup/Acti-Rudy_Ves-8657.ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@7fbdaece
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@7fbdaece
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:76)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.slick.SlickGameSession.ensureRendererEngine(SlickGameSession.kt:233)
+	at io.github.rwx.slick.SlickGame.init(SlickGame.kt:261)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame$lambda$0(EmbeddedSlickGameContainer.kt:147)
+	at org.lwjgl.opengl.awt.AWTGLCanvas.runInContext(AWTGLCanvas.java:294)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame(EmbeddedSlickGameContainer.kt:133)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.start(EmbeddedSlickGameContainer.kt:98)
+	at io.github.rwx.slick.SlickGameSession.start$lambda$2(SlickGameSession.kt:136)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 19 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\buildup\Acti-Rudy_Ves-8657.ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 22 more
+Caused by: java.io.FileNotFoundException: assets\music\buildup\Acti-Rudy_Ves-8657.ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 24 more
+RustedWarfare: alert:Unknown error loading music track:music/buildup/Acti-Rudy_Ves-8657.ogg. Music track skipped.
+RustedWarfare: Skipping track:Acti-Rudy_Ves-8657.ogg
+RustedWarfare: Exception loading:music/buildup/Ove - Earth Is All We Have.ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@10739c06
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@10739c06
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:76)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.slick.SlickGameSession.ensureRendererEngine(SlickGameSession.kt:233)
+	at io.github.rwx.slick.SlickGame.init(SlickGame.kt:261)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame$lambda$0(EmbeddedSlickGameContainer.kt:147)
+	at org.lwjgl.opengl.awt.AWTGLCanvas.runInContext(AWTGLCanvas.java:294)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame(EmbeddedSlickGameContainer.kt:133)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.start(EmbeddedSlickGameContainer.kt:98)
+	at io.github.rwx.slick.SlickGameSession.start$lambda$2(SlickGameSession.kt:136)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 19 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\buildup\Ove - Earth Is All We Have.ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 22 more
+Caused by: java.io.FileNotFoundException: assets\music\buildup\Ove - Earth Is All We Have.ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 24 more
+RustedWarfare: Skipping track:Ove - Earth Is All We Have.ogg
+RustedWarfare: Exception loading:music/buildup/[noloop]Ove Melaa - Theme Crystalized.ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@6abc0d68
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@6abc0d68
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:76)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.slick.SlickGameSession.ensureRendererEngine(SlickGameSession.kt:233)
+	at io.github.rwx.slick.SlickGame.init(SlickGame.kt:261)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame$lambda$0(EmbeddedSlickGameContainer.kt:147)
+	at org.lwjgl.opengl.awt.AWTGLCanvas.runInContext(AWTGLCanvas.java:294)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame(EmbeddedSlickGameContainer.kt:133)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.start(EmbeddedSlickGameContainer.kt:98)
+	at io.github.rwx.slick.SlickGameSession.start$lambda$2(SlickGameSession.kt:136)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 19 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\buildup\[noloop]Ove Melaa - Theme Crystalized.ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 22 more
+Caused by: java.io.FileNotFoundException: assets\music\buildup\[noloop]Ove Melaa - Theme Crystalized.ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 24 more
+RustedWarfare: Skipping track:[noloop]Ove Melaa - Theme Crystalized.ogg
+RustedWarfare: Exception loading:music/buildup/[noloop]The Planets - Mars (Part A).ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@2707ae7f
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@2707ae7f
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:76)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.slick.SlickGameSession.ensureRendererEngine(SlickGameSession.kt:233)
+	at io.github.rwx.slick.SlickGame.init(SlickGame.kt:261)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame$lambda$0(EmbeddedSlickGameContainer.kt:147)
+	at org.lwjgl.opengl.awt.AWTGLCanvas.runInContext(AWTGLCanvas.java:294)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame(EmbeddedSlickGameContainer.kt:133)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.start(EmbeddedSlickGameContainer.kt:98)
+	at io.github.rwx.slick.SlickGameSession.start$lambda$2(SlickGameSession.kt:136)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 19 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\buildup\[noloop]The Planets - Mars (Part A).ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 22 more
+Caused by: java.io.FileNotFoundException: assets\music\buildup\[noloop]The Planets - Mars (Part A).ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 24 more
+RustedWarfare: Skipping track:[noloop]The Planets - Mars (Part A).ogg
+RustedWarfare: Exception loading:music/buildup/[noloop]The Planets - Mars (Part B).ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@3fc954a6
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@3fc954a6
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:76)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.slick.SlickGameSession.ensureRendererEngine(SlickGameSession.kt:233)
+	at io.github.rwx.slick.SlickGame.init(SlickGame.kt:261)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame$lambda$0(EmbeddedSlickGameContainer.kt:147)
+	at org.lwjgl.opengl.awt.AWTGLCanvas.runInContext(AWTGLCanvas.java:294)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame(EmbeddedSlickGameContainer.kt:133)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.start(EmbeddedSlickGameContainer.kt:98)
+	at io.github.rwx.slick.SlickGameSession.start$lambda$2(SlickGameSession.kt:136)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 19 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\buildup\[noloop]The Planets - Mars (Part B).ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 22 more
+Caused by: java.io.FileNotFoundException: assets\music\buildup\[noloop]The Planets - Mars (Part B).ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 24 more
+RustedWarfare: Skipping track:[noloop]The Planets - Mars (Part B).ogg
+RustedWarfare: Exception loading:music/attacked/Adama-Bobthede-11966.ogg
+RustedWarfare: com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@62b87bd7
+RustedWarfare: cause:java.lang.reflect.InvocationTargetException
+com.corrodinggames.rts.java.audio.util.AudioException: Error creating music com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music for file: com.corrodinggames.rts.java.audio.util.AudioFile@62b87bd7
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:127)
+	at com.corrodinggames.rts.java.OpenALMusic.<init>(OpenALMusic.java:22)
+	at com.corrodinggames.rts.java.OpenALMusicFactory.createMusic(OpenALMusicFactory.java:45)
+	at com.corrodinggames.rts.gameFramework.MusicManager.loadMusic(MusicManager.java:179)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.load(MusicCategory.java:57)
+	at com.corrodinggames.rts.gameFramework.MusicCategory.loadAll(MusicCategory.java:77)
+	at com.corrodinggames.rts.gameFramework.MusicManager.init(MusicManager.java:153)
+	at com.corrodinggames.rts.game.GameLogic.init(GameLogic.java:443)
+	at com.corrodinggames.rts.gameFramework.GameEngine.createGameEngine(GameEngine.java:850)
+	at io.github.rwx.session.GameSession.ensureRendererEngine$lambda$0$0(GameSession.kt:221)
+	at io.github.rwx.session.GameSession.ensureSessionEngineLocked(GameSession.kt:1271)
+	at io.github.rwx.session.GameSession.ensureRendererEngine(GameSession.kt:220)
+	at io.github.rwx.slick.SlickGameSession.ensureRendererEngine(SlickGameSession.kt:233)
+	at io.github.rwx.slick.SlickGame.init(SlickGame.kt:261)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame$lambda$0(EmbeddedSlickGameContainer.kt:147)
+	at org.lwjgl.opengl.awt.AWTGLCanvas.runInContext(AWTGLCanvas.java:294)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.renderFrame(EmbeddedSlickGameContainer.kt:133)
+	at io.github.rwx.slick.EmbeddedSlickGameContainer.start(EmbeddedSlickGameContainer.kt:98)
+	at io.github.rwx.slick.SlickGameSession.start$lambda$2(SlickGameSession.kt:136)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.corrodinggames.rts.java.audio.lwjgl.OpenALAudio.newMusic(OpenALAudio.java:125)
+	... 19 more
+Caused by: java.lang.RuntimeException: java.io.FileNotFoundException: assets\music\attacked\Adama-Bobthede-11966.ogg (The system cannot find the path specified)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:37)
+	at com.corrodinggames.rts.java.audio.lwjgl.Ogg$Music.<init>(Ogg.java:24)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 22 more
+Caused by: java.io.FileNotFoundException: assets\music\attacked\Adama-Bobthede-11966.ogg (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at com.corrodinggames.rts.java.audio.util.AudioFile.a(AudioFile.java:35)
+	... 24 more
+RustedWarfare: Skipping track:Adama-Bobthede-11966.ogg
+RustedWarfare: init(): using Graphics instance
+RustedWarfare: Music system crashed
+RustedWarfare: java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+RustedWarfare: cause:null
+java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at com.corrodinggames.rts.gameFramework.MusicManager.getRandomMusicPath(MusicManager.java:250)
+	at com.corrodinggames.rts.gameFramework.MusicManager.updateMusicInner(MusicManager.java:460)
+	at com.corrodinggames.rts.gameFramework.MusicManager.updateMusic(MusicManager.java:338)
+	at com.corrodinggames.rts.gameFramework.MusicUpdateThread.run(MusicUpdateThread.java:30)
+RustedWarfare: Stopping music
+RustedWarfare: reportProblem: Music subsystem crashed, music has been disabled to keep your game running. Please send your logs.
+RustedWarfare: alert:Music subsystem crashed, music has been disabled to keep your game running. Please send your logs.
+RustedWarfare: We have an initial screen size, can do early setup of image buffers
+RustedWarfare: Density size changed now: 1.0, refreshing fonts
+RustedWarfare: map:setupLayerBuffers for size:1034
+RustedWarfare: layerBufferSize:512
+RustedWarfare: layerBuffer:5x5 = 25
+RustedWarfare: ----- layerBuffers create in:84.5644 ms
+RustedWarfare: Creating minimap image buffers..
+RustedWarfare: PathEngine:We have 16 cores, creating extra solvers
+RustedWarfare: smallTextPaint size: 12.0
+RustedWarfare: disabledSteam - loadWorkshopMods
+RustedWarfare: loading mod custom units at:/SD/mods/units
+RustedWarfare: loading mod custom units at:builtin_mods
+RustedWarfare: openAssetCached: Cache miss for: builtin_mods/mega_builders/mod-info.txt
+RustedWarfare: openAssetCached: Reading: builtin_mods/mega_builders/mod-info.txt
+RustedWarfare: openAssetCached: Got 0 timestamp for: builtin_mods/mega_builders/mod-info.txt cannot cache
+RustedWarfare: Registered JVM mod with engine: Area Control (area-control)
+RustedWarfare: Registered JVM mod with engine: RW Commander Decision Classifier (rw-commander-classifier)
+RustedWarfare: Discovered 2 JVM mods
+RustedWarfare: ========= Mods ===========
+RustedWarfare: Number of mods:3
+RustedWarfare: Mod: 'Area Control
+RustedWarfare: Mod: 'Mega Builders
+RustedWarfare: Mod: 'RW Commander Decision Classifier
+RustedWarfare: ================================
+RustedWarfare: Loading mod selection
+RustedWarfare: Activated 1 enabled JVM mods
+RustedWarfare: smoothFog load took:23.486ms
+RustedWarfare: loadAllUnits took:831.194ms
+RustedWarfare: disabledSteam - loadWorkshopMods
+RustedWarfare: loading mod custom units at:/SD/mods/units
+RustedWarfare: loading mod custom units at:builtin_mods
+RustedWarfare: JVM mod sources unchanged, keeping 2 loaded JVM mods
+RustedWarfare: ========= Mods ===========
+RustedWarfare: Number of mods:3
+RustedWarfare: Mod: 'Area Control
+RustedWarfare: Mod: 'Mega Builders
+RustedWarfare: Mod: 'RW Commander Decision Classifier
+RustedWarfare: ================================
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/aa_beam_gunship/aa_beam_gunship.ini
+RustedWarfare: Failed to watch: assets/units/aa_beam_gunship/aa_beam_gunship.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/aa_beam_gunship/aa_beam_gunship_afterburn.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/amphibious_jet/amphibious_jet.ini
+RustedWarfare: Failed to watch: assets/units/amphibious_jet/amphibious_jet.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/amphibious_jet/amphibious_jet_transition.ini
+RustedWarfare: Failed to watch: assets/units/amphibious_jet/amphibious_jet.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/amphibious_jet/amphibious_jet_underwater.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/bomber/bomber.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/bug_base/bug_generator/bug_generator.ini
+RustedWarfare: Loading team shaders...
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/bug_base/bug_generator/bug_generatorT2.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/bug_melee/bug_melee_t31.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_bee/bug_bee.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_extractor/bug_extractor.ini
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_extractor/bug_extractor.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_extractor/bug_extractorT2.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_fly/bug_fly.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_generator/bug_generator.ini
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_generator/bug_generator.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_generator/bug_generatorT2.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_melee/bug_melee.ini
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_melee/bug_melee.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_melee/bug_melee_large.ini
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_melee/bug_melee.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_melee/bug_melee_small.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_nest/bug_nest.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_ranged/bug_ranged.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_spore/bug_spore.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bug_turret/bug_turret.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bugs/bug_pickup.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bugs/bug_wasp.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/classic_bugs/bugs_t2/bug_ranged_t2.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/combat_engineer/combat_engineer.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/experimental_carrier/Experiemental_carrier.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/experimental_dropship/experimental_dropship.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/experimental_gunship/experimental_gunship.ini
+RustedWarfare: Failed to watch: assets/units/experimental_gunship/experimental_gunship.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/experimental_gunship/experimental_gunship_landed.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/experimental_spider/experimental_spider.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/experimental_tank/experimental_tank.ini
+RustedWarfare: Failed to watch: assets/units/extractor/extractor_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/extractor/extractor.ini
+RustedWarfare: Failed to watch: assets/units/extractor/extractor_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/extractor/extractorT2.ini
+RustedWarfare: Failed to watch: assets/units/extractor/extractor_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/extractor/extractorT3.ini
+RustedWarfare: Failed to watch: assets/units/extractor/extractor_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/extractor/extractorT3_overclocked.ini
+RustedWarfare: Failed to watch: assets/units/extractor/extractor_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/extractor/extractorT3_reinforced.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/fabricator/fabricatorT1.ini
+RustedWarfare: Failed to watch: assets/units/fabricator/fabricatorT1.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/fabricator/fabricatorT2.ini
+RustedWarfare: Failed to watch: assets/units/fabricator/fabricatorT1.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/fabricator/fabricatorT3.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/fire_bee/fire_bee.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/heavy_aa_ship/heavy_aa_ship.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/heavy_battleship/heavy_battleship.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/heavy_interceptor/heavyInterceptor.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/heavy_missile_ship/heavy_missile_ship.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/heavy_sub/heavy_sub.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/helicopter/helicopter.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/interceptor/interceptor.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/laboratory/laboratory.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/laser_tank/laser_tank.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/light_gunship/light_gunship.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/light_sub/light_sub.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mammoth_tank/mammoth_tank.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mech_engineer/mech_engineer.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mech_factory/mechFactory.ini
+RustedWarfare: Failed to watch: assets/units/mech_factory/mechFactory.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mech_factory/mechFactoryT2.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_med_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_artillery.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_large_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_bunker.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_bunker.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_large_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_bunker_deployed.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_large_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_flame.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_med_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_flying_landed.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_flying_landed.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_med_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_flying_takeoff.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_heavyMissile.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_large_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_laser.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_large_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_lightning.ini
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_med_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_large/mech_minigun.ini
+RustedWarfare: Failed to watch: assets/units/mechs_small/mechs_small_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_small/mech_gun.ini
+RustedWarfare: Failed to watch: assets/units/mechs_small/mechs_small_common.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/mechs_small/mech_missile.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/miscellaneous/flare_10s.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/missile_airship/missile_airship.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/missile_tank/missile_tank.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/missing_unit/missing.ini
+RustedWarfare: Setting missingPlaceHolder
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/antiair.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/antiairFlak.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/antiairT2.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/antinuke.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/artillery.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/blink.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/emptySlot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/fabricator.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/fabricator.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/fabricatorT2.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/gunturret.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/gunturretT2.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/laser_defense.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/lightning.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/modular_spider.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/modular_spider.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/modular_spider_nonEmpty.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/shieldGen.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/smallgun.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_weapon_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/smallgunT2.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/speed.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/speed.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/common_slot.ini
+RustedWarfare: Failed to watch: assets/units/modular_spider/baseSlot.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/modular_spider/speed_incomplete.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/nautilus/nautilus.ini
+RustedWarfare: Failed to watch: assets/units/nautilus/nautilus.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/nautilus/nautilusLand.ini
+RustedWarfare: Failed to watch: assets/units/nautilus/nautilus.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/nautilus/nautilusSurface.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/nautilus/robotCrab/robotCrab.ini
+RustedWarfare: Failed to watch: assets/units/nautilus/robotCrab/robotCrab.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/nautilus/robotCrab/robotCrabWater.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/nukes/antinuke_launcher.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/nukes/nuke_launcher.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/outpost/outpost.ini
+RustedWarfare: Failed to watch: assets/units/outpost/outpost.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/outpost/outpostT2.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/plasma_tank/plasma_tank.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/resource_deposits/creditsCrate.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/resource_deposits/crystal_mid.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/scout/scout.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/spy_drone/spy_drone.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/tanks/artillery.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/tanks/heavy_artillery.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/tanks/tank.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_antiair.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_antiair_flakgun.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_antiair_t2.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_antiair_t3.ini
+RustedWarfare: Failed to watch: assets/units/turrets/turret_common_land.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_t1.ini
+RustedWarfare: Failed to watch: assets/units/turrets/turret_common_land.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_t1_artillery.ini
+RustedWarfare: Failed to watch: assets/units/turrets/turret_common_land.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_t1_lightning.ini
+RustedWarfare: Failed to watch: assets/units/turrets/turret_common_land.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_t2_artillery.ini
+RustedWarfare: Failed to watch: assets/units/turrets/turret_common_land.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_t2_flame.ini
+RustedWarfare: Failed to watch: assets/units/turrets/turret_common_land.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_t2_gun.ini
+RustedWarfare: Failed to watch: assets/units/turrets/turret_common_land.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_t2_lightning.ini
+RustedWarfare: Failed to watch: assets/units/turrets/turret_common_land.ini
+RustedWarfare: Failed to watch: assets/units/all-units.template
+RustedWarfare: Failed to watch: assets/units/turrets/turret_t3_gun.ini
+RustedWarfare: Disabled mod at:C:\Users\Leandro Soneja\AppData\Roaming\rwx\cache\jvm-mod-api\area-control (name:Area Control)
+RustedWarfare: Disabled mod at:builtin_mods/mega_builders (name:Mega Builders)
+RustedWarfare: Loading mod at:C:\Users\Leandro Soneja\AppData\Roaming\rwx\cache\jvm-mod-api\rw-commander-classifier (name:RW Commander Decision Classifier)
+RustedWarfare: ==Timing==
+RustedWarfare: imageLoad: 147.961ms
+RustedWarfare: imageLoadOrGet: 440.104ms
+RustedWarfare: soundLoad: 0ms
+RustedWarfare: soundLoadOrGet: 0.353ms
+RustedWarfare: iniParse: 40.872ms
+RustedWarfare: unitParse: 1642.035ms
+RustedWarfare: iniOpen: 261.715ms
+RustedWarfare: iniClose: 0.341ms
+RustedWarfare: iniSetup: 115.688ms
+RustedWarfare: actionParse: 89.994ms
+RustedWarfare: unitParsePartA: 1049.862ms
+RustedWarfare: unitParsePartB: 1153.962ms
+RustedWarfare: unitParsePartC: 1353.438ms
+RustedWarfare: unitParsePartD: 1359.699ms
+RustedWarfare: enableAll: 
+RustedWarfare: Done loading custom units. image cacheHits:402 image cacheMisses:305 (in: 1825.1006ms)
+RustedWarfare: ========= Mods data loaded ===========
+RustedWarfare: Number of mods:3
+RustedWarfare: Mod: 'Area Control' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'Mega Builders' - Memory use:0.00 mb - disabled  (disabled)
+RustedWarfare: Mod: 'RW Commander Decision Classifier' - Memory use:0.00 mb 
+RustedWarfare: ================================
+RustedWarfare: CustomUnits took:1885.787ms
+RustedWarfare: isOverLiquid called without map loaded
+RustedWarfare: isOverLiquid called without map loaded
+RustedWarfare: isOverLiquid called without map loaded
+RustedWarfare: isOverLiquid called without map loaded
+RustedWarfare: allUnitsChecksum took:1.153ms
+RustedWarfare: Init completed
+RustedWarfare: Loading took:5477.881ms
+RustedWarfare: loadAMenuMap took:0.047ms
+RustedWarfare: --- setRunning ---
+RustedWarfare: GameThread disabled: external game loop driver is active
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: remove with keepInGPUMemory=true
+RustedWarfare: --- setRunning ---
+RustedWarfare: GameThread disabled: external game loop driver is active
+RustedWarfare: --- setStoppedIfNotInGameThread ---
+RustedWarfare: --- setStopped ---
+RustedWarfare: enableAll: 
+RustedWarfare:  --- Loading map ---
+RustedWarfare: Mapfile: assets/maps/menu_background/menu2.tmx
+RustedWarfare: ---- Loading map data ----
+RustedWarfare: Map size: 170, 170
+RustedWarfare: Setting up team fog..
+RustedWarfare: Map type: mission
+RustedWarfare: Found 6 map triggers
+RustedWarfare: global Seed: 121004958
+RustedWarfare: getMapLevel for :maps/menu_background/menu2.tmx file:menu2.tmx
+RustedWarfare: PathEngine: Setting up map costs
+RustedWarfare: PathEngine: Ready
+RustedWarfare: selectAnyOnScreenBuilder: no builder found
+RustedWarfare: map:setupLayerBuffers for size:1283
+RustedWarfare: layerBufferSize:512
+RustedWarfare: layerBuffer:5x5 = 25
+RustedWarfare: ----- layerBuffers create in:50.1992 ms
+RustedWarfare: ai_debug(3):firstRun: no command center found
+RustedWarfare: Not showing defeated message: Player - 4 had no starting units (Team: A)
+RustedWarfare: ai_debug(4):firstRun: no command center found
+RustedWarfare: Not showing defeated message: Player - 5 had no starting units (Team: E)
+RustedWarfare: ai_debug(5):firstRun: no command center found
+RustedWarfare: Not showing defeated message: Player - 6 had no starting units (Team: F)
+RustedWarfare: ai_debug(6):firstRun: no command center found
+RustedWarfare: Not showing defeated message: Player - 7 had no starting units (Team: G)
+RustedWarfare: ai_debug(7):firstRun: no command center found
+RustedWarfare: Not showing defeated message: Player - 8 had no starting units (Team: H)
+RustedWarfare: ai_debug(8):firstRun: no command center found
+RustedWarfare: Not showing defeated message: Player - 9 had no starting units (Team: I)
+RustedWarfare: ai_debug(9):firstRun: no command center found
+RustedWarfare: Not showing defeated message: Player - 10 had no starting units (Team: J)
+RustedWarfare: MissionEngine:triggerLog:firstActivation: move at:5 for teamId:0 to targetId:2 (#units:4)
+RustedWarfare: MissionEngine:triggerLog:firstActivation: move at:5 for teamId:0 to targetId:3 (#units:3)
+RustedWarfare: MissionEngine:triggerLog:firstActivation: move at:5 for teamId:0 to targetId:5 (#units:7)
+RustedWarfare: MissionEngine:triggerLog:firstActivation: move at:5 for teamId:0 to targetId:5 (#units:1)
+RustedWarfare: --setting up minimap--
+RustedWarfare: Creating minimap image buffers..
+RustedWarfare: Building smoothFog_cache
+RustedWarfare: Minimap map render took:44.253ms
+RustedWarfare: MissionEngine:triggerLog:firstActivation: move at:2078 for teamId:1 to targetId:6 (#units:5)
+RustedWarfare: MissionEngine:triggerLog:firstActivation: move at:8253 for teamId:1 to targetId:6 (#units:4)
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Big Island (2p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Ice Island (2p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Lake (2p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Small_Island (2p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p2]Two_cold_sides (2p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p3]King of the Middle (3p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Circle Control (4p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Desert (4p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Islands (4p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Lava Maze (4p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Lava Vortex (4p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Magma Island (4p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p6]Crossing (6p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p6]Shore to Shore (6p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p6]Valley Pass (6p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Bridges Over Lava (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Huge Subdivide (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Interlocked (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Interlocked Large (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Isle Ring (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Large Ice Outcrop (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Lava Bio-grid(8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Lava Divide(8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Many Islands (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Random Islands (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Tornado eye (8p) [by hxyy].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Two Sides (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Volcano (8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[p8]Volcano Crater(8p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Crossing Large (10p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Enclosed Island (10p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Kingdoms (10p) [by Vulkan].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Large Lava Divide (10p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Many Islands Large (10p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Two Sides Remake (10p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Two_Large_Islands_(10p).tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Valley Arena (10p) [by_uber].tmx
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Wetlands (10p).tmx
+RustedWarfare: buildAndReplaceClearanceCost being skipped
+RustedWarfare: buildAndReplaceClearanceCost being skipped
+RustedWarfare: enableAll: 
+RustedWarfare: network:singleplayer server started
+RustedWarfare: Team(id: 1, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 2, name:AI - Medium):aiDifficultyOverride=3
+RustedWarfare: Team(id: 3, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 4, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 5, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 6, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 7, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 8, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 9, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 1, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 2, name:AI - Impossible):aiDifficultyOverride=3
+RustedWarfare: Team(id: 3, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 4, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 5, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 6, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 7, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 8, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 9, name:AI - Medium):aiDifficultyOverride=3
+RustedWarfare: Team(id: 1, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 2, name:AI - Impossible):aiDifficultyOverride=3
+RustedWarfare: Team(id: 3, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 4, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 5, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 6, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 7, name:AI - Medium):aiDifficultyOverride=3
+RustedWarfare: Team(id: 8, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 9, name:AI - Impossible):aiDifficultyOverride=3
+RustedWarfare: Team(id: 1, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 2, name:AI - Impossible):aiDifficultyOverride=3
+RustedWarfare: Team(id: 3, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 4, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 5, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 6, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 7, name:AI - Impossible):aiDifficultyOverride=3
+RustedWarfare: Team(id: 8, name:AI - Medium):aiDifficultyOverride=null
+RustedWarfare: Team(id: 9, name:AI - Impossible):aiDifficultyOverride=3
+RustedWarfare: Sending start game....
+RustedWarfare: Starting new network game (4f6704b2-1265-440f-bbec-3c1c3b00baf9)
+RustedWarfare: NetworkCallbacks:startGameEvent()
+RustedWarfare: --- setStoppedIfNotInGameThread ---
+RustedWarfare: --- setStopped ---
+RustedWarfare: applyPendingNetworkUnits: no server units list found
+RustedWarfare:  --- Loading map ---
+RustedWarfare: Mapfile: assets/maps/skirmish/[z;p10]Many Islands Large (10p).tmx
+RustedWarfare: ---- Loading map data ----
+RustedWarfare: Map size: 350, 350
+RustedWarfare: Setting up team fog..
+RustedWarfare: Map type: skirmish
+RustedWarfare: Found 0 map triggers
+RustedWarfare: global Seed: 0
+RustedWarfare: Unit cap is now: 1000
+RustedWarfare: there are 20 units on this map and 120 trees
+RustedWarfare: getMapLevel for :maps/skirmish/[z;p10]Many Islands Large (10p).tmx file:[z;p10]Many Islands Large (10p).tmx
+RustedWarfare: PathEngine: Setting up map costs
+RustedWarfare: PathEngine: Ready
+RustedWarfare: selectAnyOnScreenBuilder: found builder
+RustedWarfare: Disabling network for singleplayer
+RustedWarfare: --setting up minimap--
+RustedWarfare: Creating minimap image buffers..
+RustedWarfare: Building smoothFog_cache
+RustedWarfare: Minimap map render took:134.728ms
+RustedWarfare: buildAndReplaceClearanceCost being skipped
+RustedWarfare: buildAndReplaceClearanceCost being skipped
+RustedWarfare: minimap:minimap size has changed, reseting
+RustedWarfare: --setting up minimap--
+RustedWarfare: Creating minimap image buffers..
+RustedWarfare: Minimap map render took:92.689ms
+RustedWarfare: minimap:minimap size has changed, reseting
+RustedWarfare: --setting up minimap--
+RustedWarfare: Creating minimap image buffers..
+RustedWarfare: Minimap map render took:146.374ms

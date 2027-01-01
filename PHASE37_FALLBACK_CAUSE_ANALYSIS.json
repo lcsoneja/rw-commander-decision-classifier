@@ -1,0 +1,3707 @@
+{
+  "source_glob": "dev-tests/ab-runs-income-first/**/commander-*.jsonl",
+  "triggerTotalsFromJournals": {
+    "triggers": 402,
+    "emergencyAccepted": 73,
+    "defendPriority": 114,
+    "fallbacks": 215
+  },
+  "fallbackCategories": {
+    "veto_hazardous_sector_bootstrap": 16,
+    "deferred_by_economy_at_generation": 192,
+    "veto_hazardous_sector_production_expand": 4,
+    "no_build_or_bootstrap_action": 3
+  },
+  "fallbackCanBeChosen": {
+    "false": 215
+  },
+  "fallbackPostGenerationReasonCounts": {},
+  "fallbackDeferredByEconomy": {
+    "count": 192,
+    "qualityBelowMin": 149,
+    "deferReserveValues": {
+      "0.0": 55,
+      "375.0": 79,
+      "525.0": 58
+    }
+  },
+  "fallbackWithProductionSummary": 4,
+  "acceptedEmergency": {
+    "count": 73,
+    "withProductionSummary": 71,
+    "withoutProductionSummary": [
+      {
+        "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270027\\commander-logs\\commander-t2-20261230-153038.jsonl",
+        "tick": 31680,
+        "summary": "Bootstrap: use action u_lightGunship -> lightGunship on airFactory at (644,1661), cost {credits=250} [capability bootstrap]",
+        "cost": 250.0,
+        "productionSummarized": false
+      },
+      {
+        "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270032\\commander-logs\\commander-t2-20261230-153131.jsonl",
+        "tick": 6720,
+        "summary": "Expand: build c_turret_t1 on builder at (494,2171), cost {credits=500}",
+        "cost": 500.0,
+        "productionSummarized": false
+      }
+    ]
+  },
+  "conclusion": "The trigger fired whenever economy.incomeRate <= 0 (402 times) before findIncomeFirstExpand ran. 215 fallbacks all failed the canBeChosen() check: 192 expand options were deferred by EconomyQuality at option generation (including construction reserve 375/525 and quality/cost limits), 20 were vetoed by the hazardous-sector feasibility guard (16 bootstrap, 4 priced income expand), and 3 had no build/bootstrap action. None reached the post-generation raw affordability/quality/reserve checks on a choosable option. 71/73 accepted emergency summaries show a production map; 2/73 did not (bootstrap lightGunship, c_turret_t1), because findIncomeFirstExpand does not check production.",
+  "falls": [
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t1-active-s20270006\\commander-logs\\commander-t1-20261230-152640.jsonl",
+      "tick": 5280,
+      "category": "veto_hazardous_sector_bootstrap",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Bootstrap: use action c_antiAirTurretT2_0 -> c_antiAirTurretT2 on c_antiAirTurret at (695,1531), cost {credits=1200} [capability bootstrap]",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t1-active-s20270006\\commander-logs\\commander-t1-20261230-152640.jsonl",
+      "tick": 5760,
+      "category": "veto_hazardous_sector_bootstrap",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Bootstrap: use action c_antiAirTurretT2_0 -> c_antiAirTurretT2 on c_antiAirTurret at (695,1531), cost {credits=1200} [capability bootstrap]",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t1-active-s20270042\\commander-logs\\commander-t1-20261230-153312.jsonl",
+      "tick": 7680,
+      "category": "veto_hazardous_sector_bootstrap",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Bootstrap: use action u_builder -> builder on landFactory at (455,1491), cost {credits=500} [capability bootstrap]",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t1-active-s20270042\\commander-logs\\commander-t1-20261230-153312.jsonl",
+      "tick": 8160,
+      "category": "veto_hazardous_sector_bootstrap",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Bootstrap: use action u_builder -> builder on landFactory at (455,1491), cost {credits=500} [capability bootstrap]",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270002\\commander-logs\\commander-t2-20261230-152552.jsonl",
+      "tick": 11040,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.604 < min 0.200 (expansion, reserve=0.000 credits, spendable=211.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.604 < min 0.200 (expansion, reserve=0.000 credits, spendable=211.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.6044,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 211.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270002\\commander-logs\\commander-t2-20261230-152552.jsonl",
+      "tick": 11520,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.604 < min 0.200 (expansion, reserve=0.000 credits, spendable=211.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.604 < min 0.200 (expansion, reserve=0.000 credits, spendable=211.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.6044,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 211.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270002\\commander-logs\\commander-t2-20261230-152552.jsonl",
+      "tick": 12000,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.604 < min 0.200 (expansion, reserve=0.000 credits, spendable=211.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.604 < min 0.200 (expansion, reserve=0.000 credits, spendable=211.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.6044,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 211.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270002\\commander-logs\\commander-t2-20261230-152552.jsonl",
+      "tick": 12480,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.604 < min 0.200 (expansion, reserve=0.000 credits, spendable=211.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.604 < min 0.200 (expansion, reserve=0.000 credits, spendable=211.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.6044,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 211.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 6240,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 6720,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 7200,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 7680,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 8160,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 8640,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 9120,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 9600,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 10080,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 10560,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 11040,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 11520,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 12000,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 12480,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 12960,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 13440,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 13920,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 14400,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 14880,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 15360,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 15840,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 16320,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 16800,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 17280,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 17760,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 18240,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 18720,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 19200,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 19680,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 20160,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 20640,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 21120,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 21600,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 22080,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 22560,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 23040,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 23520,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 24000,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 24480,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 24960,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 25440,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 25920,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 26400,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 26880,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 27360,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 27840,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 28320,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 28800,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 29280,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 29760,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 30240,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-330.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -330.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 31200,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.179 < min 0.200 (expansion, reserve=0.000 credits, spendable=44.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.179 < min 0.200 (expansion, reserve=0.000 credits, spendable=44.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1792,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 44.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 31680,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.179 < min 0.200 (expansion, reserve=0.000 credits, spendable=44.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.179 < min 0.200 (expansion, reserve=0.000 credits, spendable=44.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1792,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 44.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 32160,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.179 < min 0.200 (expansion, reserve=0.000 credits, spendable=44.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.179 < min 0.200 (expansion, reserve=0.000 credits, spendable=44.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1792,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 44.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 32640,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.179 < min 0.200 (expansion, reserve=0.000 credits, spendable=44.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.179 < min 0.200 (expansion, reserve=0.000 credits, spendable=44.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1792,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 44.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 33120,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.179 < min 0.200 (expansion, reserve=0.000 credits, spendable=44.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.179 < min 0.200 (expansion, reserve=0.000 credits, spendable=44.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1792,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 44.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 33600,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.179 < min 0.200 (expansion, reserve=0.000 credits, spendable=44.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.179 < min 0.200 (expansion, reserve=0.000 credits, spendable=44.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1792,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 44.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 34080,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.179 < min 0.200 (expansion, reserve=0.000 credits, spendable=44.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.179 < min 0.200 (expansion, reserve=0.000 credits, spendable=44.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1792,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 44.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270003\\commander-logs\\commander-t2-20261230-152615.jsonl",
+      "tick": 34560,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.179 < min 0.200 (expansion, reserve=0.000 credits, spendable=44.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.179 < min 0.200 (expansion, reserve=0.000 credits, spendable=44.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1792,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 44.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 7680,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 8160,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 8640,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 9120,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 9600,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 10080,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 10560,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 11040,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 11520,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 12000,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 12480,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 12960,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 13440,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 13920,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 14400,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 14880,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 15360,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 15840,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 16320,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 16800,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 17280,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 17760,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 18240,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 18720,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-380.200))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -380.2
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 18780,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.4137,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 144.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 19200,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.4137,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 144.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 19680,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.4137,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 144.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 20160,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.4137,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 144.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 20640,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.4137,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 144.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 21120,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.4137,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 144.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 21600,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.4137,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 144.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 22080,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.4137,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 144.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 22560,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.4137,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 144.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270009\\commander-logs\\commander-t2-20261230-152721.jsonl",
+      "tick": 23040,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.414 < min 0.200 (expansion, reserve=0.000 credits, spendable=144.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.4137,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 144.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270012\\commander-logs\\commander-t2-20261230-152745.jsonl",
+      "tick": 5280,
+      "category": "veto_hazardous_sector_bootstrap",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Bootstrap: use action u_builder -> builder on landFactory at (434,1671), cost {credits=500} [capability bootstrap]",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270012\\commander-logs\\commander-t2-20261230-152745.jsonl",
+      "tick": 5760,
+      "category": "veto_hazardous_sector_bootstrap",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Bootstrap: use action u_builder -> builder on landFactory at (434,1671), cost {credits=500} [capability bootstrap]",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270012\\commander-logs\\commander-t2-20261230-152745.jsonl",
+      "tick": 6240,
+      "category": "veto_hazardous_sector_bootstrap",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Bootstrap: use action u_builder -> builder on landFactory at (434,1671), cost {credits=500} [capability bootstrap]",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270015\\commander-logs\\commander-t2-20261230-152827.jsonl",
+      "tick": 5760,
+      "category": "veto_hazardous_sector_bootstrap",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Bootstrap: use action u_builder -> builder on landFactory at (454,1811), cost {credits=500} [capability bootstrap]",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270015\\commander-logs\\commander-t2-20261230-152827.jsonl",
+      "tick": 6720,
+      "category": "veto_hazardous_sector_bootstrap",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Bootstrap: use action u_builder -> builder on landFactory at (454,1811), cost {credits=500} [capability bootstrap]",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 4800,
+      "category": "veto_hazardous_sector_bootstrap",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Bootstrap: use action u_builder -> builder on landFactory at (394,1951), cost {credits=500} [capability bootstrap]",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 5280,
+      "category": "veto_hazardous_sector_bootstrap",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Bootstrap: use action u_builder -> builder on landFactory at (394,1951), cost {credits=500} [capability bootstrap]",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 9600,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.485 < min 0.200 (expansion, reserve=525.000 credits, spendable=169.850)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.485 < min 0.200 (expansion, reserve=525.000 credits, spendable=169.850))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.4853,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": 169.85
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 10080,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 10560,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 11040,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 11520,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 12000,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 12480,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 12960,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 13440,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 13920,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 14400,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 14880,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 15360,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 15840,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 16320,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 16800,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 17280,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 17760,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 18240,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 18720,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 19200,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 19680,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 20160,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 20640,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 21120,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 21600,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 22080,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 22560,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 23040,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 23520,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 24000,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 24480,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 24960,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 25440,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=525.000 credits, spendable=-330.150))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 525.0,
+      "deferSpendable": -330.15
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 25470,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.557 < min 0.200 (expansion, reserve=0.000 credits, spendable=194.850)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.557 < min 0.200 (expansion, reserve=0.000 credits, spendable=194.850))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.5567,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 194.85
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 25920,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.557 < min 0.200 (expansion, reserve=0.000 credits, spendable=194.850)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.557 < min 0.200 (expansion, reserve=0.000 credits, spendable=194.850))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.5567,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 194.85
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 26400,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.557 < min 0.200 (expansion, reserve=0.000 credits, spendable=194.850)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.557 < min 0.200 (expansion, reserve=0.000 credits, spendable=194.850))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.5567,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 194.85
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270017\\commander-logs\\commander-t2-20261230-152849.jsonl",
+      "tick": 26880,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.557 < min 0.200 (expansion, reserve=0.000 credits, spendable=194.850)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.557 < min 0.200 (expansion, reserve=0.000 credits, spendable=194.850))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.5567,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 194.85
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 6720,
+      "category": "veto_hazardous_sector_bootstrap",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Bootstrap: use action u_builder -> builder on landFactory at (734,1811), cost {credits=500} [capability bootstrap]",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 7200,
+      "category": "veto_hazardous_sector_bootstrap",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Bootstrap: use action u_builder -> builder on landFactory at (734,1811), cost {credits=500} [capability bootstrap]",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 7680,
+      "category": "veto_hazardous_sector_production_expand",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: build extractorT1 on builder at (710,1890), cost {credits=700}, production {credits=8}",
+      "economyDeferred": false,
+      "productionSummarized": true,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 8160,
+      "category": "veto_hazardous_sector_production_expand",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: build extractorT1 on builder at (710,1890), cost {credits=700}, production {credits=8}",
+      "economyDeferred": false,
+      "productionSummarized": true,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 8640,
+      "category": "veto_hazardous_sector_production_expand",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: build extractorT1 on builder at (710,1890), cost {credits=700}, production {credits=8}",
+      "economyDeferred": false,
+      "productionSummarized": true,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 9120,
+      "category": "veto_hazardous_sector_production_expand",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: build extractorT1 on builder at (710,1890), cost {credits=700}, production {credits=8}",
+      "economyDeferred": false,
+      "productionSummarized": true,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 9600,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 10080,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 10560,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 11040,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 11520,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 12000,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 12480,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 12960,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 13440,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 13920,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 14400,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 14880,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 15360,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 15840,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 16320,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 16800,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 17280,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 17760,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 18240,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 18720,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 19200,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 19680,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 20160,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 20640,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 21120,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 21600,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.146 < min 0.200 (expansion, reserve=375.000 credits, spendable=36.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1462,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": 36.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 22080,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-213.450)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-213.450))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -213.45
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 22560,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-213.450)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.000 < min 0.200 (expansion, reserve=375.000 credits, spendable=-213.450))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": 375.0,
+      "deferSpendable": -213.45
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 22680,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.646 < min 0.200 (expansion, reserve=0.000 credits, spendable=161.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.646 < min 0.200 (expansion, reserve=0.000 credits, spendable=161.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.6462,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 161.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 23040,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.646 < min 0.200 (expansion, reserve=0.000 credits, spendable=161.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.646 < min 0.200 (expansion, reserve=0.000 credits, spendable=161.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.6462,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 161.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 24000,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.646 < min 0.200 (expansion, reserve=0.000 credits, spendable=161.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.646 < min 0.200 (expansion, reserve=0.000 credits, spendable=161.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.6462,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 161.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 24480,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.646 < min 0.200 (expansion, reserve=0.000 credits, spendable=161.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.646 < min 0.200 (expansion, reserve=0.000 credits, spendable=161.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.6462,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 161.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270025\\commander-logs\\commander-t2-20261230-153017.jsonl",
+      "tick": 24960,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.646 < min 0.200 (expansion, reserve=0.000 credits, spendable=161.550)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.646 < min 0.200 (expansion, reserve=0.000 credits, spendable=161.550))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.6462,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 161.55
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270026\\commander-logs\\commander-t2-20261230-153024.jsonl",
+      "tick": 5760,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.913 < min 0.200 (expansion, reserve=0.000 credits, spendable=228.300)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.913 < min 0.200 (expansion, reserve=0.000 credits, spendable=228.300))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.9132,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 228.3
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270026\\commander-logs\\commander-t2-20261230-153024.jsonl",
+      "tick": 6240,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.913 < min 0.200 (expansion, reserve=0.000 credits, spendable=228.300)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.913 < min 0.200 (expansion, reserve=0.000 credits, spendable=228.300))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.9132,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 228.3
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270026\\commander-logs\\commander-t2-20261230-153024.jsonl",
+      "tick": 6720,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.913 < min 0.200 (expansion, reserve=0.000 credits, spendable=228.300)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.913 < min 0.200 (expansion, reserve=0.000 credits, spendable=228.300))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.9132,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 228.3
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270026\\commander-logs\\commander-t2-20261230-153024.jsonl",
+      "tick": 7200,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.913 < min 0.200 (expansion, reserve=0.000 credits, spendable=228.300)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.913 < min 0.200 (expansion, reserve=0.000 credits, spendable=228.300))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.9132,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 228.3
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270026\\commander-logs\\commander-t2-20261230-153024.jsonl",
+      "tick": 7680,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.913 < min 0.200 (expansion, reserve=0.000 credits, spendable=228.300)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.913 < min 0.200 (expansion, reserve=0.000 credits, spendable=228.300))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.9132,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 228.3
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270026\\commander-logs\\commander-t2-20261230-153024.jsonl",
+      "tick": 8160,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.652 < min 0.200 (expansion, reserve=0.000 credits, spendable=228.300)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.652 < min 0.200 (expansion, reserve=0.000 credits, spendable=228.300))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.6523,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 228.3
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270026\\commander-logs\\commander-t2-20261230-153024.jsonl",
+      "tick": 8640,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.652 < min 0.200 (expansion, reserve=0.000 credits, spendable=228.300)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.652 < min 0.200 (expansion, reserve=0.000 credits, spendable=228.300))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.6523,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 228.3
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270026\\commander-logs\\commander-t2-20261230-153024.jsonl",
+      "tick": 9120,
+      "category": "no_build_or_bootstrap_action",
+      "reasons": [
+        "infeasible:no build or bootstrap action available",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: unavailable (no build or bootstrap action available)",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 0.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270027\\commander-logs\\commander-t2-20261230-153038.jsonl",
+      "tick": 32160,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.287 < min 0.200 (expansion, reserve=0.000 credits, spendable=71.700)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.287 < min 0.200 (expansion, reserve=0.000 credits, spendable=71.700))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.2868,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 71.7
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270027\\commander-logs\\commander-t2-20261230-153038.jsonl",
+      "tick": 32640,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.287 < min 0.200 (expansion, reserve=0.000 credits, spendable=71.700)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.287 < min 0.200 (expansion, reserve=0.000 credits, spendable=71.700))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.2868,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 71.7
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270027\\commander-logs\\commander-t2-20261230-153038.jsonl",
+      "tick": 33120,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.287 < min 0.200 (expansion, reserve=0.000 credits, spendable=71.700)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.287 < min 0.200 (expansion, reserve=0.000 credits, spendable=71.700))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.2868,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 71.7
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270027\\commander-logs\\commander-t2-20261230-153038.jsonl",
+      "tick": 33600,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.287 < min 0.200 (expansion, reserve=0.000 credits, spendable=71.700)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.287 < min 0.200 (expansion, reserve=0.000 credits, spendable=71.700))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.2868,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 71.7
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270027\\commander-logs\\commander-t2-20261230-153038.jsonl",
+      "tick": 34080,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.287 < min 0.200 (expansion, reserve=0.000 credits, spendable=71.700)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.287 < min 0.200 (expansion, reserve=0.000 credits, spendable=71.700))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.2868,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 71.7
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270032\\commander-logs\\commander-t2-20261230-153131.jsonl",
+      "tick": 7200,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.379 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.379 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.3792,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 94.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270032\\commander-logs\\commander-t2-20261230-153131.jsonl",
+      "tick": 7680,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.379 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.379 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.3792,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 94.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270032\\commander-logs\\commander-t2-20261230-153131.jsonl",
+      "tick": 8160,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.379 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.379 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.3792,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 94.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270032\\commander-logs\\commander-t2-20261230-153131.jsonl",
+      "tick": 8640,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.271 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.271 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.2709,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 94.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270032\\commander-logs\\commander-t2-20261230-153131.jsonl",
+      "tick": 9120,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.271 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.271 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.2709,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 94.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270032\\commander-logs\\commander-t2-20261230-153131.jsonl",
+      "tick": 9600,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.271 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.271 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.2709,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 94.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270032\\commander-logs\\commander-t2-20261230-153131.jsonl",
+      "tick": 10080,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.135 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.135 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1354,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 94.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270032\\commander-logs\\commander-t2-20261230-153131.jsonl",
+      "tick": 10560,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.135 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.135 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1354,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 94.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270032\\commander-logs\\commander-t2-20261230-153131.jsonl",
+      "tick": 11040,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.135 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.135 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1354,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 94.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270032\\commander-logs\\commander-t2-20261230-153131.jsonl",
+      "tick": 11520,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.135 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.135 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1354,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 94.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270032\\commander-logs\\commander-t2-20261230-153131.jsonl",
+      "tick": 12000,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.135 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.135 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.800))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.1354,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 94.8
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270040\\commander-logs\\commander-t2-20261230-153257.jsonl",
+      "tick": 11520,
+      "category": "deferred_by_economy_at_generation",
+      "reasons": [
+        "infeasible:deferred by economy quality 0.271 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.850)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: deferred (deferred by economy quality 0.271 < min 0.200 (expansion, reserve=0.000 credits, spendable=94.850))",
+      "economyDeferred": true,
+      "productionSummarized": false,
+      "economyQuality": 0.271,
+      "minQuality": 0.2,
+      "deferReserve": 0.0,
+      "deferSpendable": 94.85
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270042\\commander-logs\\commander-t2-20261230-153319.jsonl",
+      "tick": 5280,
+      "category": "veto_hazardous_sector_bootstrap",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Bootstrap: use action u_builder -> builder on landFactory at (394,1751), cost {credits=500} [capability bootstrap]",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270042\\commander-logs\\commander-t2-20261230-153319.jsonl",
+      "tick": 6240,
+      "category": "veto_hazardous_sector_bootstrap",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Bootstrap: use action u_builder -> builder on landFactory at (394,1751), cost {credits=500} [capability bootstrap]",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270042\\commander-logs\\commander-t2-20261230-153319.jsonl",
+      "tick": 6720,
+      "category": "veto_hazardous_sector_bootstrap",
+      "reasons": [
+        "veto:feasibility guard: target is inside a hazardous sector (recent mass loss)",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Bootstrap: use action u_builder -> builder on landFactory at (394,1751), cost {credits=500} [capability bootstrap]",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270042\\commander-logs\\commander-t2-20261230-153319.jsonl",
+      "tick": 7200,
+      "category": "no_build_or_bootstrap_action",
+      "reasons": [
+        "infeasible:no build or bootstrap action available",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: unavailable (no build or bootstrap action available)",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    },
+    {
+      "journal": "dev-tests\\ab-runs-income-first\\bench-kingmiddle-incomefirst-t2-active-s20270042\\commander-logs\\commander-t2-20261230-153319.jsonl",
+      "tick": 7680,
+      "category": "no_build_or_bootstrap_action",
+      "reasons": [
+        "infeasible:no build or bootstrap action available",
+        "blocked_at_canBeChosen",
+        "canBeChosen=false"
+      ],
+      "summary": "Expand: unavailable (no build or bootstrap action available)",
+      "economyDeferred": false,
+      "productionSummarized": false,
+      "economyQuality": 1.0,
+      "minQuality": 0.2,
+      "deferReserve": null,
+      "deferSpendable": null
+    }
+  ]
+}

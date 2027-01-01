@@ -1,0 +1,51 @@
+rw-commander-mod\src\rwcommander\CommanderMod.java:1952: warning: dispose() in CommanderMod overrides dispose() in JvmMod; overridden method is a bridge method
+    public void dispose() {
+                ^
+1 warning
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/C:/Users/Leandro%20Soneja/.gradle/wrapper/dists/gradle-9.9.4-bin/cz5288b31tb0e8cpplasp7z5l/gradle-9.9.4/lib/native-platform-0.22-milestone-30.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Built /c/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dist/rw-commander.jar
+-rw-r--r-- 162 Leandro Soneja 197121 45412658 Dec 29 10:46 /c/Users/Leandro Soneja/Desktop/RW_Commander_DecisionClassifier/dist/rw-commander.jar
+assets/
+assets/mechanics-stats.tsv
+assets/models/
+assets/models/individual_tactic.onnx
+assets/models/team_strategy.onnx
+mod.toml
+rwcommander/
+rwcommander/ActionExecutor$Result.class
+rwcommander/ActionExecutor.class
+rwcommander/CommanderConfig.class
+rwcommander/CommanderHud.class
+rwcommander/CommanderHudKt.class
+rwcommander/CommanderMod$1.class
+rwcommander/CommanderMod$ExecutionResult.class
+rwcommander/CommanderMod.class
+rwcommander/ComposableSingletons$CommanderHudKt$lambda$1823847810$1$2$2$1$1.class
+rwcommander/ComposableSingletons$CommanderHudKt.class
+rwcommander/ContactTrack.class
+rwcommander/ContactTracker.class
+rwcommander/CounterMatrix$1.class
+rwcommander/CounterMatrix$Pick.class
+rwcommander/CounterMatrix.class
+rwcommander/DecisionEngine$AuthorityChoice.class
+rwcommander/DecisionEngine$Job.class
+rwcommander/DecisionEngine.class
+rwcommander/DecisionJournal$Outcome.class
+rwcommander/DecisionJournal.class
+rwcommander/DecisionOption.class
+rwcommander/Economy.class
+rwcommander/EnemyMovementLogger$Motion.class
+rwcommander/EnemyMovementLogger$Sample.class
+rwcommander/EnemyMovementLogger.class
+rwcommander/EngineBridge$FogView.class
+rwcommander/EngineBridge$TerrainView.class
+rwcommander/EngineBridge.class
+rwcommander/HoldReason.class
+rwcommander/HudBridge.class
+rwcommander/Layer1Controller$1.class
+rwcommander/Layer1Controller$2.class
+rwcommander/Layer1Controller$3.class

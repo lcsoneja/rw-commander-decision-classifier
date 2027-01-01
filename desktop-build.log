@@ -1,0 +1,251 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/C:/Users/Leandro%20Soneja/.gradle/wrapper/dists/gradle-9.9.4-bin/cz5288b31tb0e8cpplasp7z5l/gradle-9.9.4/lib/native-platform-0.22-milestone-30.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+
+Welcome to Gradle 9.9.4!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.4/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :buildSrc:checkKotlinCompilerVersion
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:compileKotlin UP-TO-DATE
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:pluginDescriptors UP-TO-DATE
+> Task :buildSrc:processResources NO-SOURCE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+> Task :generateAppVersionSource
+
+> Task :generateI18nSources
+Generated I18n.kt from 3 properties locale files.
+
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :mod-api:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :mod-api:generateIniSpecMetadata UP-TO-DATE
+> Task :mod-api:compileKotlin UP-TO-DATE
+> Task :mod-api:compileJava NO-SOURCE
+> Task :core:processResources NO-SOURCE
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+
+> Task :slick2d-lwjgl3:compileJava
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\slick2d-lwjgl3\src\main\java\org\lwjglx\LWJGLUtil.java:374: warning: [removal] AccessController in java.security has been deprecated and marked for removal
+        return AccessController.doPrivileged((PrivilegedAction<String>) () -> System.getProperty(property_name));
+               ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\slick2d-lwjgl3\src\main\java\org\lwjglx\LWJGLUtil.java:393: warning: [removal] AccessController in java.security has been deprecated and marked for removal
+                    return AccessController.doPrivileged((PrivilegedExceptionAction<String>) () -> {
+                           ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\slick2d-lwjgl3\src\main\java\org\lwjglx\LWJGLUtil.java:414: warning: [removal] AccessController in java.security has been deprecated and marked for removal
+        return AccessController.doPrivileged((PrivilegedAction<Boolean>) () -> Boolean.getBoolean(property_name));
+               ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\slick2d-lwjgl3\src\main\java\org\lwjglx\LWJGLUtil.java:424: warning: [removal] AccessController in java.security has been deprecated and marked for removal
+        return AccessController.doPrivileged((PrivilegedAction<Integer>) () -> Integer.getInteger(property_name));
+               ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\slick2d-lwjgl3\src\main\java\org\lwjglx\LWJGLUtil.java:435: warning: [removal] AccessController in java.security has been deprecated and marked for removal
+        return AccessController
+               ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\slick2d-lwjgl3\src\main\java\org\newdawn\slick\Graphics.java:190: warning: [removal] AccessController in java.security has been deprecated and marked for removal
+            AccessController.doPrivileged(new PrivilegedAction() {
+            ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\slick2d-lwjgl3\src\main\java\org\newdawn\slick\Animation.java:502: warning: [dep-ann] deprecated item is not annotated with @Deprecated
+    public void updateNoDraw() {
+                ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\slick2d-lwjgl3\src\main\java\org\newdawn\slick\geom\Vector2f.java:12: warning: [strictfp] as of release 17, all floating-point expressions are evaluated strictly and 'strictfp' is not required
+public strictfp class Vector2f implements Serializable {
+                ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\slick2d-lwjgl3\src\main\java\org\newdawn\slick\geom\Circle.java:8: warning: [strictfp] as of release 17, all floating-point expressions are evaluated strictly and 'strictfp' is not required
+public strictfp class Circle extends Ellipse {
+                ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\slick2d-lwjgl3\src\main\java\org\newdawn\slick\Input.java:1730: warning: [dep-ann] deprecated item is not annotated with @Deprecated
+    public void enableKeyRepeat(int initial, int interval) {
+                ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\slick2d-lwjgl3\src\main\java\org\newdawn\slick\gui\BasicComponent.java:12: warning: [dep-ann] deprecated item is not annotated with @Deprecated
+public abstract class BasicComponent extends AbstractComponent {
+                ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\slick2d-lwjgl3\src\main\java\org\newdawn\slick\openal\SoundStore.java:332: warning: [removal] AccessController in java.security has been deprecated and marked for removal
+        AccessController.doPrivileged(new PrivilegedAction() {
+        ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\slick2d-lwjgl3\src\main\java\org\newdawn\slick\opengl\ImageDataFactory.java:38: warning: [removal] AccessController in java.security has been deprecated and marked for removal
+                AccessController.doPrivileged(new PrivilegedAction() {
+                ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\slick2d-lwjgl3\src\main\java\org\newdawn\slick\particles\ParticleSystem.java:498: warning: [removal] AccessController in java.security has been deprecated and marked for removal
+        AccessController.doPrivileged(new PrivilegedAction() {
+        ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\slick2d-lwjgl3\src\main\java\org\newdawn\slick\util\Log.java:74: warning: [removal] AccessController in java.security has been deprecated and marked for removal
+            AccessController.doPrivileged(new PrivilegedAction() {
+            ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+15 warnings
+
+> Task :mod-api:processResources NO-SOURCE
+> Task :mod-api:classes UP-TO-DATE
+> Task :mod-api:jar UP-TO-DATE
+> Task :core:compileKotlin
+> Task :ui:checkJvmMainComposeLibrariesCompatibility
+> Task :ui:kmpPartiallyResolvedDependenciesChecker
+> Task :ui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForCommonMain
+> Task :ui:prepareComposeResourcesTaskForCommonMain
+> Task :ui:generateResourceAccessorsForCommonMain
+> Task :ui:convertXmlValueResourcesForJvmMain NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForJvmMain NO-SOURCE
+> Task :ui:prepareComposeResourcesTaskForJvmMain NO-SOURCE
+> Task :ui:generateResourceAccessorsForJvmMain NO-SOURCE
+> Task :ui:generateActualResourceCollectorsForJvmMain
+> Task :ui:generateComposeResClass
+> Task :ui:generateExpectResourceCollectorsForCommonMain
+> Task :ui:assembleJvmMainResources
+> Task :ui:jvmProcessResources
+> Task :ui:processJvmMainResources SKIPPED
+> Task :builtin-mods:area-control:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :builtin-mods:area-control:processResources
+> Task :desktop:assembleMainResources
+
+> Task :core:compileKotlin
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/core/src/main/kotlin/io/github/rwx/BattleRoomPlayerConfig.kt:42:9 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/core/src/main/kotlin/io/github/rwx/FileCrashReporter.kt:63:9 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/core/src/main/kotlin/io/github/rwx/mod/JvmModLoader.kt:66:82 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/core/src/main/kotlin/io/github/rwx/mod/JvmModLoader.kt:77:82 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/core/src/main/kotlin/io/github/rwx/mod/JvmModLoader.kt:93:13 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/core/src/main/kotlin/io/github/rwx/mod/ModRepository.kt:28:18 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/core/src/main/kotlin/io/github/rwx/p2p/P2PDiscovery.kt:72:26 'constructor(p0: String!): URL' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/core/src/main/kotlin/io/github/rwx/p2p/P2PDiscovery.kt:88:26 'constructor(p0: String!): URL' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/core/src/main/kotlin/io/github/rwx/p2p/P2PDiscovery.kt:180:26 'constructor(p0: String!): URL' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/core/src/main/kotlin/io/github/rwx/p2p/P2PSignaling.kt:129:23 Unused return value of 'getOrPut'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/core/src/main/kotlin/io/github/rwx/p2p/transfer/InstallTransaction.kt:188:13 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/core/src/main/kotlin/io/github/rwx/p2p/transfer/ModSourceMaterializer.kt:179:9 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/core/src/main/kotlin/io/github/rwx/render/SkiaShaderEffects.kt:93:13 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/core/src/main/kotlin/io/github/rwx/render/canvas/Paint.kt:387:45 'fun getChars(p0: Int, p1: Int, p2: CharArray!, p3: Int): Unit' is deprecated. This declaration is redundant in Kotlin and might be removed soon.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/core/src/main/kotlin/io/github/rwx/render/canvas/Paint.kt:388:46 'fun getChars(p0: Int, p1: Int, p2: CharArray!, p3: Int): Unit' is deprecated. This declaration is redundant in Kotlin and might be removed soon.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/core/src/main/kotlin/io/github/rwx/session/GameSession.kt:1006:17 Unused return value of 'runCatching'.
+
+> Task :slick2d-lwjgl3:processResources
+> Task :slick2d-lwjgl3:classes
+> Task :slick2d-lwjgl3:jar
+> Task :builtin-mods:area-control:compileKotlin
+
+> Task :core:compileJava
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\core\src\main\java\com\corrodinggames\rts\gameFramework\GameEngine.java:862: warning: [removal] finalize() in Object has been deprecated and marked for removal
+    protected void finalize() throws Throwable {
+                   ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\core\src\main\java\com\corrodinggames\rts\gameFramework\GameEngine.java:864: warning: [removal] finalize() in Object has been deprecated and marked for removal
+        super.finalize();
+             ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\core\src\main\java\com\corrodinggames\rts\game\units\custom\CustomUnitAnimation.java:42: warning: [removal] finalize() in Object has been deprecated and marked for removal
+    public void finalize() throws ConfigParseException {
+                ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\core\src\main\java\com\corrodinggames\rts\gameFramework\network\NetworkConnection.java:429: warning: [removal] finalize() in Object has been deprecated and marked for removal
+    public void finalize() {
+                ^
+C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\core\src\main\java\com\corrodinggames\rts\gameFramework\utility\AssetInputStream.java:103: warning: [removal] finalize() in Object has been deprecated and marked for removal
+    protected void finalize() {
+                   ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+5 warnings
+
+> Task :core:classes
+> Task :core:jar
+> Task :builtin-mods:area-control:compileJava NO-SOURCE
+> Task :builtin-mods:area-control:classes
+> Task :builtin-mods:area-control:jar
+> Task :stageBuiltinMods
+> Task :generateAssetList
+> Task :desktop:processResources
+
+> Task :ui:compileKotlinJvm
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/ui/src/commonMain/kotlin/io/github/rwx/app/MultiplayerConnectionCommands.kt:112:9 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/ui/src/commonMain/kotlin/io/github/rwx/app/OverlayGameInputSink.kt:104:43 Unused return value of 'invoke'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/ui/src/commonMain/kotlin/io/github/rwx/app/OverlayGameInputSink.kt:105:44 Unused return value of 'invoke'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/ui/src/commonMain/kotlin/io/github/rwx/ui/Fonts.kt:5:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/ui/src/commonMain/kotlin/io/github/rwx/ui/data/MapCatalog.kt:49:24 Unused return value of 'getOrPut'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/ui/src/commonMain/kotlin/io/github/rwx/ui/data/MapCatalog.kt:84:29 Unused return value of 'getOrPut'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/ui/src/commonMain/kotlin/io/github/rwx/ui/model/LoadingDialogUiState.kt:6:36 Non-public primary constructor is exposed via the generated 'copy()' method of the 'data' class.
+
+The generated 'copy()' will change its visibility in future releases.
+
+To suppress the warning do one of the following:
+- Annotate the data class with the '@ConsistentCopyVisibility' annotation.
+- Use the '-Xconsistent-data-class-copy-visibility' compiler flag.
+- Annotate the data class with the '@ExposedCopyVisibility' annotation 
+  (Discouraged, but can be used to keep binary compatibility).
+
+To learn more, see the documentation of the '@ConsistentCopyVisibility' and '@ExposedCopyVisibility' annotations.
+
+This will become an error in a future release. See: https://youtrack.jetbrains.com/issue/KT-11914
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/ui/src/commonMain/kotlin/io/github/rwx/ui/screen/SettingsScreen.kt:180:41 'fun Modifier.menuAnchor(): Modifier' is deprecated. Use overload that takes ExposedDropdownMenuAnchorType and enabled parameters.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/ui/src/jvmMain/kotlin/io/github/rwx/ui/Fonts.jvm.kt:6:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+
+> Task :ui:compileJvmMainJava NO-SOURCE
+> Task :ui:jvmMainClasses
+> Task :ui:jvmJar
+
+> Task :desktop:compileKotlin
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/DesktopPlatform.kt:211:17 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/bench/BenchFrameProbe.kt:28:17 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/bench/BenchFrameProbe.kt:36:9 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/headless/HeadlessDesktopRunner.kt:68:21 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/headless/HeadlessGameSession.kt:176:23 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/p2p/DesktopTransferTransport.kt:197:13 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/p2p/DesktopTransferTransport.kt:198:13 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/p2p/DesktopWebRtcTunnelProxy.kt:113:9 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/p2p/DesktopWebRtcTunnelProxy.kt:145:17 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/p2p/DesktopWebRtcTunnelProxy.kt:585:9 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/p2p/DesktopWebRtcTunnelProxy.kt:586:9 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/skia/SkiaGameSession.kt:81:26 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/slick/SlickGame.kt:453:13 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/slick/SlickGameSession.kt:208:13 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/slick/SlickGraphicsEngine.kt:325:17 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/slick/SlickGraphicsEngine.kt:329:17 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/slick/SlickGraphicsEngine.kt:486:9 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/slick/SlickGraphicsEngine.kt:488:13 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/slick/SlickGraphicsEngine.kt:947:17 'when' subject of type 'ShaderUniformValueType!' can be null in Java, but null is not handled in any branch. Consider adding a 'null' branch.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/slick/SlickGraphicsEngine.kt:1252:17 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/slick/SlickTexture.kt:65:9 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/slick/SlickTexture.kt:71:9 Unused return value of 'runCatching'.
+w: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/desktop/src/main/kotlin/io/github/rwx/steam/SteamBridge.kt:134:9 Unused return value of 'runCatching'.
+
+> Task :desktop:compileJava
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :desktop:classes
+> Task :desktop:jar
+> Task :desktop:flattenJars
+
+> Task :desktop:packageUberJarForCurrentOS
+The jar is written to C:\Users\Leandro Soneja\Desktop\RW_Commander_DecisionClassifier\rwx\desktop\build\compose\jars\RWX-windows-x64-1.2.1.jar
+
+[Incubating] Problems report is available at: file:///C:/Users/Leandro%20Soneja/Desktop/RW_Commander_DecisionClassifier/rwx/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 35s
+39 actionable tasks: 33 executed, 6 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html

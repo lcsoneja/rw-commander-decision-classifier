@@ -96,30 +96,43 @@ public final class Layer1Controller {
         o.id = ENGAGE;
         o.kind = "ATTACK_MOVE";
         o.hypothesis = "Because an enemy is visible and the single AI has enough combat power, it should engage the closest visible enemy.";
-        if (snap.visibleEnemies.isEmpty()) {
+        LocalOrderOdds local = LocalOrderOdds.selectBest(snap, cfg.localOrderRadiusPx,
+                cfg.localEnemyClusterRadiusPx, cfg.attackPowerRatio);
+        if (!local.contactAvailable) {
+            local.applyTo(o);
             o.feasible = false;
-            o.infeasibleReason = "no visible enemy";
-            o.summary = "L1 Engage: unavailable (no visible enemy)";
+            o.infeasibleReason = "insufficient contact (" + local.targetTypeId + ")";
+            o.summary = "L1 Engage: unavailable (" + o.infeasibleReason + ")";
             return o;
         }
         List<UnitRuntimeState> combat = snap.ownCombatUnits();
         if (combat.isEmpty()) {
+            local.applyTo(o);
             o.feasible = false;
             o.infeasibleReason = "no combat units";
             o.summary = "L1 Engage: unavailable (no combat units)";
             return o;
         }
-        double ownPower = snap.ownCombatPower();
-        double enemyPower = snap.visibleEnemyPower();
-        if (ownPower < enemyPower * cfg.attackPowerRatio) {
+        local.applyTo(o);
+        o.note = "local-order " + local.summary();
+        if (!local.feasible) {
             o.feasible = false;
-            o.infeasibleReason = "own combat power " + Math.round(ownPower) + " < "
-                    + Math.round(enemyPower * cfg.attackPowerRatio) + " ("
-                    + Math.round(cfg.attackPowerRatio * 100) + "% of enemy " + Math.round(enemyPower) + ")";
+            o.infeasibleReason = "no local order meets attackPowerRatio " + cfg.attackPowerRatio
+                    + " (best " + local.summary() + ")";
             o.summary = "L1 Engage: unavailable (" + o.infeasibleReason + ")";
             return o;
         }
-        UnitRuntimeState target = TargetSelector.selectPrimaryTarget(snap);
+        UnitRuntimeState target = null;
+        if (local.targetEnemyId != null) {
+            for (UnitRuntimeState e : snap.visibleEnemies) {
+                if (e != null && e.getRef() != null
+                        && e.getRef().getInstanceId() == local.targetEnemyId) {
+                    target = e;
+                    break;
+                }
+            }
+        }
+        if (target == null) target = TargetSelector.selectPrimaryTarget(snap);
         if (target == null) target = snap.visibleEnemies.get(0);
         final float tx = target.getPosition().getX();
         final float ty = target.getPosition().getY();
@@ -131,7 +144,7 @@ public final class Layer1Controller {
                         ContactTracker.dist2(b.getPosition().getX(), b.getPosition().getY(), tx, ty));
             }
         });
-        int n = TargetSelector.orderSize(combat.size());
+        int n = Math.min(combat.size(), TargetSelector.orderSize(Math.max(1, local.localOwnUnits)));
         for (int i = 0; i < n; i++) o.unitIds.add(combat.get(i).getRef().getInstanceId());
         o.targetX = clampX(snap, tx);
         o.targetY = clampY(snap, ty);
@@ -139,7 +152,7 @@ public final class Layer1Controller {
         o.cost = 0;
         o.summary = "L1 Engage: " + n + " unit(s) attack-move to ("
                 + Math.round(tx) + "," + Math.round(ty) + ") against " + target.getTypeId()
-                + " (own power " + Math.round(ownPower) + " vs enemy " + Math.round(enemyPower) + ")";
+                + " (local-order " + local.summary() + ")";
         return o;
     }
 
@@ -243,6 +256,7 @@ public final class Layer1Controller {
         o.summary = "L1 Hold: keep unit positions";
         o.cost = 0;
         o.feasible = true;
+        o.holdReason = HoldReason.ONLY_HOLD_LEGAL;
         return o;
     }
 
